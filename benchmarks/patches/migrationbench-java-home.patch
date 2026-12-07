@@ -1,0 +1,53 @@
+diff --git a/Dockerfile b/Dockerfile
+index e8ef3bd..ca68423 100644
+--- a/Dockerfile
++++ b/Dockerfile
+@@ -23,20 +23,27 @@ RUN apt-get update && \
+     apt-get clean && \
+     rm -rf /var/lib/apt/lists/*
+ 
+-# Set JAVA_HOME dynamically based on where java is actually installed
+-# This works for both amd64 and arm64 architectures
++# # Set JAVA_HOME dynamically based on where java is actually installed
++# # This works for both amd64 and arm64 architectures
++# RUN JAVA_BIN=$(readlink -f /usr/bin/java) && \
++#     DETECTED_JAVA_HOME=$(dirname $(dirname $JAVA_BIN)) && \
++#     echo "export JAVA_HOME=$DETECTED_JAVA_HOME" > /etc/profile.d/java_env.sh && \
++#     echo "export PATH=\$JAVA_HOME/bin:\$PATH" >> /etc/profile.d/java_env.sh && \
++#     echo "=== Java Installation Verification ===" && \
++#     echo "JAVA_HOME=$DETECTED_JAVA_HOME" && \
++#     $DETECTED_JAVA_HOME/bin/java --version
++
++# Resolve Java installation independently of CPU architecture
+ RUN JAVA_BIN=$(readlink -f /usr/bin/java) && \
+-    DETECTED_JAVA_HOME=$(dirname $(dirname $JAVA_BIN)) && \
+-    echo "export JAVA_HOME=$DETECTED_JAVA_HOME" > /etc/profile.d/java_env.sh && \
+-    echo "export PATH=\$JAVA_HOME/bin:\$PATH" >> /etc/profile.d/java_env.sh && \
+-    echo "=== Java Installation Verification ===" && \
+-    echo "JAVA_HOME=$DETECTED_JAVA_HOME" && \
+-    $DETECTED_JAVA_HOME/bin/java --version
+-
+-# Set ENV based on detected location
+-# For arm64: /usr/lib/jvm/java-17-openjdk-arm64
+-# For amd64: /usr/lib/jvm/java-17-openjdk-amd64
+-ENV JAVA_HOME=/usr/lib/jvm/java-17-openjdk-arm64
++    DETECTED_JAVA_HOME=$(dirname $(dirname "$JAVA_BIN")) && \
++    ln -s "$DETECTED_JAVA_HOME" /opt/java
++
++
++# # Set ENV based on detected location
++# # For arm64: /usr/lib/jvm/java-17-openjdk-arm64
++# # For amd64: /usr/lib/jvm/java-17-openjdk-amd64
++# ENV JAVA_HOME=/usr/lib/jvm/java-17-openjdk-arm64
++ENV JAVA_HOME=/opt/java
+ ENV PATH=$JAVA_HOME/bin:$PATH
+ 
+ # 2. Install Maven 3.9.6
+@@ -88,6 +95,7 @@ RUN apt-get update && \
+     rm -rf /var/lib/apt/lists/*
+ 
+ # Copy requirements and install Python dependencies
++ARG UV_DEFAULT_INDEX=https://packagefeedproxy.microsoft.io/pypi/simple
+ COPY requirements.txt /workspace/
+ RUN uv pip install -r requirements.txt
+ 

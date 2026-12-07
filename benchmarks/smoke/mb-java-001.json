@@ -1,0 +1,22 @@
+{
+  "task_id": "mb-java-001",
+  "benchmark": "MigrationBench",
+  "dataset_id": "AmazonScience/migration-bench-java-selected",
+  "dataset_revision": "9ef0d9cefc1382fa5d639452a155b6137f55bbff",
+  "evaluator_revision": "a022ab3c622deac52f9e8deb4c1111174615301a",
+  "github_url": "https://github.com/yandex-qatools/uri-differ",
+  "base_commit": "70266516e1d8092d369e9453a17396a23c75551f",
+  "source_java_version": 8,
+  "target_java_version": 17,
+  "migration_type": "minimal",
+  "metadata": {
+    "repo": "yandex-qatools/uri-differ",
+    "base_commit": "70266516e1d8092d369e9453a17396a23c75551f",
+    "num_java_files": 25,
+    "num_loc": 1393,
+    "num_pom_xml": 1,
+    "num_src_test_java_files": 8,
+    "num_test_cases": 83,
+    "license": "MIT"
+  }
+}
