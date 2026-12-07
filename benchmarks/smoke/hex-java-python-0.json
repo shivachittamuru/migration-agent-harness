@@ -1,0 +1,14 @@
+{
+  "task_id": "hex-java-python-0",
+  "benchmark": "HumanEval-X",
+  "dataset_id": "zai-org/humaneval-x",
+  "dataset_revision": "62c78627f3072a1454fa0cb0184737cafe5e4198",
+  "source_task_id": "Java/0",
+  "target_task_id": "Python/0",
+  "source_language": "java",
+  "target_language": "python",
+  "split": "smoke",
+  "source_sha256": "89feccc7e4cde1bbc0cf4d37ac6790edb2a9cef71146c90e2b016afd51983aa2",
+  "reference_sha256": "855af1fb9481f678dad4529fee451a323fb460354026d3cdb8b2b07ba33641dc",
+  "tests_sha256": "15222ae7e3286f72d5832d543b5478b9fdb272ac8690f1cab12e99c640c354ad"
+}
