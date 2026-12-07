@@ -7,7 +7,11 @@ authors = [
     { name = "Shiva Chittamuru", email = "shiva.vy147@gmail.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "agent-framework-foundry>=1.16.2",
+    "azure-identity>=1.27.1",
+    "python-dotenv>=1.2.4",
+]
 
 [project.scripts]
 migration-agent-harness = "migration_agent_harness:main"
