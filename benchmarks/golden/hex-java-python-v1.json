@@ -1,0 +1,2699 @@
+{
+  "schema_version": 1,
+  "dataset_version": "hex-java-python-v1",
+  "dataset_id": "zai-org/humaneval-x",
+  "dataset_revision": "62c78627f3072a1454fa0cb0184737cafe5e4198",
+  "selection": {
+    "seed": 42,
+    "strategy": "source_line_count_tertiles_v1"
+  },
+  "qualification_scope": [
+    "smoke",
+    "working_dev",
+    "frozen_eval"
+  ],
+  "reserve_qualified": false,
+  "tasks": [
+    {
+      "task_id": "hex-java-python-0",
+      "problem_id": "0",
+      "split": "smoke",
+      "source_task_id": "Java/0",
+      "target_task_id": "Python/0",
+      "source_sha256": "89feccc7e4cde1bbc0cf4d37ac6790edb2a9cef71146c90e2b016afd51983aa2",
+      "target_declaration_sha256": "c9c892efbf18b5397b8f9861686d5afc0f78cf6203c9ed9a6accbc455b752549",
+      "reference_sha256": "855af1fb9481f678dad4529fee451a323fb460354026d3cdb8b2b07ba33641dc",
+      "tests_sha256": "15222ae7e3286f72d5832d543b5478b9fdb272ac8690f1cab12e99c640c354ad",
+      "source_lines": 13,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing",
+        "imports"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-4",
+      "problem_id": "4",
+      "split": "working_dev",
+      "source_task_id": "Java/4",
+      "target_task_id": "Python/4",
+      "source_sha256": "728dda4190c5a8bb6b232d7afd022e2816d28553b028c9bc923993b022aaf2de",
+      "target_declaration_sha256": "062bda49e51dfc89a2b96ac10919149713d35fbc85e5449b0e026d497651dbd1",
+      "reference_sha256": "d8470a9394f866a83d0a79283757942f65a65ad23b2d172d93c0360bfb1b52f7",
+      "tests_sha256": "b30f33df40d05d8acb4cd546ef1d7faed0417f923c3cda4509fd5500570a3bcf",
+      "source_lines": 16,
+      "tags": [
+        "iteration",
+        "collection_or_indexing",
+        "imports"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-31",
+      "problem_id": "31",
+      "split": "working_dev",
+      "source_task_id": "Java/31",
+      "target_task_id": "Python/31",
+      "source_sha256": "f784bb2823e88c3d13acfebd06ec3c02df77b77c2cff8daa417828bd58ffa8ed",
+      "target_declaration_sha256": "e2fb46d67ecdc5d2080fc1ff712c9779a86cbc622c93553d0779b31bfa483991",
+      "reference_sha256": "848e518e7187c4bc5b4e4cea1344bde65420ebb40e9ba5ebc3f389032115286f",
+      "tests_sha256": "e8dbadfdc9e634a4bb6004df8b1c3b3737db948016bfb368230f8ca345479aa8",
+      "source_lines": 15,
+      "tags": [
+        "iteration",
+        "branch_or_comparison"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-32",
+      "problem_id": "32",
+      "split": "working_dev",
+      "source_task_id": "Java/32",
+      "target_task_id": "Python/32",
+      "source_sha256": "b87a9fba98a92b2df929901e8568237238bbaca6f100c9bfb45f156ca4c68ed2",
+      "target_declaration_sha256": "8a782992e787938ae6d674faa38367ec51c503519b6a69de7c76f14fd3dc2b3b",
+      "reference_sha256": "fd32097c7f690af07d24a0b672f64ae89101fd70266fd6df09a16a6d267432e7",
+      "tests_sha256": "46e1a6e2e05c80631379916816c53600a9c566150f2781c9fa643ad57b169813",
+      "source_lines": 31,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "imports"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-36",
+      "problem_id": "36",
+      "split": "working_dev",
+      "source_task_id": "Java/36",
+      "target_task_id": "Python/36",
+      "source_sha256": "6dd880e5a466ede8771e5c8801a3a86867fdf05037680b9eddaf57b78fe0b5ba",
+      "target_declaration_sha256": "2c9a199bfc820b22013537a9d160e87bfe9d1d58b7190e5e2c3fb7e2a6a44ded",
+      "reference_sha256": "eeb17904d821f4ede1aeb7fea0c527355d59c6bf301448e341ccaa30c904870a",
+      "tests_sha256": "99f213b57f34d3c9d4137751d9ac9c6b5b1f33ea3cf494d46c6cd32dbb78fa00",
+      "source_lines": 18,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-47",
+      "problem_id": "47",
+      "split": "working_dev",
+      "source_task_id": "Java/47",
+      "target_task_id": "Python/47",
+      "source_sha256": "5a1c4adaeccecf4a3c50da1dc4c041ce6e807527bde7e1bf4772535a93e6df45",
+      "target_declaration_sha256": "ba20e5b04c964429853d3f75a3e4f01d61122e10ea2dce89149e5b253062cdac",
+      "reference_sha256": "68f2037166eb9b93677f938a74ea2c8c222a5eef81eefb18874969f170617e0e",
+      "tests_sha256": "15f26e37dad6916bb4d6d7b2de79d8a62b12bb7da3355f3099cd934faf286ebb",
+      "source_lines": 13,
+      "tags": [
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-50",
+      "problem_id": "50",
+      "split": "working_dev",
+      "source_task_id": "Java/50",
+      "target_task_id": "Python/50",
+      "source_sha256": "def57e9cb70f25cb3afaa7853512306ebf2d33903d50e7eb161cb62c16469d42",
+      "target_declaration_sha256": "e753473023a5939fc96626716f9e1f8b04f26ee10af8d30df4c2486efdeccf24",
+      "reference_sha256": "fb0d0ea9b35672a68aa7ea19952730267fca43f774c55e7b25f8a0614eff3973",
+      "tests_sha256": "0721b213c3dee77a2ee55a26998cbe5f67ce3809d523ad120c0c35396d0f530b",
+      "source_lines": 21,
+      "tags": [
+        "iteration"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-60",
+      "problem_id": "60",
+      "split": "working_dev",
+      "source_task_id": "Java/60",
+      "target_task_id": "Python/60",
+      "source_sha256": "54c4fe46ad543dd24584e7bdd25084de38d91761fe8f8da987bd540bc0b7f1c6",
+      "target_declaration_sha256": "afdea628ce09eaef38b0cc1d02b65b68502910b2bfa65a11e91c2bc9686bfa44",
+      "reference_sha256": "ca6a697661010ace0fafb2a66fcd2bf168b4e67ae3cb0978000a7fac59e9ca04",
+      "tests_sha256": "ab32b4c8df69a8f0008bb42feb6c8f139a420af768584b5710745ae9e903727d",
+      "source_lines": 11,
+      "tags": [
+        "other"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-97",
+      "problem_id": "97",
+      "split": "working_dev",
+      "source_task_id": "Java/97",
+      "target_task_id": "Python/97",
+      "source_sha256": "16e5602686b77d2c481c1c75ae55af5f1759c0b9b412d01ca386f3d30401b3f7",
+      "target_declaration_sha256": "7c8c2df6a6788a125c94b6df296631b084c431f0034248b9192c28e2bceb2cc9",
+      "reference_sha256": "d238232b7b526a14b10c4f66c848c48651966529c9453851a1bc1ebbd15e9987",
+      "tests_sha256": "2db4ed72b8062ccf001e971269fd31dc9783e5eab464c85a200f07c5f3b39e53",
+      "source_lines": 7,
+      "tags": [
+        "other"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-98",
+      "problem_id": "98",
+      "split": "working_dev",
+      "source_task_id": "Java/98",
+      "target_task_id": "Python/98",
+      "source_sha256": "ada7116007652bd1566bbeb6ec2023030dd2963126ffcedf6ac6c47fafc714ff",
+      "target_declaration_sha256": "1e420eedf95545dd5eec1105cef88138de7c63428018826db2b3ac8823946f80",
+      "reference_sha256": "bfdf891f0a957baf16ec2d5cb4566ae5be8d0869e357018ecbe130c81897c3de",
+      "tests_sha256": "7516878953d53c0fe0dbcfd3566cba2a8dfb64391878ba55bc12bf677da53f49",
+      "source_lines": 13,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-122",
+      "problem_id": "122",
+      "split": "working_dev",
+      "source_task_id": "Java/122",
+      "target_task_id": "Python/122",
+      "source_sha256": "320456e2ff9998486ffa672b6ec99734515f6d303f374563cc0570857f02926b",
+      "target_declaration_sha256": "b9f5a7fd8aec57298fae55430dfd1fca62ac8fd423a3d45ceb584c68f62c8dfa",
+      "reference_sha256": "3ad38157da2456f82451103f1890a7534770497b18ee5a2c34322c82073d61d8",
+      "tests_sha256": "a0b1a32fd88ea0dc702014fde4a3eef887294f6936c285eaf525d1ce1c8e20ba",
+      "source_lines": 9,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-131",
+      "problem_id": "131",
+      "split": "working_dev",
+      "source_task_id": "Java/131",
+      "target_task_id": "Python/131",
+      "source_sha256": "3a1ab6ef988ed691a16ca275d0a06ff6a388b70fb55ddc558317d7bed60329d1",
+      "target_declaration_sha256": "f7774d1f3bcd0dd3b4ac17760d3ecc18866af2316a6cfaa110cdf1b39b42e3c4",
+      "reference_sha256": "f932ec031bc049e7255d2480050a96bc0b6122fdd4f48cd21226fd8fe5ca1375",
+      "tests_sha256": "a087262b71343d7d2808c7533380673bd81e962d762586ab771a83b0ff0a05e5",
+      "source_lines": 19,
+      "tags": [
+        "iteration",
+        "branch_or_comparison"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-148",
+      "problem_id": "148",
+      "split": "working_dev",
+      "source_task_id": "Java/148",
+      "target_task_id": "Python/148",
+      "source_sha256": "3db12566ec1ff32b7cc0fe42d05291da82a763aaa6597b1ccd1f22a777cfde1a",
+      "target_declaration_sha256": "ded8eea59316679518f112700a5477a90ee24114c0e116896ce20a2f680b8a4d",
+      "reference_sha256": "ef19ca51b7aa9738f1fdd34ebea8357c9e539e3415125351bb07c969fdb378ac",
+      "tests_sha256": "639e42b154ff8570d7aec8d9e4e75697273bb022412e3ebcbcc9dba2aaed9d97",
+      "source_lines": 17,
+      "tags": [
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-3",
+      "problem_id": "3",
+      "split": "frozen_eval",
+      "source_task_id": "Java/3",
+      "target_task_id": "Python/3",
+      "source_sha256": "724bd68ec7c272bb04af2d0409a691c6d9fef4be78173e82a37be48e673d0d97",
+      "target_declaration_sha256": "4a490846c5ae88f121dda6f19fd02354550fe377affa4e844c4f2cf0ab706e7a",
+      "reference_sha256": "ceb9da1e329a729abe4f1f6a1c66e3a9d5c85917ca78d4567f8bf250e0a1cfe2",
+      "tests_sha256": "8df9e2642225033c3318ff4355ba9b5e2c848d3ad1ca2fe0ae96275345b68eb2",
+      "source_lines": 14,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing",
+        "imports"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-11",
+      "problem_id": "11",
+      "split": "frozen_eval",
+      "source_task_id": "Java/11",
+      "target_task_id": "Python/11",
+      "source_sha256": "0d983c2af08a2d2d2dfb0f0b3314dbfa3e798cbe3b82f89f352a8c7daac67cd2",
+      "target_declaration_sha256": "1cda52be6b1012b213de79b41e2fb298fcf9555c205f1c1abbc6a61be94c1df4",
+      "reference_sha256": "d6d2716dbdbc2df488d5ae73ac6c87a48d74e350240a3ab314745d168e616352",
+      "tests_sha256": "112c098c16185d4fbfb8adbc3f5fe2d3a08c3a9d8aee17da273f14b5f3f74539",
+      "source_lines": 15,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "imports"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-23",
+      "problem_id": "23",
+      "split": "frozen_eval",
+      "source_task_id": "Java/23",
+      "target_task_id": "Python/23",
+      "source_sha256": "40c55c3bf939fdb5ff131c56133a9f981b44ba7f777af684ac7ede25b903d058",
+      "target_declaration_sha256": "0e1a11e9501704fbab615707ffe280b353fedbc0b0e5604dabdc667724da9d15",
+      "reference_sha256": "a8232439dbb1fd8f7dcdb907a3d946d962d1ade8f7639f89adca6e5b15cabd03",
+      "tests_sha256": "ce7470dbce53131d55332cfa2e2ef2a82f1e5b015bdfe2d8d926f7ea38a0bcaa",
+      "source_lines": 7,
+      "tags": [
+        "other"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-26",
+      "problem_id": "26",
+      "split": "frozen_eval",
+      "source_task_id": "Java/26",
+      "target_task_id": "Python/26",
+      "source_sha256": "01629e700a54588108166ee2a2cb1b31e9af96952f1363042a3984e577849516",
+      "target_declaration_sha256": "b2418a861eeee249ead6f404bb16de1a1eef5427a794873424a191bf5b9a89fa",
+      "reference_sha256": "8589435c70751225110df6d5e076acaf7743b46f9c6453c1e3a72bf79d8a60f1",
+      "tests_sha256": "958a9c393bd3bd1cbae094a6c0c2b560bb4ca73b758660e5458abb8bc7c6ea38",
+      "source_lines": 12,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing",
+        "imports"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-35",
+      "problem_id": "35",
+      "split": "frozen_eval",
+      "source_task_id": "Java/35",
+      "target_task_id": "Python/35",
+      "source_sha256": "3f2ec05099513f38de6698a1a9480d98eca091afaf1fa5baa131f6e7802e8d25",
+      "target_declaration_sha256": "ee534c1c28cb34372c35a0cf1c95abb3322edd2772ac3790bf383e3f71b7dfef",
+      "reference_sha256": "a5d85944f9397c559a88d4ab8f185b8a1ba9dc47526f9acb6e9461b85c8dec2e",
+      "tests_sha256": "37e6f9722c8bb8beaff7d3fdca411536ce71de4cc51988ec917e00f6ae1eb980",
+      "source_lines": 7,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-43",
+      "problem_id": "43",
+      "split": "frozen_eval",
+      "source_task_id": "Java/43",
+      "target_task_id": "Python/43",
+      "source_sha256": "9a4106da709b455c80db64b8f06c0e0dc2518f81472e6e1448813fb0d9f83bc3",
+      "target_declaration_sha256": "5f100eb5b8fdf950b52ef660c14aed04d0d65e78d2a31ca99b10718ace60b151",
+      "reference_sha256": "e0b41ca7dfa2f1597c8c6d003b22222bbd1a2e29fdc6b6732ae833d3350c6b02",
+      "tests_sha256": "39d3b6c822392a4628e285aa291a61808ebb0ae5000a75d53aaa17e1100580ec",
+      "source_lines": 14,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-44",
+      "problem_id": "44",
+      "split": "frozen_eval",
+      "source_task_id": "Java/44",
+      "target_task_id": "Python/44",
+      "source_sha256": "1571604ed66eea04b88ec9aac3cfe0fdfd02ef828b21040c5214c1fc85b87022",
+      "target_declaration_sha256": "37b1858d2166444c3c366515a4578cef35288f10bc377f677be2b49e0c9ebb01",
+      "reference_sha256": "c43689eea5261035e0f2c4f136c556dec9d50a521da86ba32519af92d4d69c85",
+      "tests_sha256": "d26c738df27fb2a4130cc111d15e57b66933c3762103fc2e24f7582242ab6797",
+      "source_lines": 12,
+      "tags": [
+        "iteration",
+        "branch_or_comparison"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-46",
+      "problem_id": "46",
+      "split": "frozen_eval",
+      "source_task_id": "Java/46",
+      "target_task_id": "Python/46",
+      "source_sha256": "553ba12fc2306cd1a0ee6d4067165eec863a48616bb3bfbbc10dd9133df34108",
+      "target_declaration_sha256": "31706f0380cd8b289e981155e49ddf8925fe937d66cb652580c9111be7ab7c1c",
+      "reference_sha256": "09dbff57011bebb41f66fe45c4ff5a0353e7d79c8d534690f6042f12919c70d2",
+      "tests_sha256": "ef3851369d456e4d9110e2ea46c46fa9a90251082e80ae9ede4f7b5c019f2333",
+      "source_lines": 19,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-49",
+      "problem_id": "49",
+      "split": "frozen_eval",
+      "source_task_id": "Java/49",
+      "target_task_id": "Python/49",
+      "source_sha256": "dd8b6bb607bc1809991fb148d40a2e8350f35e0cae2974cc9c2d1179ed320043",
+      "target_declaration_sha256": "32d45f4d5e376aca7aa2230d7b5be4e15f91dd78bd3cc5e51b7ffac361267087",
+      "reference_sha256": "47b442fb2ce3e610affdecd0d88889792b86273e6fdec7e4a41fe1bae6223025",
+      "tests_sha256": "7d7450872d82812e17713331547d54e5f755eecee14193ea4e9a6d47f196b503",
+      "source_lines": 11,
+      "tags": [
+        "iteration"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-57",
+      "problem_id": "57",
+      "split": "frozen_eval",
+      "source_task_id": "Java/57",
+      "target_task_id": "Python/57",
+      "source_sha256": "ac8016854a3f72d57abb9d686d82db71126535b675cf5b02815572238dbfba7d",
+      "target_declaration_sha256": "5c930dbe13605c12147904a4abef489e7b866997ccc998f437f375306bc81b6b",
+      "reference_sha256": "db5843237f78baed4dd9e2b9f5e3a5fdcea15b33a029039c5e3e8b02930def91",
+      "tests_sha256": "42a7ead8d48eb69711abc19de372843865ceb8275184b1b8b4d141091eb16dee",
+      "source_lines": 10,
+      "tags": [
+        "branch_or_comparison"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-62",
+      "problem_id": "62",
+      "split": "frozen_eval",
+      "source_task_id": "Java/62",
+      "target_task_id": "Python/62",
+      "source_sha256": "7558640f52a37c99250c9fa64556e4bc42432a7b0e06555ecbdde31843944eb5",
+      "target_declaration_sha256": "40748a745029afd8c111f0927ce89ec1604fd5c167f79d61d9e32942b7f1960b",
+      "reference_sha256": "0a42901baba144c13dd457675fb65bfcd76a6156864509d858f75d46eb5b020c",
+      "tests_sha256": "3e7a20e04d053106dffd36f315e944d67c8aa269f0617c01ca7baec36bad2861",
+      "source_lines": 11,
+      "tags": [
+        "iteration",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-63",
+      "problem_id": "63",
+      "split": "frozen_eval",
+      "source_task_id": "Java/63",
+      "target_task_id": "Python/63",
+      "source_sha256": "133862d71bb3e8d6a45b1612bf77e6b894492e1e0dbab8c3282a0a6d14599c9c",
+      "target_declaration_sha256": "524eccd467be765eb8069dda059026749eaedc9f01903a6651a7bc1c2f26aa1f",
+      "reference_sha256": "7efc2e49fb813c1f8c06e550c06919ccc35ce1a75891c72a1b79fe4ebdca31f0",
+      "tests_sha256": "6c4a577c839a3689b31c5ad122b48968d53517e04af51325a60250ddc75a0223",
+      "source_lines": 16,
+      "tags": [
+        "branch_or_comparison"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-64",
+      "problem_id": "64",
+      "split": "frozen_eval",
+      "source_task_id": "Java/64",
+      "target_task_id": "Python/64",
+      "source_sha256": "2d22f99dca312afce33be19472909feed4923ede85130c125005c209ec70c884",
+      "target_declaration_sha256": "d5e00c0d43574eb8f8bfab6493b5086c7d5ac06836c66eca596cf7cd637151e6",
+      "reference_sha256": "b457ce7bd9ae73049274d0e93dc6c50b3e5bac30983f1a0f4ad000d15de6165e",
+      "tests_sha256": "14c84344693140d4875eb9fb162a3b30b198805898794eeb9b588972e149655c",
+      "source_lines": 17,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-72",
+      "problem_id": "72",
+      "split": "frozen_eval",
+      "source_task_id": "Java/72",
+      "target_task_id": "Python/72",
+      "source_sha256": "3711b861840fc468f15e821cfa9f828fdfa331ad352bd0dcb6b9c880770001c4",
+      "target_declaration_sha256": "0ba7329df412230440139f665b1e0cbb394e63ee4d2acde6b0d25db92d2c8a35",
+      "reference_sha256": "e711523af68d3f669325e6aa1924300dc41bfda297c02c9b6c5e0c6bf4984abc",
+      "tests_sha256": "6fe77e802faeb9b3bbba31d186deec1d93eff99543c75622adbbcdcf8d00b935",
+      "source_lines": 18,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-90",
+      "problem_id": "90",
+      "split": "frozen_eval",
+      "source_task_id": "Java/90",
+      "target_task_id": "Python/90",
+      "source_sha256": "fd0a27a22d97c503e9699c80a4d96910929bb999e6ad68f5e030b77203a6980c",
+      "target_declaration_sha256": "b9bccd0ff2985b46ee8ff7f64b3ad6f75ac0bd5735b18bac213224d21c617e24",
+      "reference_sha256": "cb099b611429f556c1ae57b60c4b78b69f5bb3605ebe487f859190f52971a5ed",
+      "tests_sha256": "b1ccfcecc36dd5ef4659baac990d387da6b3d58c9b1e16b8223fbc83b8883375",
+      "source_lines": 14,
+      "tags": [
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-101",
+      "problem_id": "101",
+      "split": "frozen_eval",
+      "source_task_id": "Java/101",
+      "target_task_id": "Python/101",
+      "source_sha256": "064785bf1fe9794cce5e5202254c6254ccefad4dd2857ca6b0644051f3951183",
+      "target_declaration_sha256": "ca608f202ccd3ba3da990b1fffe3c8c1fbb93d4abe64a78f639e792ce2516a1a",
+      "reference_sha256": "c23bd9c6b717cd2ad3ffcb2b87c0e149ee7052b3ac4819d715acad49db3cac19",
+      "tests_sha256": "8bb216874c52472c1fffe29abe7707e2acc0368514d7ff4576cdc444772dd6e8",
+      "source_lines": 18,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-105",
+      "problem_id": "105",
+      "split": "frozen_eval",
+      "source_task_id": "Java/105",
+      "target_task_id": "Python/105",
+      "source_sha256": "399768b43f063b31e6de1d6a92f19e4a79caed7090e5e129a1fd22011aa9e7a9",
+      "target_declaration_sha256": "1b7774506f9a90a90b90e75bd9c8696b0e1470d4b8bdfd9475c5cd8f447ca65b",
+      "reference_sha256": "e993bf109d666f58b5eb20d470ef5f6ff4ec3a2849f89f54fadac7242310cc26",
+      "tests_sha256": "60521bb5747b6933b000116c9e92a56dbf50a47f3a76f469204fc1dc2a5fe6f3",
+      "source_lines": 25,
+      "tags": [
+        "iteration",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-118",
+      "problem_id": "118",
+      "split": "frozen_eval",
+      "source_task_id": "Java/118",
+      "target_task_id": "Python/118",
+      "source_sha256": "92b680661be1bb8c15c5b0d8bc93457ad7b93c77555a5ef7ff20294e1979b559",
+      "target_declaration_sha256": "06d148390ba4f634f16c55f8eff44fab16c72b3af4ce1fce0247cb8d90ab7452",
+      "reference_sha256": "cb8d0cd5b3860dd9d273219d06bc0e08cd60a96feeebe1bbed1877d3e438ea55",
+      "tests_sha256": "1db5d6f6f6eeed1e153798f227416ad98aeeea74390e538babc7927d491e2c7d",
+      "source_lines": 16,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-123",
+      "problem_id": "123",
+      "split": "frozen_eval",
+      "source_task_id": "Java/123",
+      "target_task_id": "Python/123",
+      "source_sha256": "eb2f30d035a53c3dccec16c1da452f882bef98677cf7e7a18e9b282f4993a5fa",
+      "target_declaration_sha256": "128b493f499e9c7080294efa5ff4503450438ce42bc77e0f8799ceb1962759c3",
+      "reference_sha256": "a76c4177d6075b21d181ec517909c4c2251cc89e63e3adfba1851ee2d0445fd7",
+      "tests_sha256": "e559532ee06db786c585f95c9a926ba5b3bf9e5dbaa77fe9598d22bb5829894c",
+      "source_lines": 22,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-124",
+      "problem_id": "124",
+      "split": "frozen_eval",
+      "source_task_id": "Java/124",
+      "target_task_id": "Python/124",
+      "source_sha256": "5d4a856cfce19a39a13d34aebf7905dcc43749920771eaff1c2620fd1210d42c",
+      "target_declaration_sha256": "76671503ce3e5c4f2d42e2c53cfe29c03b77908f4c74c41b89c891c160068d92",
+      "reference_sha256": "0f95daa44e78e9059e27d5fc421696af69ce983c9cfb8e7e8f9f7465b1238da5",
+      "tests_sha256": "4e6942d0af640615a590d37311b143838039500828ba6d8ad748fc8a7417ccbf",
+      "source_lines": 38,
+      "tags": [
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-125",
+      "problem_id": "125",
+      "split": "frozen_eval",
+      "source_task_id": "Java/125",
+      "target_task_id": "Python/125",
+      "source_sha256": "d54c795efaae8ad69d785cf77f49de27452c6c8304eb100bf04dde5a0e77737a",
+      "target_declaration_sha256": "ec3f079b0cf9890d51ef1958e3593b30b40c68c2c428e63a24eb2374c6b88a3e",
+      "reference_sha256": "1bf57c240b0ddcad0689cbd07a6cdc6db74b57136538197f3ea122979d6ffbec",
+      "tests_sha256": "2d70691e2a68319670b774454cea815cc0b3ab54a40805f3f37741be0c429051",
+      "source_lines": 19,
+      "tags": [
+        "iteration",
+        "branch_or_comparison"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-135",
+      "problem_id": "135",
+      "split": "frozen_eval",
+      "source_task_id": "Java/135",
+      "target_task_id": "Python/135",
+      "source_sha256": "9023332d14521744527ebc4c3fc9e679dbb7eb7b01c1d4fa454e1fb495310258",
+      "target_declaration_sha256": "61ed3260821aff110cac78f4cdba7e9d2e605588df4167562cb0afa20621959d",
+      "reference_sha256": "68238d365c6b7d2771545fc762827103b77b533798fe6dcabc8e13695a4e748e",
+      "tests_sha256": "b76c1732a726bb86ada55f06fc26e8bc24e5128417fab8b742c9e5f487777847",
+      "source_lines": 14,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-139",
+      "problem_id": "139",
+      "split": "frozen_eval",
+      "source_task_id": "Java/139",
+      "target_task_id": "Python/139",
+      "source_sha256": "66278b944aea4506acf13cd9ceacb99406c6ea1c463a02bb0a395887bbe6ce0c",
+      "target_declaration_sha256": "396ec6140134214affbe3bd12eed693e0a8f10e0b989c3a7fbb8f4359a602d84",
+      "reference_sha256": "eaf4921fe2620b767b70aa2b701c18bedb6059f4d1a8e94fc73d367ee63b0805",
+      "tests_sha256": "1d931209148cb97716514f9d7cbf3272936fabe86f8b3fb056063c4d43ca1be2",
+      "source_lines": 12,
+      "tags": [
+        "iteration"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-158",
+      "problem_id": "158",
+      "split": "frozen_eval",
+      "source_task_id": "Java/158",
+      "target_task_id": "Python/158",
+      "source_sha256": "4945d4c4305c77637f6bd562d7b5792a80be0f16cccf26c70f21c00b8707df03",
+      "target_declaration_sha256": "b06cb4b13b746dc5a51e19da642772a8c709de72b567b6e4ea444deae6be37af",
+      "reference_sha256": "d17f1dd2ec79d838fe976ec349b72672af3ea70c2bfcddb44ee44ee793bb45bf",
+      "tests_sha256": "adf8938e30dc8960fe55945f6d6808b659337d9e7f1e85c4a606a220527acd08",
+      "source_lines": 28,
+      "tags": [
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-1",
+      "problem_id": "1",
+      "split": "reserve",
+      "source_task_id": "Java/1",
+      "target_task_id": "Python/1",
+      "source_sha256": "c13d44550b3951810c53004c3e863e876b1f4b3871b38bf1a09e5d4658e42cd7",
+      "target_declaration_sha256": "8da6a9a24865bb5e8a8c232c07129e77da32145aabe8a4659022f0c6cf90f1b0",
+      "reference_sha256": "0acba0a78f482fbbb6146c2a75a412708734fa576da5a17d87b1dad2644d1978",
+      "tests_sha256": "3c35b1c742869dd991943d2533b349d11ba86b72a43ceeb3ffa75ccbca051e12",
+      "source_lines": 23,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing",
+        "imports"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-2",
+      "problem_id": "2",
+      "split": "reserve",
+      "source_task_id": "Java/2",
+      "target_task_id": "Python/2",
+      "source_sha256": "43f609e40fefba3f0a8e0ab27876d68ec9f79558b66d74f89cba3279a9471712",
+      "target_declaration_sha256": "e4d80c6de25bcf1e86441c61c653c754aad01e6d7e209347daa9530a922f5e3f",
+      "reference_sha256": "44f8ad9d2cbade8d1cc8b0293c15635de7ad9f226f436f4676a2c0ec9fc90046",
+      "tests_sha256": "f84da308b7496e920c1e874b26d1e0be18eea97f5ef56ed923a30b555c7e2bca",
+      "source_lines": 7,
+      "tags": [
+        "other"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-5",
+      "problem_id": "5",
+      "split": "reserve",
+      "source_task_id": "Java/5",
+      "target_task_id": "Python/5",
+      "source_sha256": "41a2e7e8ee43c65d2be9e8d0921b14de48a7a8e0d402c5b888fa057cab3c7566",
+      "target_declaration_sha256": "88d989fefcf52fb88b403595f99f8574764da1a467363b9df32c9b8ea5283fd5",
+      "reference_sha256": "9169cfdf03ebed0cc9b4e129ab679efc8fefc26fe1d95b376a75ae45348979b4",
+      "tests_sha256": "f384718ba7c5af6b4c90cd735ed6e459e1c6f8ea93d407cf18093f002bb891cb",
+      "source_lines": 16,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing",
+        "imports"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-6",
+      "problem_id": "6",
+      "split": "reserve",
+      "source_task_id": "Java/6",
+      "target_task_id": "Python/6",
+      "source_sha256": "83669c3c326a5bba34cd1cc20e4747dfc95220e53d479d7e6e5888a2a10d6793",
+      "target_declaration_sha256": "38e556f4c53ed80a83b79cc0e92b7990bc25961648c5068b2518d1be6d1d8366",
+      "reference_sha256": "7ff1baaf97fc11fd82d333a3573fa461007aa8b0a04db88a5a6a413ce6697977",
+      "tests_sha256": "ba0f4642b5dfcc5a36b5fefd2697505754fe3764d299aaf5221e3a066499a43e",
+      "source_lines": 24,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing",
+        "imports"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-7",
+      "problem_id": "7",
+      "split": "reserve",
+      "source_task_id": "Java/7",
+      "target_task_id": "Python/7",
+      "source_sha256": "13332b2bb4122d666645a030f6f5ee9aadcc4a1daac8e833120a87fc735be18d",
+      "target_declaration_sha256": "053534534df6481366ac4e301e6574b4ba92db15dee28e9d695e4e7243cb091c",
+      "reference_sha256": "6487f891335e825994effd922ae62d4edeef885d50b08decc66c12a0a80611c1",
+      "tests_sha256": "a55975b53809568a610ee075372d4002adcdb353029be4713381f755fca66a45",
+      "source_lines": 13,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing",
+        "imports"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-8",
+      "problem_id": "8",
+      "split": "reserve",
+      "source_task_id": "Java/8",
+      "target_task_id": "Python/8",
+      "source_sha256": "f3a87e1844e388a99db5bfbb8272028f7c8fde34b2e73d702e8546cc9f4f79d0",
+      "target_declaration_sha256": "2dcc0fbdd1deb1aa312c92ba623d5d91eeb5ec12f345f5cbd2c0fff1ca130bb3",
+      "reference_sha256": "495a697d9efc753aa8e667647d0f7ef4980c3ee7252a1e30266932a8d22fbd65",
+      "tests_sha256": "f07bf6e1de3dc5f2c7cfc5517ea4143c8c9ba1ca972ef99f3fb1b554fbac1441",
+      "source_lines": 13,
+      "tags": [
+        "iteration",
+        "collection_or_indexing",
+        "imports"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-9",
+      "problem_id": "9",
+      "split": "reserve",
+      "source_task_id": "Java/9",
+      "target_task_id": "Python/9",
+      "source_sha256": "1ae1b46d280523916075a346f52942a9b66b872b5793497f67e41f9983c6d646",
+      "target_declaration_sha256": "47b82e8899146205bfa3fd03724c9b6ce547b9e049aed783157dc274de2bddb6",
+      "reference_sha256": "31b3a9addbe7f00102b9e734924abb0cc2f3b1b94b29c000a973a24e68a1957f",
+      "tests_sha256": "b6880f0e2de3d446e1dc1a5bc308f6d70c10c2049f9cfadd9c84f463911c7f3e",
+      "source_lines": 19,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing",
+        "imports"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-10",
+      "problem_id": "10",
+      "split": "reserve",
+      "source_task_id": "Java/10",
+      "target_task_id": "Python/10",
+      "source_sha256": "fa45b976dcd54cd0f7835580bd775e873b4e91e109d6ab48e504a69436cc7270",
+      "target_declaration_sha256": "919efd055a7d0e10dd6324d1aa04d31290752a4b38de9a4cc3b34d533e81941f",
+      "reference_sha256": "08c376ed18586c8cbbdd35e0e8b8c202152e1261151df744bd5a58b9e5eeb017",
+      "tests_sha256": "f75a718e60d639d3065b33869b14abc182175388313f787fb6747f9f594edf46",
+      "source_lines": 29,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-12",
+      "problem_id": "12",
+      "split": "reserve",
+      "source_task_id": "Java/12",
+      "target_task_id": "Python/12",
+      "source_sha256": "062c97afb963a3f3e87d08a24b0a92ccfa142e716d8e7f5fed6b11a26cce39dc",
+      "target_declaration_sha256": "db10027f1e1263b9b4cd098adda54e27ce4cd01f236da022ad1f7017e89de069",
+      "reference_sha256": "6ad20415557bedb0a278372b98fa92e4bde493733087aaa95d0c8444361c3fae",
+      "tests_sha256": "9e09d5037653bb68caca03f5fde24e2600dabd6348504fea60c9937419209750",
+      "source_lines": 16,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing",
+        "imports"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-13",
+      "problem_id": "13",
+      "split": "reserve",
+      "source_task_id": "Java/13",
+      "target_task_id": "Python/13",
+      "source_sha256": "1f828f06f1f781a5bb64144464d4233ec30436a0a636cd9dc9e23f52a7052acc",
+      "target_declaration_sha256": "59a7e97880c0b6ab19616e2ecbdf61b5497d99396d50d04ad1fa0dcb52e66c1c",
+      "reference_sha256": "9e1e2779a9020519aa0591fb2ded5619852c8a9381f7d1888969381e6d0ccd3f",
+      "tests_sha256": "9b6d365e5af62c135994643a6abafad66b2aa1a487e05e2c409fe0fadf4ead40",
+      "source_lines": 17,
+      "tags": [
+        "iteration"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-14",
+      "problem_id": "14",
+      "split": "reserve",
+      "source_task_id": "Java/14",
+      "target_task_id": "Python/14",
+      "source_sha256": "943d22d389924310ce8c022cfc42c5fd3e9050e93b2bd69eed3daedccd34a1fd",
+      "target_declaration_sha256": "e2c7470a73694c924f02ffe7c16023abccd54a9d2d9fad147a9226d941f4082a",
+      "reference_sha256": "2fa321c6e290c3967ca0afe4de364a0a9feb1d0c680ae1ac7d1f338ebf985c96",
+      "tests_sha256": "9e3448ba2c5bd9d102e44ff0f986048141994f5e38e0a7a750a5b7ce1de1850a",
+      "source_lines": 11,
+      "tags": [
+        "iteration",
+        "collection_or_indexing",
+        "imports"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-15",
+      "problem_id": "15",
+      "split": "reserve",
+      "source_task_id": "Java/15",
+      "target_task_id": "Python/15",
+      "source_sha256": "4c70e795d91f67c72fe019a0d76c65629e89c8129f4058d1cbe285217265cb37",
+      "target_declaration_sha256": "7a28a5d49e10f19c8c65778a8574524c2b64dead75fd7bc74e84570cabea31d2",
+      "reference_sha256": "5adbc80d152f06b3b2967950a82b91aefb8149cad520ea6e584c956b88c09266",
+      "tests_sha256": "f056ebd34b827cd3a8fd34206994e33b9dff71fa7c2ee83d02b866314924cfc1",
+      "source_lines": 13,
+      "tags": [
+        "iteration"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-16",
+      "problem_id": "16",
+      "split": "reserve",
+      "source_task_id": "Java/16",
+      "target_task_id": "Python/16",
+      "source_sha256": "b89fd5f77bfa0927da8c0e04d938c766e1aac6679eb68295c560b0384e15b9d1",
+      "target_declaration_sha256": "4b17f91e2166743c95ff82bb6c517caab361d663b2e7f624a4030cc788fdf2c9",
+      "reference_sha256": "2d2858d5f91a046163153144489b7d3a6f99e60bb42c0ac8d5d11a1634df7f4f",
+      "tests_sha256": "641a5b8888b3c2a77584cad58a4cd49c45507d068bc8010e2d31ed7c8c617ffa",
+      "source_lines": 11,
+      "tags": [
+        "other"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-17",
+      "problem_id": "17",
+      "split": "reserve",
+      "source_task_id": "Java/17",
+      "target_task_id": "Python/17",
+      "source_sha256": "564071ceec73565c8fd3b818b0d2f53b2d79bf9e6ae3e7fb0a3d04afa5c16410",
+      "target_declaration_sha256": "67bc44a795243f3fb2eaabaf2715361926488ab12dcae4f690596c8783f2a78b",
+      "reference_sha256": "0a85b114fac3707bd9312ab2e4bb7036b100d9c407b9900d4e9ef220bcd4c22c",
+      "tests_sha256": "ef7ddd1d2f83477690e281c1ca361bd5befec61561eaa2ea94153d2d8ab3cd8e",
+      "source_lines": 16,
+      "tags": [
+        "iteration",
+        "collection_or_indexing",
+        "imports"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-18",
+      "problem_id": "18",
+      "split": "reserve",
+      "source_task_id": "Java/18",
+      "target_task_id": "Python/18",
+      "source_sha256": "75d7216bf9048d8c2263ac4bb73c2fd6f729014be4881d3c0445907ef1d1025c",
+      "target_declaration_sha256": "39081f38160e2f779b64057138531902e6daf45f0bb21ab5b1f3aa273a7ba448",
+      "reference_sha256": "6d02f0d651c681c539f46490c2b89f000898651195215d5c1049068d2b7a35cd",
+      "tests_sha256": "4b8d497b8ec40d4e502b1bfa5002f0747b388c4fc177fd93e940ed2649a51bb2",
+      "source_lines": 13,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-19",
+      "problem_id": "19",
+      "split": "reserve",
+      "source_task_id": "Java/19",
+      "target_task_id": "Python/19",
+      "source_sha256": "f6ba1e010385b68a1e06353497f110d07f594c063321fddca927042d7980163d",
+      "target_declaration_sha256": "0210cde5c5f60d58f4bcf3c226c61fc832c5c98de99e625b843b2c643d4a63ad",
+      "reference_sha256": "23de6838f09b85db203a226e36df00ef5ae332a4bb7c954ed4b714d15382aeb2",
+      "tests_sha256": "ebd1ac3ecc64d8c4a88abea727c473e93312d8ba6a7fd17433c5c0eaaa77531c",
+      "source_lines": 39,
+      "tags": [
+        "iteration",
+        "collection_or_indexing",
+        "imports"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-20",
+      "problem_id": "20",
+      "split": "reserve",
+      "source_task_id": "Java/20",
+      "target_task_id": "Python/20",
+      "source_sha256": "4412decf2c82994c3ae272a6944c5a690da8d15c5524b4f76379a84bf42527cc",
+      "target_declaration_sha256": "8d3993c2cc3023417b5f6bed70f70a5642fc7f05ce19334b3ff76e31fdb853cf",
+      "reference_sha256": "5b79443acf46ebddc7d643db44b266f5de61dc4a028a44d81df912bdeb3b5fdf",
+      "tests_sha256": "f1e708f91f4a705b12b553881436b679efe874141f332320b92be4a0af9aed59",
+      "source_lines": 22,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing",
+        "imports"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-21",
+      "problem_id": "21",
+      "split": "reserve",
+      "source_task_id": "Java/21",
+      "target_task_id": "Python/21",
+      "source_sha256": "563e8875cf332281e312f82dacf36d28a265ed6aabf642dfcabf43bd0a8b838f",
+      "target_declaration_sha256": "828306f58c61d095c4b70d31e4cfe282a6b4cf5a40f4d75d7d87dd8fa92cf94c",
+      "reference_sha256": "425e48ba04aace93af9cf16abf46f7b3cab9fc2d6dcb9869673266ee55be6c0b",
+      "tests_sha256": "2673b0588f33464d8101294dece1c602fe23e973ea46e82e9ac94ab817414c26",
+      "source_lines": 13,
+      "tags": [
+        "iteration",
+        "collection_or_indexing",
+        "imports"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-22",
+      "problem_id": "22",
+      "split": "reserve",
+      "source_task_id": "Java/22",
+      "target_task_id": "Python/22",
+      "source_sha256": "0d8ef00b84b69e9165f1653784bc761873caa8b885557033eed9821fc6589151",
+      "target_declaration_sha256": "cdc8f926e2292cfd9f2c101477eaa7557089745252236a4f4c4e88abcae099fe",
+      "reference_sha256": "2246e06009e79cf06545c8bccebe25a84337c82b1f6da91142271ab7d91cb910",
+      "tests_sha256": "f318242299e2e191aaf7c31a7cb3f2c3f70ef42c52836ee4b8ea0990f644ce6e",
+      "source_lines": 13,
+      "tags": [
+        "iteration",
+        "collection_or_indexing",
+        "imports"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-24",
+      "problem_id": "24",
+      "split": "reserve",
+      "source_task_id": "Java/24",
+      "target_task_id": "Python/24",
+      "source_sha256": "a0bf4f03d58b01aa62dd337ef63d39b880bd8fe8e301979730f0e3d82bbb700f",
+      "target_declaration_sha256": "e93f8b86c0991afd5c9d14d07722fee26d5390992913073c816f225ba2b29afd",
+      "reference_sha256": "f7e27c77ca290320414b5dffdcb96b7e5d90b9b5cf90aa81b21e013b77ba95bc",
+      "tests_sha256": "6fc6be9b6d847a4cdfd205fa8f60532b69b2a5951d0decbe6632ab4b79a33b16",
+      "source_lines": 12,
+      "tags": [
+        "iteration",
+        "branch_or_comparison"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-25",
+      "problem_id": "25",
+      "split": "reserve",
+      "source_task_id": "Java/25",
+      "target_task_id": "Python/25",
+      "source_sha256": "4ba5cc2acc876f78feb4808cc4ce4939c5fabbc1ee160bd63289d21d93b6ef38",
+      "target_declaration_sha256": "a4f2027b6f524e474192880f9ac366e07808d241c346abda80e5d2b8caa50a3f",
+      "reference_sha256": "a2e6f8dbbb2636a76dbe483d776b5dcbc07797bd998c2706e997bda735bb2f76",
+      "tests_sha256": "73a407a1f783c2c76854805f1391fc45a7ca638dcdfd533bcabaaa079d1f7610",
+      "source_lines": 17,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing",
+        "imports"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-27",
+      "problem_id": "27",
+      "split": "reserve",
+      "source_task_id": "Java/27",
+      "target_task_id": "Python/27",
+      "source_sha256": "a3348a5d7796eda3110c85bf2429ca906a1a73b849f2c79575db0e01f38d83dc",
+      "target_declaration_sha256": "0e89cb8c48e182f213d27c5754d3bb282abb992b866969c7a54318324af69e94",
+      "reference_sha256": "1380d45170ab18d1e7152e3d5990ee69ba8cf192ec21ca921e5271efd89ec60d",
+      "tests_sha256": "2d8519e5718be2b4352731feb06cd75e73bef272e42aa8103e65c03f2cd5549a",
+      "source_lines": 15,
+      "tags": [
+        "other"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-28",
+      "problem_id": "28",
+      "split": "reserve",
+      "source_task_id": "Java/28",
+      "target_task_id": "Python/28",
+      "source_sha256": "13a713e07303b978190bb74a5c2aa3df59fdf338bd73f0fc950eab6fca3b796e",
+      "target_declaration_sha256": "c27bd6a174a2b5ce4a047497b8a76a3b76c397c2b71c8e66fa66ce60ae52707c",
+      "reference_sha256": "e81c32cc84ce9bc625ec6913db5adad414c02005b89dc77a1b9a66d9a54d23b0",
+      "tests_sha256": "c952b3bbe94e1fe53025402e6e3408c08e0a2dfa59fcb2d69b52deb9e5b8d839",
+      "source_lines": 7,
+      "tags": [
+        "collection_or_indexing",
+        "imports"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-29",
+      "problem_id": "29",
+      "split": "reserve",
+      "source_task_id": "Java/29",
+      "target_task_id": "Python/29",
+      "source_sha256": "d4397885348bc6b00ba70624a20be0acda787122f184d5805d63c1e25c1d1201",
+      "target_declaration_sha256": "daf841b724256297374de04247fd726797b57c40ad5a42eb99b3404eca6b11b3",
+      "reference_sha256": "57f5e417cddf76920cdb4ad1ec247bd2b412cca40ff938c7fd073d3d44b46f31",
+      "tests_sha256": "0f0ed047e170d9f4362fe289b404e2fdb1c07145a2635dd3e79ab01537b7beb6",
+      "source_lines": 8,
+      "tags": [
+        "iteration",
+        "collection_or_indexing",
+        "imports"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-30",
+      "problem_id": "30",
+      "split": "reserve",
+      "source_task_id": "Java/30",
+      "target_task_id": "Python/30",
+      "source_sha256": "52a72d43fbec26729434608a6d6f130fc9bc2ad86ccba9b1cb0399f1fac257fc",
+      "target_declaration_sha256": "3f615e1c22a634daab8ac54fb83eda5c2d8e6596c854f3f2dd557939a35ae365",
+      "reference_sha256": "b6949a76ea1ec600a892678f266c7169daa93e833e4e0473f1630af5121071b9",
+      "tests_sha256": "533e3ba694731d94cec8d9901bc258bd4aac29d253019857761ab92e9abeaf0f",
+      "source_lines": 8,
+      "tags": [
+        "iteration",
+        "branch_or_comparison"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-33",
+      "problem_id": "33",
+      "split": "reserve",
+      "source_task_id": "Java/33",
+      "target_task_id": "Python/33",
+      "source_sha256": "b6199a8f5c31bc5c89d8b1451b82e7455aee0a5ac7758681dfbbffee7c613da9",
+      "target_declaration_sha256": "1079afc6079ec157f63f90e350bc619fdd2611de5f1a073bea3e28cf246ce496",
+      "reference_sha256": "e45725e2b1c09c7e7b30f2da85adb258cb174b954d7c880f1073457c9cc79e0a",
+      "tests_sha256": "6e7ce0a370b2fe98ff039207fb0d337c66826ec0f50ed4bd805e373e38799edd",
+      "source_lines": 16,
+      "tags": [
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-34",
+      "problem_id": "34",
+      "split": "reserve",
+      "source_task_id": "Java/34",
+      "target_task_id": "Python/34",
+      "source_sha256": "c9ee591a021d1205045e1b2821ab9ab6c6e129383547611ffe694c5901ff9bf4",
+      "target_declaration_sha256": "6217851f6c310065623c091ecc55c7753e096049aff6f067752069b94a02ad63",
+      "reference_sha256": "7e24f28bfab247c3535a79d2ff41463d2a250b0cd4e75f90d83520d10c490ce0",
+      "tests_sha256": "76cbe93f0eed3e83ace20cfcc32bf99fe254d902d4a4f9e5a48704667aa3cb9b",
+      "source_lines": 9,
+      "tags": [
+        "other"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-37",
+      "problem_id": "37",
+      "split": "reserve",
+      "source_task_id": "Java/37",
+      "target_task_id": "Python/37",
+      "source_sha256": "42277fb9585f0e1cfd917533b879e0b865be5e9843510a86f30d616996caf32d",
+      "target_declaration_sha256": "d48168c0385b407e4a19673343eb7fcce4eb269f28409431385ba6e7a48c1acf",
+      "reference_sha256": "164614ca2780e42051d55c0924f4a953c2020ca6d6816cc077ed481112728209",
+      "tests_sha256": "d228edfdb748fbc45af7b278bcd0bdeaefe6ca4754229ee7d989519653577e89",
+      "source_lines": 16,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-38",
+      "problem_id": "38",
+      "split": "reserve",
+      "source_task_id": "Java/38",
+      "target_task_id": "Python/38",
+      "source_sha256": "91c40c3cf129dd2d6880966b4005a76bbdec06dbd8b0b2ca89fce04a6e7a204f",
+      "target_declaration_sha256": "1fecfe0b7d0ca3bb78b0577e1564f11cc83b71c304b40029b154c9e0dbfcdd1d",
+      "reference_sha256": "59815a0a39eada72b063b2caf58bf4ed86a7b1adf72c62e48e8b3194744d96eb",
+      "tests_sha256": "a89d14f861e19c9fa45a343b4b787c433d63e3877073c0781b1e872468b56107",
+      "source_lines": 24,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-39",
+      "problem_id": "39",
+      "split": "reserve",
+      "source_task_id": "Java/39",
+      "target_task_id": "Python/39",
+      "source_sha256": "113a14d6875668a434887e017267f07857b463ca4aace75036d1ba352a6c4859",
+      "target_declaration_sha256": "005a8d73c2536560ec9a4ab93c076e4d8bc7532939d2fd0dcb35fe7b4ddc8235",
+      "reference_sha256": "0aa8d40ebcfbec5e684676b0e3e37a844c2d01f729acd9d1a106dfcccfd42123",
+      "tests_sha256": "483c51191de410f448c39fbc19d2c833ef5674f743cc37bb660a422729e58f68",
+      "source_lines": 25,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing",
+        "imports"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-40",
+      "problem_id": "40",
+      "split": "reserve",
+      "source_task_id": "Java/40",
+      "target_task_id": "Python/40",
+      "source_sha256": "9b2b3cb4e2f478a9ccd62c9f666e161831630a37ca9627b057b836c14536ad4a",
+      "target_declaration_sha256": "39a4e1b5a458467e89e7674aa172d3e7a06e67ead4565261504685b218ce0dc5",
+      "reference_sha256": "bed4b49fc37e69a1974b049dcb122c5b77c07f19166e09206fc685dbbfb7dfb8",
+      "tests_sha256": "5935bd63b66b959ea3a296b749c28dfa2dc60ab04ea59d18abd6e0543cae74d7",
+      "source_lines": 16,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-41",
+      "problem_id": "41",
+      "split": "reserve",
+      "source_task_id": "Java/41",
+      "target_task_id": "Python/41",
+      "source_sha256": "96484616e1bd6a5b80c76ec7405e80d1a3e7051c9c642cdd0f781d67eeeed560",
+      "target_declaration_sha256": "0ecd046a2c8b5c7fa98edbc600610d93461991160b5db1142d415686f283b676",
+      "reference_sha256": "7f9199fcc4b7f4e81bcfc12cbec73b2b3df39b622fce96419bc7101580fa6017",
+      "tests_sha256": "2ec4a220f392ae3378ea2dd5a6116a40a5fd931b9eac5a43b44f5d2914b54741",
+      "source_lines": 7,
+      "tags": [
+        "other"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-42",
+      "problem_id": "42",
+      "split": "reserve",
+      "source_task_id": "Java/42",
+      "target_task_id": "Python/42",
+      "source_sha256": "e880d097ea8b3ef902d243ae89185fe37b9d80d3665698cd66f6e3e598673c06",
+      "target_declaration_sha256": "4630387678f4ba5e51886a9777e533d26dce548298aceffb2823c91d0c66dc18",
+      "reference_sha256": "0b356d41f6fe89cf1b0baa98acbdecab10eca98b9e354e2b657eee667440ac87",
+      "tests_sha256": "b0ebd290e2a2f1407c2d86fd16591eb0e0be57240a9975000850f438e3e42d7f",
+      "source_lines": 8,
+      "tags": [
+        "iteration"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-45",
+      "problem_id": "45",
+      "split": "reserve",
+      "source_task_id": "Java/45",
+      "target_task_id": "Python/45",
+      "source_sha256": "5022f7418def88c0b00d6baa05b65d5c8c6d624f7c40fbb4d239474cb6e5c70c",
+      "target_declaration_sha256": "04c3d9c23d786000403ba67a248f145d410b6daa6d02d9f5e8c569ec94dd7b5d",
+      "reference_sha256": "592aea9a198df5b0171120c604425fe1df65524da2ee7b38a5cf7df96c083ee6",
+      "tests_sha256": "542b9c7c5b4af63fafb10eb5f48520b3b50e39ded55abf8320249f2022a3e501",
+      "source_lines": 7,
+      "tags": [
+        "other"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-48",
+      "problem_id": "48",
+      "split": "reserve",
+      "source_task_id": "Java/48",
+      "target_task_id": "Python/48",
+      "source_sha256": "a391e6482e43c164e24c9cf50d78dff48fec54adccb2557a43ae5a329ab1ff3d",
+      "target_declaration_sha256": "afb2c82de381f0799097f2f9c2c0b40ad1dcbf5ade3d597dad900d056ccaaafe",
+      "reference_sha256": "8d4dd0893aacfb6f4e55e1475c9cbf50fe454a6622e36c480d8fad68c11bdf3c",
+      "tests_sha256": "a879f74cd9da01d52bc74a2acbebe0ab399e241b72f955c12fc69256fac393c3",
+      "source_lines": 12,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-51",
+      "problem_id": "51",
+      "split": "reserve",
+      "source_task_id": "Java/51",
+      "target_task_id": "Python/51",
+      "source_sha256": "a1827df16ba7793029833689931fe659cfc363046435b059d006dc3c77af91ca",
+      "target_declaration_sha256": "79f8ae39653fd96f6ce56f1d81792257214f5e359ce97bc922a2e52be9bb831e",
+      "reference_sha256": "18926728aafd6f4cb56d4f3f44a423591eccac3a385a9b373ce595ad119452c8",
+      "tests_sha256": "5892d4d0829068457511a965cf77a1fe0942106ecdb05836c0d70efb4bd14abb",
+      "source_lines": 13,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-52",
+      "problem_id": "52",
+      "split": "reserve",
+      "source_task_id": "Java/52",
+      "target_task_id": "Python/52",
+      "source_sha256": "f5ad1814df3d872ce2d70ed7f98ccc2bf5aa02b2c6db10293800fc3d807e073e",
+      "target_declaration_sha256": "1eb3d6db5dbf6ae83124474c83706f9405c695213362efb7eb34d5a1758861b0",
+      "reference_sha256": "3c7312ff2d4596b83c3edc7d8562e91bfcb624c27d06489985e7da9dad4ff708",
+      "tests_sha256": "c9064b6c97c54c36462d0dd4d76de1ca894e9e6e0021a8d4e1593fad59200a53",
+      "source_lines": 12,
+      "tags": [
+        "iteration",
+        "branch_or_comparison"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-53",
+      "problem_id": "53",
+      "split": "reserve",
+      "source_task_id": "Java/53",
+      "target_task_id": "Python/53",
+      "source_sha256": "47e07fa2ab89cf824e07e37cf5329b5479e18d38a76a184e47689efa7c3e8da1",
+      "target_declaration_sha256": "fe2186c4a057c24b56312c9d267a90bd47c9db0ad69e203d5d13650a6aebd2fc",
+      "reference_sha256": "22953fdfd7a87c0606220ace7b6b75f4755b5fffca1b450d31b747a00030e01a",
+      "tests_sha256": "7edba28345f2888ec7ed4dea8190474a29fd3a1889b2b89c8eba0f98eac58978",
+      "source_lines": 7,
+      "tags": [
+        "other"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-54",
+      "problem_id": "54",
+      "split": "reserve",
+      "source_task_id": "Java/54",
+      "target_task_id": "Python/54",
+      "source_sha256": "bb63c82366086f8502cf049521473a9e7dea771b595a57a4e3d05655f1f55a95",
+      "target_declaration_sha256": "396c9c086b810356646e3e1ef9309a512bc5ab7c371d0ff7d3476461e64ec79e",
+      "reference_sha256": "9c8e13826972c913c41ac1bb5b09964d8954449b2c0da910422b20af2e88cd37",
+      "tests_sha256": "5a979cb85d81921df380e61680f9b3bd1a39a64da7f657af58cf6dd300f75006",
+      "source_lines": 15,
+      "tags": [
+        "branch_or_comparison"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-55",
+      "problem_id": "55",
+      "split": "reserve",
+      "source_task_id": "Java/55",
+      "target_task_id": "Python/55",
+      "source_sha256": "cff9c78d333347ab2a27ad2c09a38dad58ea617b95dd9dd7b6d0fda47d696e57",
+      "target_declaration_sha256": "abd5b28cac28324c58a0fedbfb81642143dfcc737edaac6359da43eb18b3a38e",
+      "reference_sha256": "f70bdef71e6ed51ead0311419715b7d31794059cea625b3d8348eda2c9e6ab2a",
+      "tests_sha256": "c4d07db0a2947f3815540bdfdedc8a38812ea9408eab0c51c761392bfc38e775",
+      "source_lines": 13,
+      "tags": [
+        "branch_or_comparison"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-56",
+      "problem_id": "56",
+      "split": "reserve",
+      "source_task_id": "Java/56",
+      "target_task_id": "Python/56",
+      "source_sha256": "b5a05e96f5fc67bd71f61b47cb935fc6f6e84dfcc8b1877195f27f28f762d02e",
+      "target_declaration_sha256": "6d2a30f57756304f1b18ffa5c412501b46ebde1f9c89ef3f5f573d44fbf9e941",
+      "reference_sha256": "1da6a70437677c02742f56c3dd1a5dced8bb5af956a3e0b194430269f367e203",
+      "tests_sha256": "5030c91d6563a718656c9573fd41a2c1be04664a1fc02fc75029c840edbdb12e",
+      "source_lines": 18,
+      "tags": [
+        "iteration",
+        "branch_or_comparison"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-58",
+      "problem_id": "58",
+      "split": "reserve",
+      "source_task_id": "Java/58",
+      "target_task_id": "Python/58",
+      "source_sha256": "5ba0d417752707dc2d47279bb497cfbc387123766a1764cadf7c61b2af4da54a",
+      "target_declaration_sha256": "e182a00e68b15f33a22c9678132bd3826173a509c68c79423909b363232b92df",
+      "reference_sha256": "9773a600499f3f4175bfa21ab40ed589a0f165a11508843745674b29de356f36",
+      "tests_sha256": "7f08f2efa261884e36e4de170bef44fb4b38a0a774dc78e93c995013210b0fee",
+      "source_lines": 11,
+      "tags": [
+        "iteration",
+        "branch_or_comparison"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-59",
+      "problem_id": "59",
+      "split": "reserve",
+      "source_task_id": "Java/59",
+      "target_task_id": "Python/59",
+      "source_sha256": "ffdebe11600795b3c392b26ae6f081ba5eb860b770bae2c9c7630852c79bb073",
+      "target_declaration_sha256": "791e44c896a81de306904958ad7b6839079977bae88030e790ff118a19c1d55f",
+      "reference_sha256": "6ffcc1f997999dd8a7be53d80a48a706042603c75caa5dec9e28d6d31afde949",
+      "tests_sha256": "37e66a178ab473c41f68d933670ecd63e779b7eff9453f0ff903937c304ceabf",
+      "source_lines": 22,
+      "tags": [
+        "iteration",
+        "branch_or_comparison"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-61",
+      "problem_id": "61",
+      "split": "reserve",
+      "source_task_id": "Java/61",
+      "target_task_id": "Python/61",
+      "source_sha256": "4aff31605b75c09fc176381546398e083479e9ec418262efc9289cef1852907c",
+      "target_declaration_sha256": "6d2a30f57756304f1b18ffa5c412501b46ebde1f9c89ef3f5f573d44fbf9e941",
+      "reference_sha256": "f0da8aee30e80f0af9403f7e839b144d5f3d013996e1d820dcc36ab73773632f",
+      "tests_sha256": "df1dca85dc43fd5c9e259cb8ccf27040a588ff53ab69727e6913c061560d4c2f",
+      "source_lines": 18,
+      "tags": [
+        "iteration",
+        "branch_or_comparison"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-65",
+      "problem_id": "65",
+      "split": "reserve",
+      "source_task_id": "Java/65",
+      "target_task_id": "Python/65",
+      "source_sha256": "15b87cfa80c57212e1cd905929500347d2e19f58864597405518dcc9d8c45770",
+      "target_declaration_sha256": "640c7ff1a7d2cca9707112199163a142e99c2165ab54e47d67883b8457b5dba3",
+      "reference_sha256": "5da5f51c95f43e1611eb4f346cf6f3b21be3eb374977309cba48ebafeb67a3c3",
+      "tests_sha256": "53f26bd159198d53cbb46d20d6c1d3c0b6666bb92dc5cf3c0fa61b57c159017e",
+      "source_lines": 12,
+      "tags": [
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-66",
+      "problem_id": "66",
+      "split": "reserve",
+      "source_task_id": "Java/66",
+      "target_task_id": "Python/66",
+      "source_sha256": "87368134c2164031c3e31bf4b1dde647414f5e0efc067422818136cc614e2e3c",
+      "target_declaration_sha256": "2997ea8be020551e6adc1e59bc279affd66b73591594d9b3ac8748c2b3030407",
+      "reference_sha256": "91645f3dd1f6dba952ca29496926b9fcbc0f8f6dab4321fd889c353151acec77",
+      "tests_sha256": "ef87c457313f6c5aeed4994974e5a0472df35cc817458f97e0599a903f98fbf6",
+      "source_lines": 13,
+      "tags": [
+        "iteration",
+        "branch_or_comparison"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-67",
+      "problem_id": "67",
+      "split": "reserve",
+      "source_task_id": "Java/67",
+      "target_task_id": "Python/67",
+      "source_sha256": "323b1f97d606a0ef68df185dd13ef636741c20512b1c82cb16f615631a9d0bc2",
+      "target_declaration_sha256": "8558e264b5980fb7c85f0406be513457b2ba8c410130f7295047dca66979df98",
+      "reference_sha256": "16fc2ae7844a20c5122a196e153d9b9cc0dc601820ef07cbb3a2be8c707d32b0",
+      "tests_sha256": "1f1987c5c1989c4630cbb530482f55508067a2e0f1116b78233d632c2552fe6e",
+      "source_lines": 14,
+      "tags": [
+        "iteration",
+        "branch_or_comparison"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-68",
+      "problem_id": "68",
+      "split": "reserve",
+      "source_task_id": "Java/68",
+      "target_task_id": "Python/68",
+      "source_sha256": "8caa547fccb79ad9cca6a9a8bf702710a93531ce00313d728d1e66e4576c076c",
+      "target_declaration_sha256": "774687d257eabf1bbf1b863768ae1bef4aed7478c5e4005a9198276a19951e75",
+      "reference_sha256": "463871bfd9158cdee6071eb3595f892a1bd8aee972727c6ed3467443ee4229ff",
+      "tests_sha256": "512480f7b89e9323f14251aa6e9534fc049d1cd61119d078e59f19f3f9151bc1",
+      "source_lines": 25,
+      "tags": [
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-69",
+      "problem_id": "69",
+      "split": "reserve",
+      "source_task_id": "Java/69",
+      "target_task_id": "Python/69",
+      "source_sha256": "38b45a2b770e7ed26f3f27a81eaeb292b609397d81f7046cd420c9d41e0e1f97",
+      "target_declaration_sha256": "8fecd9b0ead2004b35f2f4901ca3e05729743b48ce59f6dd5c9ba62576c91847",
+      "reference_sha256": "8f8fce9c050bddc89cda9d1d7c2593a11a05b10aa7212e517b15e45a5bb97431",
+      "tests_sha256": "7b510e423996b68b8216c413b65e278ae00a3872bfb40ca93a7eed277f7f7328",
+      "source_lines": 17,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-70",
+      "problem_id": "70",
+      "split": "reserve",
+      "source_task_id": "Java/70",
+      "target_task_id": "Python/70",
+      "source_sha256": "3188558fa749b98fca395960952dfc92cbadac31bd5a96ffeb9b0ee53626ac35",
+      "target_declaration_sha256": "3e3ec47ee0d399a4acb381d700bbbe004b68014d5c9731aa5cbf46fe83d7895b",
+      "reference_sha256": "7e19308e8d08cd17676aa170dfc8324d199c9f070560dcf5a083306ea45d3b70",
+      "tests_sha256": "1008658e176e5f2eabfbd28c94c1c26ba7793c6ffa2a2c6eb11642d723411071",
+      "source_lines": 19,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-71",
+      "problem_id": "71",
+      "split": "reserve",
+      "source_task_id": "Java/71",
+      "target_task_id": "Python/71",
+      "source_sha256": "f37f22338c56f60904bfeafb819eae57095866e4aeeff78f91c99859c50374c0",
+      "target_declaration_sha256": "4fddd2e4c969638f8b1cb48af1ac006bc52975d1a172bdda40e55fa5640c4ba3",
+      "reference_sha256": "1b7b6f64970d9e56dc04f990aebe7768e8795b36644ee89df8536f32420a33c1",
+      "tests_sha256": "9f7edcb7981109cee9ec73f6b6b7e564f95301a58e1cf04850007d27d1c3a072",
+      "source_lines": 13,
+      "tags": [
+        "branch_or_comparison"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-73",
+      "problem_id": "73",
+      "split": "reserve",
+      "source_task_id": "Java/73",
+      "target_task_id": "Python/73",
+      "source_sha256": "80e9d9909c4c3b62bf2d5755793a9ced5e872b3f7b122756168c0ca6e081ee54",
+      "target_declaration_sha256": "29f4d60e367dcffd61eeb2132b75cdc9b85176f519b3ef5b6c48a6da23ad9f93",
+      "reference_sha256": "9eba081dbf3598745c3c1d7b168374aee188272d4cca60437c9be3fc55c15c57",
+      "tests_sha256": "9639844655ed3711bdb063e83f6a77a884fddc9db69a158d956978ee465fc51b",
+      "source_lines": 13,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-74",
+      "problem_id": "74",
+      "split": "reserve",
+      "source_task_id": "Java/74",
+      "target_task_id": "Python/74",
+      "source_sha256": "09cd5bbe22e39aa690f40aa6e69158317e1fbb1d9dbaad6d57179927e9415556",
+      "target_declaration_sha256": "baa16a3f81c091619eadef5f7a4c634de860e5f6d7a11ad63f08b28275c822a1",
+      "reference_sha256": "c2395427ea6c34e3cdde921fe51f534db34564fcdc158ae9b31596fe2b39c5db",
+      "tests_sha256": "812859d4726fd793ea3ca0700b1890835d578afe9c54ba5b4997762317bbefa1",
+      "source_lines": 19,
+      "tags": [
+        "iteration",
+        "branch_or_comparison"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-75",
+      "problem_id": "75",
+      "split": "reserve",
+      "source_task_id": "Java/75",
+      "target_task_id": "Python/75",
+      "source_sha256": "009a367745265707cbcb766e86929282690742bb89c1988e2d17ffb8a19e1e7a",
+      "target_declaration_sha256": "4e5a9146fdf7b819478315b1a9548152f3ed23a11e8927b2a08f0584aa3af4e7",
+      "reference_sha256": "4334b9dd6ce7d0261f8d4711227550d5f5d8962f203bdf600729fcefd7e8da07",
+      "tests_sha256": "586ae4a12c6886da9144178ad288335e240cbff203370f920ade8c9f2b405349",
+      "source_lines": 35,
+      "tags": [
+        "iteration",
+        "branch_or_comparison"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-76",
+      "problem_id": "76",
+      "split": "reserve",
+      "source_task_id": "Java/76",
+      "target_task_id": "Python/76",
+      "source_sha256": "e1d11fb7ef11b4eb378eb7434c88111b965a2aeb7ab3ff9821820e3416722b44",
+      "target_declaration_sha256": "59e978c57629e63875f7fbf6a93379fd935c1fca88437610bab193ef0f9f7660",
+      "reference_sha256": "0afe46591cce608344b4e6a1fbf032878abd27dbecf025d87146888f7015ca8a",
+      "tests_sha256": "ec81d6d378113a40dd9ac76d1f6c2a2c956aef55f2ae5db746f53060bb410d1a",
+      "source_lines": 14,
+      "tags": [
+        "iteration",
+        "branch_or_comparison"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-77",
+      "problem_id": "77",
+      "split": "reserve",
+      "source_task_id": "Java/77",
+      "target_task_id": "Python/77",
+      "source_sha256": "12e3fc52ec7859fa1fcfc38e705d80a59ba168c7154ceef05933680e3d7f7b7d",
+      "target_declaration_sha256": "1d74ec55502f29001675d057fea3f26da7d80cbdcf9a11552501e000e52c4922",
+      "reference_sha256": "fd07b454a728347a98a66ff3e439c859e631d01bf5a8210a9e806ae7081b094b",
+      "tests_sha256": "e55e8610850dad72818827781027fc31a47834b9976e95208e88814f681f44c4",
+      "source_lines": 8,
+      "tags": [
+        "branch_or_comparison"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-78",
+      "problem_id": "78",
+      "split": "reserve",
+      "source_task_id": "Java/78",
+      "target_task_id": "Python/78",
+      "source_sha256": "37776f7deb44a9307c085322f9083d361b2de4b5f07eb857f70cb86ebeb0599c",
+      "target_declaration_sha256": "2df19d9b67a41567150cabf995ed584c568e4078143018be65960a3a6ac26ec0",
+      "reference_sha256": "245da2b0f276704ab56502a8b3caa146b066a9b99787ffae3db41df91c804c5a",
+      "tests_sha256": "af1bfedc2c98c7a471e910e5263f515da91119f33f9a68e74f5be1c6cbbe73b3",
+      "source_lines": 14,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-79",
+      "problem_id": "79",
+      "split": "reserve",
+      "source_task_id": "Java/79",
+      "target_task_id": "Python/79",
+      "source_sha256": "070cc8823a5c11cf015217782244cddf3918e8ceacd3b1e29e6baad04b7dc2fd",
+      "target_declaration_sha256": "e870fef8d827c1403268b26420e89150e588dbec95dca8a6c6a7a8cad02b2f75",
+      "reference_sha256": "8ec15fdd6004ecdb67d61fe610994ee59b4fb47e418acb1e500b658aedd443bf",
+      "tests_sha256": "a8aa435c3d07fe2a277b39af51e3caf8c09a2e21a3e8d320f978e53ff0ca0141",
+      "source_lines": 7,
+      "tags": [
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-80",
+      "problem_id": "80",
+      "split": "reserve",
+      "source_task_id": "Java/80",
+      "target_task_id": "Python/80",
+      "source_sha256": "dd882cec4519499a2fa7d6b2e05f43b74f519360953e49a3c583e9b5aeebfec8",
+      "target_declaration_sha256": "4eb888828421de2004f02d3cd73dd6942d68a7882c91af378d3d272db7fdc37f",
+      "reference_sha256": "729fcffe18cb6832a5a46850e31d9ed46a888f94b039b882d63cbc4ab9810f74",
+      "tests_sha256": "70db994b9f41f130b4b81732e84553147e4fe94233ec7e01127bb820ed0621dc",
+      "source_lines": 15,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-81",
+      "problem_id": "81",
+      "split": "reserve",
+      "source_task_id": "Java/81",
+      "target_task_id": "Python/81",
+      "source_sha256": "0b35f9f0c6b49896edf3f8d76c266c0c1e2e56a6050deee997ff12da9c717708",
+      "target_declaration_sha256": "8031e168ed26c0450d517b21081f7cb72786e275d0bb3342c2376516f11d982c",
+      "reference_sha256": "1eab749945af35ff32a958996b7e4fead8d052a8389398029f4affa4cc0cf186",
+      "tests_sha256": "a711344e2e26509fdfc8d38a9cc2fdd157c4faeb49eff0d119662d7d8347fec9",
+      "source_lines": 37,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-82",
+      "problem_id": "82",
+      "split": "reserve",
+      "source_task_id": "Java/82",
+      "target_task_id": "Python/82",
+      "source_sha256": "26e805305f258ce19b02b3090c3875767c95f2d261d3528aed1a64ccdf104da6",
+      "target_declaration_sha256": "37903f4a27409028428ac0b6032518cd9d60f99419b4427d494de8a3f785f3c8",
+      "reference_sha256": "fecef540e43d77435aa73af162ec093a06bff607f793be2199b2e0a4f01d5c29",
+      "tests_sha256": "478d21770550623d8619e178365cf1e9a54a27df46e056a862bda17e1d39f81d",
+      "source_lines": 16,
+      "tags": [
+        "iteration",
+        "branch_or_comparison"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-83",
+      "problem_id": "83",
+      "split": "reserve",
+      "source_task_id": "Java/83",
+      "target_task_id": "Python/83",
+      "source_sha256": "3a0fb5b49b3228734bd99a363b2c4423f03431da090977aaa45f8e9859e7b4c3",
+      "target_declaration_sha256": "d467263094051c7def737bc5d8bb702c3fcba0fbb5b6840b1baafa3c8237664a",
+      "reference_sha256": "3bb4a9699d425f2c2991dd8d3cee511a26c9453b77bb9ad1cfb4990601f6d3a0",
+      "tests_sha256": "7d86774264de671c1528fd9ce62dcd489c975283e235216cf8ddaf77e0632e15",
+      "source_lines": 10,
+      "tags": [
+        "branch_or_comparison"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-84",
+      "problem_id": "84",
+      "split": "reserve",
+      "source_task_id": "Java/84",
+      "target_task_id": "Python/84",
+      "source_sha256": "a7b87e6b8f6edcb00cf583d1674b41921423e5cd9e87c3cfb224eea361276608",
+      "target_declaration_sha256": "19dd429194d08f53cdeab933ea4fe485eae5dbf46782b08d97134b4fb6b7f6a0",
+      "reference_sha256": "ad66fc28a750ca5db02b73f393c4e24bc7d99eafe75a22392876c61ba7a22ed6",
+      "tests_sha256": "806c91fb76884553755a4a72c5ee81e1ce5d8ef12ad104c857aefa0855332519",
+      "source_lines": 11,
+      "tags": [
+        "iteration",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-85",
+      "problem_id": "85",
+      "split": "reserve",
+      "source_task_id": "Java/85",
+      "target_task_id": "Python/85",
+      "source_sha256": "c5ab645c950fa6492b748d5dbae6694fe3ba880718c708992cadc111f27c079d",
+      "target_declaration_sha256": "58276b596cdf379372fc2ec47b7067ba04e63c88188d6fa3cbdcd1dc6398f904",
+      "reference_sha256": "4d6d69bceb7f8c82ec8e1e8bce6220cfb5b5ccc6f37b38af7d6c669fa567beee",
+      "tests_sha256": "e7ccdc7da34961daec298ca977ad9733ba79925869fad7c987b9177f0e592df9",
+      "source_lines": 13,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-86",
+      "problem_id": "86",
+      "split": "reserve",
+      "source_task_id": "Java/86",
+      "target_task_id": "Python/86",
+      "source_sha256": "557998c5080d481d9292ec9b892e9d2c4c26be5f51d04e2199c7a53feb820fe5",
+      "target_declaration_sha256": "faf3e7f9082a0dc73fddb2a95cc72ff36a93357786eb356a4861f37a18cb0935",
+      "reference_sha256": "57c53e939776cd4e50a2891b55b9f1e559939a15498669b8cecdbaf995fb0c76",
+      "tests_sha256": "13749ec8d903c6810c2a3dc620ba9acbba89611b87f3029fa8bf3638b4d71cd2",
+      "source_lines": 14,
+      "tags": [
+        "iteration"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-87",
+      "problem_id": "87",
+      "split": "reserve",
+      "source_task_id": "Java/87",
+      "target_task_id": "Python/87",
+      "source_sha256": "2a192578d084124ef234241c6900bc80980b9ae9bdb61184019be31fe16705b1",
+      "target_declaration_sha256": "e068ae9c3d091dee421b95aec28cd94349296ce57f597f271d1f741b2b358ab3",
+      "reference_sha256": "ddeacbb465c2ddff452f1acc88a4c9a6436a798e7ad2b76010784dbbf34c23d0",
+      "tests_sha256": "29001c21ecba7f7395ac0bc0d17c1ea78eaad1282bf966a6402195bb9f54f24e",
+      "source_lines": 17,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-88",
+      "problem_id": "88",
+      "split": "reserve",
+      "source_task_id": "Java/88",
+      "target_task_id": "Python/88",
+      "source_sha256": "7a3b85230488ec295f95f10f68a83816269bce84016bb399cede55148ce54667",
+      "target_declaration_sha256": "b45abdba77200a967ca5067635f695d7a95ea7efa38c320737e0a3990d033cf7",
+      "reference_sha256": "b6cbf2eeb559f42f74180988ef099cf863131d94205fd8e2c933a471a0eab862",
+      "tests_sha256": "94d6fa94f46c99d870fd0ac09ed7b75d5006b057f824f3617c6a606f751b20e3",
+      "source_lines": 16,
+      "tags": [
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-89",
+      "problem_id": "89",
+      "split": "reserve",
+      "source_task_id": "Java/89",
+      "target_task_id": "Python/89",
+      "source_sha256": "3cdf80179810179af2e25b9311569d8beb7692548197282e567d0f0c34f7e2e5",
+      "target_declaration_sha256": "cefa94ec3b285bb8a73af4f920236e7c5b6e0342ddf7a9d8214d912b52e63039",
+      "reference_sha256": "3ec749294478a69abdb74350ca83790bd3a3c9ac75e990ed18c61fe1e7c4fc6c",
+      "tests_sha256": "db10f3d1d216ae594164607d85bc649c20c9c9a34a1c540054f5c42321462c90",
+      "source_lines": 15,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-91",
+      "problem_id": "91",
+      "split": "reserve",
+      "source_task_id": "Java/91",
+      "target_task_id": "Python/91",
+      "source_sha256": "1f7e980b9bc3624710b7ae1fc95b0f5d835ad19c6b53aad577c6f9e352afac5c",
+      "target_declaration_sha256": "5172b06cc24623c2711f9748ef808dcfbec9dac1e3fc0da276e01f669f90fdd0",
+      "reference_sha256": "1716f8d5127a3f49392207fea59f596eadb7e60d8f2269deea4010a8b7f4f9ce",
+      "tests_sha256": "05cda7f499bf41e01945f07fba49976dcffbddaa40b0bbd29e0515eca33da3d4",
+      "source_lines": 14,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing",
+        "imports"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-92",
+      "problem_id": "92",
+      "split": "reserve",
+      "source_task_id": "Java/92",
+      "target_task_id": "Python/92",
+      "source_sha256": "e18903e5df875d6d73cb9623d148b00045be449a20fc307b0ae59ae33a98894a",
+      "target_declaration_sha256": "753000b826869304660c3cbf0a3c8bbeb839eb7e143de6e569590244fa3deb32",
+      "reference_sha256": "4675ad8cb17141cc4278fdd9af1443cc746bc91b8ab1546cfd7a80794db59172",
+      "tests_sha256": "104cf0728dd2b939768bc9731a3932e48e22db0ab1a2f262c265999cb94375a7",
+      "source_lines": 10,
+      "tags": [
+        "branch_or_comparison"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-93",
+      "problem_id": "93",
+      "split": "reserve",
+      "source_task_id": "Java/93",
+      "target_task_id": "Python/93",
+      "source_sha256": "72fb84d66f54fa2df33e3086dcadabcec0a265276de47e02267fb08433b9c57b",
+      "target_declaration_sha256": "8359d878e4c5062f49507dd329d29af3d71becd4c40c140ae8fd4cc66e6f3211",
+      "reference_sha256": "ba0fa40d5e41a583fac7b4fb0e23707915f3182f5028599b2c0eebf1c8cf9a1c",
+      "tests_sha256": "3508d21cadac559087f9cad25eb5f3cb9ca84ae648dae5dcfc0ef9d785596eca",
+      "source_lines": 24,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-94",
+      "problem_id": "94",
+      "split": "reserve",
+      "source_task_id": "Java/94",
+      "target_task_id": "Python/94",
+      "source_sha256": "2a7d64460b96dbdf5c7e13106a1d55a60550438239487589b9fa0b58ade81d53",
+      "target_declaration_sha256": "59800fdcfeb643181f8ae071d7a76556d2c89a15a5517cac25dfde640a30f765",
+      "reference_sha256": "368db3ab33f782ab827ff75bba872ff8b2ed7d92b5c67709c2c062c4c7a75b5f",
+      "tests_sha256": "098c2c14282126e64abd5240b8458618191009dc11e94f3fb32acd553fd44a7a",
+      "source_lines": 26,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-95",
+      "problem_id": "95",
+      "split": "reserve",
+      "source_task_id": "Java/95",
+      "target_task_id": "Python/95",
+      "source_sha256": "f562a1259e1f01c911c2285c39b0bdc32c67a2cc57f71b5bfc4011fe2761572c",
+      "target_declaration_sha256": "398f336aba4a72eaae42d9cfa08bc8384c4548f19c0ff78ed7317c6d17d30aa2",
+      "reference_sha256": "03f8dcf15792000ca5cf09a968c35cd93d3d20bd95c14aafc7f1fc7c083d70ec",
+      "tests_sha256": "f8f1195bb65b06169f38fa6cba235b5019405734c808960cddbda1be35a7c3e0",
+      "source_lines": 40,
+      "tags": [
+        "iteration",
+        "branch_or_comparison"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-96",
+      "problem_id": "96",
+      "split": "reserve",
+      "source_task_id": "Java/96",
+      "target_task_id": "Python/96",
+      "source_sha256": "e9d18721e6966aed506c7e52dc31fdde07d7af766d9d52087e2723a35fd3ad20",
+      "target_declaration_sha256": "51326ab4f19583d163aaa8fdf278652d276a20afc4975a7674edafcdd0985e16",
+      "reference_sha256": "9551573265db3f6da0ef3922b27ea6e44e6997bf728e5440e90b52b8db9139b7",
+      "tests_sha256": "20f59e31ea86d1215e8bef88c7e2b5be34e2a59a5e1a78f846bfb268de2d960d",
+      "source_lines": 20,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-99",
+      "problem_id": "99",
+      "split": "reserve",
+      "source_task_id": "Java/99",
+      "target_task_id": "Python/99",
+      "source_sha256": "5be6c38836b20c5b2cca6cd511be66559af71964cb480190e2ac40bb06b1b095",
+      "target_declaration_sha256": "97766fb69145e32a4cf9f3fb9e35a66474f53fcbe9abef7a7510fd93a04ac28a",
+      "reference_sha256": "216dee9baead660bf103d73bb68de5878f179b9c2a2153366b3f4b86cd75f2e7",
+      "tests_sha256": "942cc0183a4abfa7a2c20b8a771525c82bc09bca982ed36f20356a722792186a",
+      "source_lines": 23,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing",
+        "imports"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-100",
+      "problem_id": "100",
+      "split": "reserve",
+      "source_task_id": "Java/100",
+      "target_task_id": "Python/100",
+      "source_sha256": "dc4f2f819078b72b011288333fe9ad1318d859e5688064bd7b17074838422ffb",
+      "target_declaration_sha256": "89693ab3cfb14875773b4f217fd308552023652ee012350920c47e98d6afb9fe",
+      "reference_sha256": "02a827ce094dc4a4ba8f50ac588ecbb93f85ba963e1ce30070228dd5651cd109",
+      "tests_sha256": "5b59078ab2f40c4975deaa08822e2b2db69c585f494072c66ad1eb437e14033f",
+      "source_lines": 11,
+      "tags": [
+        "iteration"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-102",
+      "problem_id": "102",
+      "split": "reserve",
+      "source_task_id": "Java/102",
+      "target_task_id": "Python/102",
+      "source_sha256": "b21cfa618b3b631c52f917a90eec1c2d8e21a69df643c191e5010122029c6080",
+      "target_declaration_sha256": "e5ed3a5f038a15d76affc98d3c3d6946aac869e08ac520eadcbe0faba72b99cf",
+      "reference_sha256": "87794f7833789813ee1132480381c2470615d45ed374e9ee17081480768669a1",
+      "tests_sha256": "0d41a890d740397e65ca0a7669627d2a7429f1c1603aba780f6178d755c7b868",
+      "source_lines": 16,
+      "tags": [
+        "branch_or_comparison"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-103",
+      "problem_id": "103",
+      "split": "reserve",
+      "source_task_id": "Java/103",
+      "target_task_id": "Python/103",
+      "source_sha256": "9173d54bc79c18c0bd3e264ec23f2628034b13703cf3f34c6e4e043812e8457d",
+      "target_declaration_sha256": "ead8b768029c156e3b0abe8f8e3f78b857f4ed242506eb7c9be531bf79562b07",
+      "reference_sha256": "f2350d8698202166a982b2a932c6589dbd96b86cc8337f3b2eb3953839a59cbb",
+      "tests_sha256": "d63bd5e928dac1894071d512c615bc7b93235d04d84d7305a90bdfbbbf69f6d7",
+      "source_lines": 10,
+      "tags": [
+        "iteration",
+        "branch_or_comparison"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-104",
+      "problem_id": "104",
+      "split": "reserve",
+      "source_task_id": "Java/104",
+      "target_task_id": "Python/104",
+      "source_sha256": "0abd02a9f99bbbf1a025b6d52e01df683e0867d110fde610ca6294260bfd07b6",
+      "target_declaration_sha256": "2d02c37cab02723060dd086b09db13251852285638fe81751db244ef932bb390",
+      "reference_sha256": "a380224518cee9d653f90e6cbf368b13965990bead0850075dfbab9fc3859a0f",
+      "tests_sha256": "3e9454d168bcf2393f5ae17ba1d541727ac5597a8bc032631a608da17fcb738c",
+      "source_lines": 21,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-106",
+      "problem_id": "106",
+      "split": "reserve",
+      "source_task_id": "Java/106",
+      "target_task_id": "Python/106",
+      "source_sha256": "faf1da6bbb2d65dae62cd34997ad08812af6dab25b83c3b86860db63b3671940",
+      "target_declaration_sha256": "0ed4395247eec723409b3d2ad510e8ce9fa5e8acabd723d2e245f4e18d292abe",
+      "reference_sha256": "481ece02e461292c9486cdae4a21eeb044bcdf0841b0909d8b35e3ca816f5801",
+      "tests_sha256": "e10add025093a0029da833a0f6329e96c43b5e6fc9efcfc886fffe421ec7c1bf",
+      "source_lines": 23,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-107",
+      "problem_id": "107",
+      "split": "reserve",
+      "source_task_id": "Java/107",
+      "target_task_id": "Python/107",
+      "source_sha256": "6aaf063640cc8c28b674d9afadcd90d42bcc65a9f6d9c4c42fb23f9bac71a18b",
+      "target_declaration_sha256": "a83e2eecedee2f90b36095c6a6a79d15ff7f755783bf6d319ee3c47e7e0633b8",
+      "reference_sha256": "e1e9da166192ee3c7cef105a186862ec5e7f1b97901e8402354c51b50c21b6e9",
+      "tests_sha256": "33dab7ebb3437bf5c8c5b0919606662cdd753a6695821a29f7282fbdb2c02d07",
+      "source_lines": 17,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-108",
+      "problem_id": "108",
+      "split": "reserve",
+      "source_task_id": "Java/108",
+      "target_task_id": "Python/108",
+      "source_sha256": "582cb81d2ca89dd623d333f2970705093940a0e0b72a6d734c68ee5344dc5564",
+      "target_declaration_sha256": "3ab78f27e0a95bf2a87f2569adac3b08cbf32c4813b9ad10c0fa8350bada6dfa",
+      "reference_sha256": "50faba993f92d7bee46ecd2116e78c8b9ffda8ab8b45e34853033d9f714aece0",
+      "tests_sha256": "378741c062607dbcdef2ea2e12354917064baa9a01e3bb553bf0a7b4496fa1ff",
+      "source_lines": 23,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-109",
+      "problem_id": "109",
+      "split": "reserve",
+      "source_task_id": "Java/109",
+      "target_task_id": "Python/109",
+      "source_sha256": "0bbdbb685e08a44fd3f7c10c428696ce4d99ac89848e8ae32067867128a57528",
+      "target_declaration_sha256": "7034e8091f09590b1d7aa07b505a094224a8951e317832c126490a42369f71b6",
+      "reference_sha256": "fc5f11a8b91331f1ff4737d2e683699116332594aa9555fabbf62864db550091",
+      "tests_sha256": "a6d021944698d0f94fff6c0c0d96a1670fa5e6be27b7288017455e881f9d25e5",
+      "source_lines": 21,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-110",
+      "problem_id": "110",
+      "split": "reserve",
+      "source_task_id": "Java/110",
+      "target_task_id": "Python/110",
+      "source_sha256": "9e6cd1ef9faf92501bc5832e991bf17ed16755b932fad0de723a98dfbb6af355",
+      "target_declaration_sha256": "7afc9abbd61bf563bfa2323a6c688a13b4c579d43d72789df3881418fe08ad65",
+      "reference_sha256": "43215b72984d8c34fc39791a7c613d9a175d05f52d0195c609257a59c007b9da",
+      "tests_sha256": "3942a48bba3cb0a1138946039e1678ccf51d41d508da2ac18b09258d7eb1e874",
+      "source_lines": 21,
+      "tags": [
+        "iteration",
+        "branch_or_comparison"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-111",
+      "problem_id": "111",
+      "split": "reserve",
+      "source_task_id": "Java/111",
+      "target_task_id": "Python/111",
+      "source_sha256": "91c43abee60b11b418bf51c28ae945de07029f0ce381229e4ba512462713a4d6",
+      "target_declaration_sha256": "b26ac13dc250ffbf6b07d332be2d0f68e888e62a83d7bc9e11eac4d83ecc5fb6",
+      "reference_sha256": "b08e0cd265115bb6a3dc26dd355d4c1eb9cddc66be06d8d2ddff95aa227580c4",
+      "tests_sha256": "82fb14c2ef69c4fc0a103ec528be1ca89b9ae30e29f49bd48de020ac1238a1cc",
+      "source_lines": 22,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-112",
+      "problem_id": "112",
+      "split": "reserve",
+      "source_task_id": "Java/112",
+      "target_task_id": "Python/112",
+      "source_sha256": "7e4760476364b8328405587a7e2e3f58253910ad47f0ac41c5429ada98847190",
+      "target_declaration_sha256": "1aa6c312967e4229edc65aac2e996ed8c9d9b4f073b182d05188fcb3461f6a75",
+      "reference_sha256": "05307f042e31feeb2e2876d007f3ec73d1a85d4c7a9492a9bed0e2b45610e6f6",
+      "tests_sha256": "6e5635cab8aadac0bb8528baefb98cd665a75fa813c561723480acf440b4a501",
+      "source_lines": 13,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-113",
+      "problem_id": "113",
+      "split": "reserve",
+      "source_task_id": "Java/113",
+      "target_task_id": "Python/113",
+      "source_sha256": "4e8993fcb3673cf18731a465a653c6792dc4cbebb78b38498b41ed5815d84421",
+      "target_declaration_sha256": "bb01c074ccf4fe39db300078deb86e10edc87d28e6bad6b440630c1e9fe59c32",
+      "reference_sha256": "f4b98eb52a96bd36ff595cecfadbc1d11ad59c3710c374afb7bae4fdba282501",
+      "tests_sha256": "72d9950fc79f76e3007e3c197df983f5a96692d1c1e56d56e5a0ce0637e4f589",
+      "source_lines": 17,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-114",
+      "problem_id": "114",
+      "split": "reserve",
+      "source_task_id": "Java/114",
+      "target_task_id": "Python/114",
+      "source_sha256": "6e1baabc28b07013507fc9260083e516241984c8cc93ef6fbbe9e4ca9559d329",
+      "target_declaration_sha256": "78711df4c055049cae824e33c4e4fafd7ef0d6491124b0ab290aeb387aa8893e",
+      "reference_sha256": "8272536511af826bb0a63c6336c7dd188a2ff8228ca9d54daec9099418713a30",
+      "tests_sha256": "e3dba9e407149796c8de722bc47ff5c4714daf0cb58ec5737d1e773b3d464751",
+      "source_lines": 18,
+      "tags": [
+        "iteration",
+        "branch_or_comparison"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-115",
+      "problem_id": "115",
+      "split": "reserve",
+      "source_task_id": "Java/115",
+      "target_task_id": "Python/115",
+      "source_sha256": "a7311a1d21e0304c85d36d7602e14da30ee4cc2fbd3ba29011de8bcb03ebdcab",
+      "target_declaration_sha256": "05ad8b1f399e7c6daf1c68e5cbcf4ab51a696bc3403d3b89be3845521f1a240a",
+      "reference_sha256": "0eb468c7101b4eefdb0278da99835f9f9663ff19bdb7f6332314089a0ed2fad0",
+      "tests_sha256": "36a4df49c5a3ec7100dc6b8315b4c7249650bc327fa9696611e8262cb1df2b54",
+      "source_lines": 11,
+      "tags": [
+        "iteration",
+        "imports"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-116",
+      "problem_id": "116",
+      "split": "reserve",
+      "source_task_id": "Java/116",
+      "target_task_id": "Python/116",
+      "source_sha256": "5991108acc18e8f86e3155f87f0fd82749db6ab381a5515b2892d563c3fc623c",
+      "target_declaration_sha256": "92a5248226631fb1aab6fc80a5176a07811eb14898e40fcce6bce15d931688dd",
+      "reference_sha256": "522ea0e098d7b0ff9d5e0473c7d879b18ff9dfaff040140d90870388367c34b3",
+      "tests_sha256": "055d6acde6de59908ff5a612d7d08f9249c93fb170a3c604d021ab63ddaf97fc",
+      "source_lines": 22,
+      "tags": [
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-117",
+      "problem_id": "117",
+      "split": "reserve",
+      "source_task_id": "Java/117",
+      "target_task_id": "Python/117",
+      "source_sha256": "48003fb8849de6c83dfdf149f7fea31fdf65b54f8a38909eb6c6799303e53890",
+      "target_declaration_sha256": "11d8746b1f28e057a8544c5d830483e8743e478bad70f9b369e2db2a12810ff0",
+      "reference_sha256": "ba745d1f39bb0881521d3668d2a3c903d0aa10217805e1b77935188644171184",
+      "tests_sha256": "d659b002b415e9eede8a5c4b7903a45e75524018b47eb85b8cc1c07a215e9217",
+      "source_lines": 20,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-119",
+      "problem_id": "119",
+      "split": "reserve",
+      "source_task_id": "Java/119",
+      "target_task_id": "Python/119",
+      "source_sha256": "929ffb7c7ad39a74a4b6aad4c7001088b0b5a9490a36635ad4063a64827c4f78",
+      "target_declaration_sha256": "1c2f087ec710d49a28820d82dc85a1ca320206a4d1bb8d765bf93cd9d21c2d4c",
+      "reference_sha256": "6cfeeb7f7ea11e39bc7c43976222344d676c9cfbf0e93947780647f9c7af9b5b",
+      "tests_sha256": "0c8b923a3382e6eabbf97b203f53247c8ef0a231af285bbd48ff303a1874070f",
+      "source_lines": 24,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-120",
+      "problem_id": "120",
+      "split": "reserve",
+      "source_task_id": "Java/120",
+      "target_task_id": "Python/120",
+      "source_sha256": "049981156031294f67fe40a1051c66991ee0a3c4f68848b6cc0bc8f3434e2408",
+      "target_declaration_sha256": "f85cd2fa54fccaaeafdbb64935a47a8b46a774665a74e98bfba2a05693186f20",
+      "reference_sha256": "58fdcbaf4e7be004cd5a8cd6e3912a7047a88e04ed43cde7ab260c22a1600571",
+      "tests_sha256": "52766d289cfa3f4ba1bb9c0aa09b0f27336244dfb51d9191eb2f503fcc2340bf",
+      "source_lines": 12,
+      "tags": [
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-121",
+      "problem_id": "121",
+      "split": "reserve",
+      "source_task_id": "Java/121",
+      "target_task_id": "Python/121",
+      "source_sha256": "1e31fe17a61f7eb511dc257562489fe4d049f5b26f97573a568e1f610f449555",
+      "target_declaration_sha256": "651fe3b6ae6f30cf93103f3e13f5c86df3a9283ff9500c0a7c33f981fbfa194c",
+      "reference_sha256": "8ace4cce47796a9ba69a37774fe60dd894585c46cee902a1481be7646e99c6f2",
+      "tests_sha256": "0372d51a0adc612abe97afe1f456eba42d109320360c12c94fba3580dfa6e1de",
+      "source_lines": 13,
+      "tags": [
+        "iteration",
+        "branch_or_comparison"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-126",
+      "problem_id": "126",
+      "split": "reserve",
+      "source_task_id": "Java/126",
+      "target_task_id": "Python/126",
+      "source_sha256": "d117a6081a757aa437895d06ec7df7e8261e50c72cd4c816422cc265fb8b1117",
+      "target_declaration_sha256": "44ab864549b177ff499d683a1a97325020a167954664fce4dc5eec08db494ee2",
+      "reference_sha256": "83a36c79a0987bb17dee48b6a1e0d43c206daa97c0721b8ea3f7d4a939b64205",
+      "tests_sha256": "63571a5145d13be3d00cb5def3ca0e9ab7e222b823f1cad209e90969054a419c",
+      "source_lines": 17,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-127",
+      "problem_id": "127",
+      "split": "reserve",
+      "source_task_id": "Java/127",
+      "target_task_id": "Python/127",
+      "source_sha256": "946c8be6e57195e3fecfba64001978c50ab2ce1dd7853b1df0698e454884e400",
+      "target_declaration_sha256": "cdbf7027ff1d5d789443cc5e0ae33da02cec5f444d53667c818bae2aae7cf6ad",
+      "reference_sha256": "9ad6a4b29328c4257e41f9c1b23141b1de871d229d20afdded11bb236fe5bd3e",
+      "tests_sha256": "5b2b3992441066be63ad808094df9e8ae967fa20f2f61315d111bf1e7eb0c8b5",
+      "source_lines": 24,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-128",
+      "problem_id": "128",
+      "split": "reserve",
+      "source_task_id": "Java/128",
+      "target_task_id": "Python/128",
+      "source_sha256": "1f2a0aa47629b428783dd6e53b0777a96e978e7fe17707b2af161af60640b92a",
+      "target_declaration_sha256": "3f7b11c2bdf1dd122db702a06d9c59e594b476a7194bc8505435f56fca20b865",
+      "reference_sha256": "6ea9bebcaa692473feabd20ac397201b923d2e2c76aa9d239742737a37af0cc6",
+      "tests_sha256": "fd776ed2e043c168e048552b3b2ab1f5cf8cbd42c7dc2ec36b8e83e4bc23e2f3",
+      "source_lines": 14,
+      "tags": [
+        "iteration",
+        "branch_or_comparison"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-129",
+      "problem_id": "129",
+      "split": "reserve",
+      "source_task_id": "Java/129",
+      "target_task_id": "Python/129",
+      "source_sha256": "4f94af1c12a3de19f9f14c3700139cb283bf7e793ecfa649de723ab0dd7b4d6a",
+      "target_declaration_sha256": "e2d639804df7ff9e40b45789f1af8ecdb662344ca164fdf77b58f5ef40a33345",
+      "reference_sha256": "ef2245a637521b62403e2af58181e308e583b69dc099d29c6aa608988279b5fb",
+      "tests_sha256": "73efc74a15db031d59671275db0edc4aaa3eac470c181c5d90de962f01be0d46",
+      "source_lines": 37,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-130",
+      "problem_id": "130",
+      "split": "reserve",
+      "source_task_id": "Java/130",
+      "target_task_id": "Python/130",
+      "source_sha256": "77eac7bbe297fabc8b236f7ca8f59366750392c86be8a7f8774ea69cdb9d6f2a",
+      "target_declaration_sha256": "2e40cab285b845bf00012b51be5f0a067918739ba0ddf4fab53c1cdeebeace0e",
+      "reference_sha256": "f1c679e49a8bd8714ce4af185fc4cd0b394bb2e9be6ef8d99394bec33cf830ec",
+      "tests_sha256": "51de37d52d25ba6f420997433ac39ac0664e1c938d82d742cacbd6e77a1e52f0",
+      "source_lines": 18,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-132",
+      "problem_id": "132",
+      "split": "reserve",
+      "source_task_id": "Java/132",
+      "target_task_id": "Python/132",
+      "source_sha256": "d6021c37753a4409cf15eb6b2a899b69a380428cec3d7817009f6f517603b579",
+      "target_declaration_sha256": "b8e7ca4c844c0fee2c29755378753b4c55ad50b2851e92b1bf6415372187c01d",
+      "reference_sha256": "ba19431d1365788f3cc3af399daa971bd27c99d502e71f0acabdb0534eb8f5c8",
+      "tests_sha256": "fcf94fb613915c8f0ccdc2c0580b0820f88576c76b11f10e4004622e23f388e3",
+      "source_lines": 22,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-133",
+      "problem_id": "133",
+      "split": "reserve",
+      "source_task_id": "Java/133",
+      "target_task_id": "Python/133",
+      "source_sha256": "70d8f80f19e196d282dd07f23492ae84bd692269520f718a9d5e42cf311e5ef5",
+      "target_declaration_sha256": "bedfa7ee0771d11328c2a8cf2810760568256f742a1d02d96e462a996a337adc",
+      "reference_sha256": "5fdd6c5190976646cfb508148123ace874d07896e97d209969ce646bffd7a90e",
+      "tests_sha256": "fd062e8eb77674a4a6e3881a35c247284dde36cacb2bfa38718a517d7e48cb2b",
+      "source_lines": 7,
+      "tags": [
+        "iteration",
+        "imports"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-134",
+      "problem_id": "134",
+      "split": "reserve",
+      "source_task_id": "Java/134",
+      "target_task_id": "Python/134",
+      "source_sha256": "f872063bf20613c44f93961d46594c0a6bb6c4ce963448ea72045c4ba793a9f7",
+      "target_declaration_sha256": "884446cb6b4ef4b33aebbbf1b59828afc9baa6b9743ac13e0d7ecc3b419e2e92",
+      "reference_sha256": "edbd7cb5c67c2e981225ae58f5b3e354b874a266561fee02dc503e94964cb067",
+      "tests_sha256": "82412909bff570da5c825686cc84715bf51986e2f293713768cf902ca783d817",
+      "source_lines": 9,
+      "tags": [
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-136",
+      "problem_id": "136",
+      "split": "reserve",
+      "source_task_id": "Java/136",
+      "target_task_id": "Python/136",
+      "source_sha256": "0cd2f165a6117cdf1f2c2425189b98e5d4226f1a70ecc75f5ce4504840448ee3",
+      "target_declaration_sha256": "682b0612d461905a14c336b381ab18f2353d6bc68ec5d1bf40d0a1ea7645c6f6",
+      "reference_sha256": "a14fefae45c19874688812ddbbff67fab601934a9d47e2ede69633b9767faaae",
+      "tests_sha256": "bfff284051d3d9e8153fc85929da8e1629298ac28d1e639fbba2ffe545d1442f",
+      "source_lines": 17,
+      "tags": [
+        "branch_or_comparison"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-137",
+      "problem_id": "137",
+      "split": "reserve",
+      "source_task_id": "Java/137",
+      "target_task_id": "Python/137",
+      "source_sha256": "89143bfb601447ffeda097c94e4e126e7519b29eba670a69fa9c0cb1ac25bf2f",
+      "target_declaration_sha256": "5171e9fe22e0909f6f7e0b56df67921c9e857caf27b37a80cbc22ca81819ba45",
+      "reference_sha256": "6055feef163a7a34207e685b2fb0c26e7f5a2fe0a02ca90956abbb48bdc12dcb",
+      "tests_sha256": "dde17b00c65677ddb9d83a23bd53a3cdaf9bb3adba72f7df9ce6b53ec7594df6",
+      "source_lines": 28,
+      "tags": [
+        "branch_or_comparison"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-138",
+      "problem_id": "138",
+      "split": "reserve",
+      "source_task_id": "Java/138",
+      "target_task_id": "Python/138",
+      "source_sha256": "c7991d8a881d3ec84f73c1ad55f317bec1c2e467324e198b2cdc82d7c542d8f5",
+      "target_declaration_sha256": "e13a56d918c0771470de73ce896f267443dca9ef28b50c2db4f27d681a6800db",
+      "reference_sha256": "b9a1d8eded74b459f136172874fa6c9a198337b4963779fc1f04a84d7997c5ca",
+      "tests_sha256": "efc0ebab0d4c7d9c7f4fc5fc48f708f2b7025fa4c9a88f55a980cab305951dee",
+      "source_lines": 7,
+      "tags": [
+        "branch_or_comparison"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-140",
+      "problem_id": "140",
+      "split": "reserve",
+      "source_task_id": "Java/140",
+      "target_task_id": "Python/140",
+      "source_sha256": "b9149bec9dd0890b8072ef7d16b9fd362c41601ad10f9e8305b16c50d886f16f",
+      "target_declaration_sha256": "1c80d133a6bc10ba60cff15b35fc02a7fc4655e9c70ec5a0a5046fb2beb4b414",
+      "reference_sha256": "6655b7532826fb722a981c1008522f90539163ccd807653b3e80adfa7cee61bf",
+      "tests_sha256": "784978f7035f0cfd77c8530c4edd861322e5d4a89dbbfd469588cb2ec04df352",
+      "source_lines": 28,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-141",
+      "problem_id": "141",
+      "split": "reserve",
+      "source_task_id": "Java/141",
+      "target_task_id": "Python/141",
+      "source_sha256": "c95974308f37f9cff0114c2c18a498848808ba30c7bfb8ddb4da14c418fd2d0d",
+      "target_declaration_sha256": "c746f62e24aec0ee9d6a65c5edd7d987884dc396d022f8cfce3ce67baec1f531",
+      "reference_sha256": "e80ea99788281f4aa3ad8df4899590919ea96e53be9becf29e168bfe835283ef",
+      "tests_sha256": "c6a738f2020f1ff4d87eb36051ac787734992bcd8289b171ab65121e99c3e8dc",
+      "source_lines": 16,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-142",
+      "problem_id": "142",
+      "split": "reserve",
+      "source_task_id": "Java/142",
+      "target_task_id": "Python/142",
+      "source_sha256": "b4a20a25293ebd3ff49839f814337328fdd1a5dbd6774016aa13b1c3a41c841e",
+      "target_declaration_sha256": "a9a8d1c243ffbcc46d5caa45dd88d27055f0447638c5df64c2628d1e57f9c72b",
+      "reference_sha256": "0b625a43e222e8f0962538292708bb51e32f77e4802a08c8fb0985051b1c1923",
+      "tests_sha256": "4b44457e1280908cd076d4fb2214aa002820e11d821893af8ed1bc6a823f412d",
+      "source_lines": 17,
+      "tags": [
+        "reference_syntax_issue"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-143",
+      "problem_id": "143",
+      "split": "reserve",
+      "source_task_id": "Java/143",
+      "target_task_id": "Python/143",
+      "source_sha256": "0e68e0e3cca08363bd28c6b61d259dd33aa19abd907d0b5616d497253866f5d7",
+      "target_declaration_sha256": "a9fc4e92c8d754cc02a06910ef7f4f8b7d5fdfc10b538ea9f42da28277b65c29",
+      "reference_sha256": "1c5f311aa8c9b2162a6d8ad7506788bb504125cad3821a00f533fe4c362f2eaf",
+      "tests_sha256": "4672e195b6627c1b7709e19b6ced64541550d7418e451ab1d8e2bb1eb4f35853",
+      "source_lines": 23,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-144",
+      "problem_id": "144",
+      "split": "reserve",
+      "source_task_id": "Java/144",
+      "target_task_id": "Python/144",
+      "source_sha256": "aee7b36b654bfc1f23f806e7903eb7807315b6333f10a4ac85c7eb794f16989a",
+      "target_declaration_sha256": "b50e56e2f21bed9df43418893d0719f1079482ae0e9b355033c14ca521f3b384",
+      "reference_sha256": "2d0f2c653e307a2233429507258aa3d1087c2747194064dfe5dcecffdce5ad07",
+      "tests_sha256": "222757ccb14d0dc145fb4fd3176af1f288330d536eb65963ed83500a8b003116",
+      "source_lines": 11,
+      "tags": [
+        "branch_or_comparison"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-145",
+      "problem_id": "145",
+      "split": "reserve",
+      "source_task_id": "Java/145",
+      "target_task_id": "Python/145",
+      "source_sha256": "7362d8f621a8e194acf41666e4b35775274d4e40d5e28d25fa8e978e97aaf217",
+      "target_declaration_sha256": "ec3ba475db770fa3e2f5d139b1099a69144f0082b2d471bd88c32c5f6b81af9d",
+      "reference_sha256": "404f23843c663f3c8e872684b863522b754c042acb0f7d8b5c6d729700c50978",
+      "tests_sha256": "c1f2bde9817e458e60f58e83539b8c0557ac41ea55f983599627c618459cb994",
+      "source_lines": 29,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-146",
+      "problem_id": "146",
+      "split": "reserve",
+      "source_task_id": "Java/146",
+      "target_task_id": "Python/146",
+      "source_sha256": "2651a80dddcd4b100ede22d54475c7fd5a1e5acbd1520f3e23023e4818a86bb7",
+      "target_declaration_sha256": "f225dce234fca0f045b8a146ff53388fa71172cd9f83784e5633231d3aeeb9d3",
+      "reference_sha256": "e53a70a24af3e79f80b3632a718cabd3df25cc6122fa52a41fc1d15d714fb113",
+      "tests_sha256": "498fc94810f93605b87acd569a0607e5f60024333ce28252aeb0c798efeaa7ea",
+      "source_lines": 17,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-147",
+      "problem_id": "147",
+      "split": "reserve",
+      "source_task_id": "Java/147",
+      "target_task_id": "Python/147",
+      "source_sha256": "9bf7c785b6af913ad88f566b10e0015081a58ae2150e1e75031ef72d669e8291",
+      "target_declaration_sha256": "374e1c9d1f78e5368bae5e99b10a0d6d38e38b37dac2f442d63da4b9a59b060a",
+      "reference_sha256": "7df88143d9461df69bd6b67992fc7b3ee4c42e7882b80be682c809aa0f631a9e",
+      "tests_sha256": "8f1424f825584165feab80ccd7d0cd271e8331024cf3c034f5fa37e35abdb2ae",
+      "source_lines": 21,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-149",
+      "problem_id": "149",
+      "split": "reserve",
+      "source_task_id": "Java/149",
+      "target_task_id": "Python/149",
+      "source_sha256": "32c350ce57e03eafac82e889124a6d7d2dcc2d458fb78d308c713679dd731f55",
+      "target_declaration_sha256": "f0a8b590b114eb1bf10d5e3dd933bbbca0807115989903af622ed259335a7764",
+      "reference_sha256": "6dd1fd509fba44ad30a1ad254df0b3751a28be033dff01ee236f504fe9c5b340",
+      "tests_sha256": "afed717ad96f50daa3ad410673900b3c5c2b3a20bc815f8205a40a3a274ccb06",
+      "source_lines": 16,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-150",
+      "problem_id": "150",
+      "split": "reserve",
+      "source_task_id": "Java/150",
+      "target_task_id": "Python/150",
+      "source_sha256": "d1d2a4e9af36faac59764b6432f4b04891ccb1ba3c4a8fdc01d2f8e44a6672b0",
+      "target_declaration_sha256": "36b74bfa8491c211910c11aca3706eba2b0a18b92ac36b6165780a32b4efcb62",
+      "reference_sha256": "70f22f4510786e62d7dd8f5242888dbc79bf10d9a8ade0a1ded2e3c7ccbcc675",
+      "tests_sha256": "677f7279453035ea60df2a57c2a8f9f2ec9f03a9a002ca125b0535bd0218c099",
+      "source_lines": 15,
+      "tags": [
+        "iteration",
+        "branch_or_comparison"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-151",
+      "problem_id": "151",
+      "split": "reserve",
+      "source_task_id": "Java/151",
+      "target_task_id": "Python/151",
+      "source_sha256": "8f729f0343b90f616edb63813fd4a1b4ac947ada24a088c4d2542b4d8e20fd65",
+      "target_declaration_sha256": "0f15dc8db8e2bbd1e0da0bdd4bb93630544f8a64e82252da03c9b301f949ce20",
+      "reference_sha256": "4506b64fc32f39aa9c599feb6c1a708a3ecd07ed39e1bfb11aaaa1dafa8aaed6",
+      "tests_sha256": "ca97f26611636c33255535c76ce5ea0db08be95d8b41b662d154395db53e6f08",
+      "source_lines": 7,
+      "tags": [
+        "iteration",
+        "branch_or_comparison"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-152",
+      "problem_id": "152",
+      "split": "reserve",
+      "source_task_id": "Java/152",
+      "target_task_id": "Python/152",
+      "source_sha256": "5911ecb2c0120437535a711b406f108c6d19d4c1270b46f1d421d674f607bc7b",
+      "target_declaration_sha256": "7bcb16ab6e01a6d575ea0c9aaceda0339868d140bb6543ac40924023efe60ca2",
+      "reference_sha256": "26cebc04d8fa8c0396379e1bd05ded1c1c275bd6f6d25030eee23d1dc1791ac0",
+      "tests_sha256": "77d18738faf840634c7bcf6008ff8105cdcc1a9b71249e32cc8415d549640f7a",
+      "source_lines": 11,
+      "tags": [
+        "iteration"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-153",
+      "problem_id": "153",
+      "split": "reserve",
+      "source_task_id": "Java/153",
+      "target_task_id": "Python/153",
+      "source_sha256": "75f7ee7ed60c8350348d1aba4b63714e6340541769a82bbdbef6ddf1b2b2e1ee",
+      "target_declaration_sha256": "d9a13af853fbf3ec07d57be87e5b2075255b6b84a7a4124a3dce10b42d6d955d",
+      "reference_sha256": "f44343263ac61b4eee74973dd820a2f1bca84800e63635eaa9966af8cc72029d",
+      "tests_sha256": "fb80275430c36e6fc490bc437d3a27c8760d2664249a8e7772a59662e1b4f663",
+      "source_lines": 16,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-154",
+      "problem_id": "154",
+      "split": "reserve",
+      "source_task_id": "Java/154",
+      "target_task_id": "Python/154",
+      "source_sha256": "558ff285b201c470e304e05312af16bcbb10e797dd7838d2acc0623562a826e2",
+      "target_declaration_sha256": "b351cde16270d14c1a58688267dd35f01db24d3b9af10e3e2cd6693c70515dc1",
+      "reference_sha256": "6fdcbd3d0efc66523c7f192e6749ba25856cf67283ca5d1c44cc3a3554019c3f",
+      "tests_sha256": "f87ab40fe9763ac05dbcea38a53ba66edd2031043ae3b1000d45b4646f69a42d",
+      "source_lines": 16,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-155",
+      "problem_id": "155",
+      "split": "reserve",
+      "source_task_id": "Java/155",
+      "target_task_id": "Python/155",
+      "source_sha256": "3030d717ce8ad6edeffa9e332dee3688cd113728d8ca041c395382d133fc10d3",
+      "target_declaration_sha256": "80b2b26273fa29172fa88eb680485086df4d2ec19eea245b9427b5bc50095e13",
+      "reference_sha256": "d51b6424799b754b0a730057f9018e2ede4c6d8d5953348a5029ac1f981b31f0",
+      "tests_sha256": "3f743b0db6c4a9d64c8d6afc8dc7bd8ea06a6a5d7ac2801d78ba0cf3a057e99c",
+      "source_lines": 15,
+      "tags": [
+        "iteration",
+        "branch_or_comparison"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-156",
+      "problem_id": "156",
+      "split": "reserve",
+      "source_task_id": "Java/156",
+      "target_task_id": "Python/156",
+      "source_sha256": "0f1a10dd3e9fd2d21e0293c7298139aea4e975f25e0b23d7d7b1e0a788581c20",
+      "target_declaration_sha256": "a1629009b7edc1ab63ff1ccb6c32e0bea8e573215cf0a182652c94e5cb1c78de",
+      "reference_sha256": "d8bb32f87e1d88331873d248c5636a1f0c9a4d2d988fb70fa17e2e6ce19bd2fa",
+      "tests_sha256": "6ba7812d016b34bd48f432678febd4a9b8096660fc0a274fcafdbb41b9cc6696",
+      "source_lines": 20,
+      "tags": [
+        "iteration",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-157",
+      "problem_id": "157",
+      "split": "reserve",
+      "source_task_id": "Java/157",
+      "target_task_id": "Python/157",
+      "source_sha256": "df01d25fa74f7e3c1dbb103a79a5a3a40f21960022b3e385cf7cb4d90024d646",
+      "target_declaration_sha256": "61831623ab547fe4e5b0b7b045bbbba968e8cd011d1a8010b39119af9b44773d",
+      "reference_sha256": "bea546cbfe436ea5255cf2aef398cca4e67c56bb6ba6cfaf2d9589836bc540dd",
+      "tests_sha256": "b66f9851d493df2993a012575c596e9f98da0d54a2ed0c28878429a7a74085b9",
+      "source_lines": 7,
+      "tags": [
+        "branch_or_comparison"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-159",
+      "problem_id": "159",
+      "split": "reserve",
+      "source_task_id": "Java/159",
+      "target_task_id": "Python/159",
+      "source_sha256": "0ec584382a510a2b051024cfb75da2c38a4824f0faecae8804b0c336a0bd8df7",
+      "target_declaration_sha256": "296ccb9420cf8020db5db31a2ab01d5c34f596a8bc204f1882fad3446983dc35",
+      "reference_sha256": "48853f656003d9cb913460ebc09ed6c4bd3547730640c08798ed6aa14132c854",
+      "tests_sha256": "08d8ad847efbfa200380f64a699810b8f5b3dee870add0270421d4d9cfa11a74",
+      "source_lines": 11,
+      "tags": [
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-160",
+      "problem_id": "160",
+      "split": "reserve",
+      "source_task_id": "Java/160",
+      "target_task_id": "Python/160",
+      "source_sha256": "f3c48b6116ad9c1adc47cbab835b21078c03f687f9fd33b61fc628a2973e6b8f",
+      "target_declaration_sha256": "988a4e0e5fbd07be5c125d507f3893217c7c0182342413123e7940a856f62d90",
+      "reference_sha256": "3a61bd8d703920c1f64dba32d3a8c2bf9878ef80ec12171e69e788e6184f3fe4",
+      "tests_sha256": "157bf824269ca48da239f3fbd1f078d410c58926aeaa2fad05eec90dbc1e3327",
+      "source_lines": 42,
+      "tags": [
+        "iteration",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-161",
+      "problem_id": "161",
+      "split": "reserve",
+      "source_task_id": "Java/161",
+      "target_task_id": "Python/161",
+      "source_sha256": "7419b9c24e1f9277d8bd6991527fcf42c8458d4bcb5c19b8f2930823ab7385b6",
+      "target_declaration_sha256": "d9199849f609eaad23bd1a3f02a8f34825876661d5dd6fc849520ac8b34b7126",
+      "reference_sha256": "8afef67730a547ba6c69564c3cc51752a5090a0e62362d840b0257bd40113f0d",
+      "tests_sha256": "9e6b3d5c1549543d96a7dea9ad101a84ebfbd657cb9c790358388e9eb7538aa4",
+      "source_lines": 23,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-162",
+      "problem_id": "162",
+      "split": "reserve",
+      "source_task_id": "Java/162",
+      "target_task_id": "Python/162",
+      "source_sha256": "c80f77fbd1153dfbb613b80d4534d5d292da4d2d62bb666e390c4ecb26cfb09a",
+      "target_declaration_sha256": "e3aa109bc7dbe5dc5794299d0ce15cce3f569f9410cda6f41869afa280cf772f",
+      "reference_sha256": "8e8f3416b75f5c6089c57709e7a73f25c149221a22dc0012cbe38daebe5400e9",
+      "tests_sha256": "6907f211b1b60b1dd4174d9fa3d35b6aa87da5b28113f8068cf172b2b50d496b",
+      "source_lines": 14,
+      "tags": [
+        "branch_or_comparison",
+        "imports"
+      ]
+    },
+    {
+      "task_id": "hex-java-python-163",
+      "problem_id": "163",
+      "split": "reserve",
+      "source_task_id": "Java/163",
+      "target_task_id": "Python/163",
+      "source_sha256": "ed32ccf38f581971a7fc9087c1a3193ba52ee0a175d19b2938277049f4b637a3",
+      "target_declaration_sha256": "61044bc17468f85cf5df948af5b4c263e549234cbd7fb5361fc8ab97c42636e4",
+      "reference_sha256": "9f31c3f6ba63c862538efe6d76ddd03676a487d44f43e8dd3eda49a80c1d77b9",
+      "tests_sha256": "c19c438a66560e55eda1dc905b214685ecda1e0533225bc72377c2fd735d1b7d",
+      "source_lines": 13,
+      "tags": [
+        "iteration",
+        "branch_or_comparison"
+      ]
+    }
+  ],
+  "fingerprint": "5a3e47345447e175defda2431c78507183cd27865c8602b2fbf7d55af8430028"
+}
