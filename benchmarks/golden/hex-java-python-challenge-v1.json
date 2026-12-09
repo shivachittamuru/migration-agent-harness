@@ -1,0 +1,1357 @@
+{
+  "schema_version": 1,
+  "dataset_version": "hex-java-python-challenge-v1",
+  "parent_fingerprint": "5a3e47345447e175defda2431c78507183cd27865c8602b2fbf7d55af8430028",
+  "dataset_id": "zai-org/humaneval-x",
+  "revision": "62c78627f3072a1454fa0cb0184737cafe5e4198",
+  "qualification_key": "b5cac781b6f1d5522c8f1caaaf4f35df6362ac4a03c906f6cc9798cd5c84ff27",
+  "selection": "complexity-v1; descending score; qualify before model calls",
+  "tasks": [
+    {
+      "problem_id": "160",
+      "score": 80,
+      "source_lines": 42,
+      "tags": [
+        "iteration",
+        "collection_or_indexing"
+      ],
+      "control_flow": 10,
+      "collections": 6,
+      "semantic_risk": 9,
+      "dev_sha256": "40a946656cd330f173cf8287fe74c8554f3495115ecbc54937036162ca8f61b9",
+      "hidden_sha256": "39683c9ada46de87d77395caf7e7594f0dea8e20c774c28b2ee21e50b9c980d5",
+      "source_sha256": "f3c48b6116ad9c1adc47cbab835b21078c03f687f9fd33b61fc628a2973e6b8f",
+      "tests_sha256": "157bf824269ca48da239f3fbd1f078d410c58926aeaa2fad05eec90dbc1e3327"
+    },
+    {
+      "problem_id": "95",
+      "score": 74,
+      "source_lines": 40,
+      "tags": [
+        "iteration",
+        "branch_or_comparison"
+      ],
+      "control_flow": 15,
+      "collections": 2,
+      "semantic_risk": 5,
+      "dev_sha256": "a438de65390104f053577ddf51e6b111dcc27e7a3291ac3c19c0ce2e8fcff06e",
+      "hidden_sha256": "e2b3b378f03781f30b88da777272bb9a951f1fbce7b94b79d68d5b1138dc91fd",
+      "source_sha256": "f562a1259e1f01c911c2285c39b0bdc32c67a2cc57f71b5bfc4011fe2761572c",
+      "tests_sha256": "f8f1195bb65b06169f38fa6cba235b5019405734c808960cddbda1be35a7c3e0"
+    },
+    {
+      "problem_id": "129",
+      "score": 70,
+      "source_lines": 37,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ],
+      "control_flow": 10,
+      "collections": 8,
+      "semantic_risk": 1,
+      "dev_sha256": "045a5f2153d663f9de5dd2f9c1a1a92ecf511e27b836a58ec5a8ae190d2cbd36",
+      "hidden_sha256": "5ea81d1a63d24735d36d8b0683dff53b4dd63a21d1b125c890cc5ff1aa07df9f",
+      "source_sha256": "4f94af1c12a3de19f9f14c3700139cb283bf7e793ecfa649de723ab0dd7b4d6a",
+      "tests_sha256": "73efc74a15db031d59671275db0edc4aaa3eac470c181c5d90de962f01be0d46"
+    },
+    {
+      "problem_id": "19",
+      "score": 69,
+      "source_lines": 39,
+      "tags": [
+        "iteration",
+        "collection_or_indexing",
+        "imports"
+      ],
+      "control_flow": 24,
+      "collections": 5,
+      "semantic_risk": 0,
+      "dev_sha256": "160c2272c709bdec8ae9b156dbec4e110c9ee2a2720b7c0f996fc0a59764f550",
+      "hidden_sha256": "7f1a1330d82f762a47d3e5186e617fa96f5ada291f716fd8203c3912b389c6cc",
+      "source_sha256": "f6ba1e010385b68a1e06353497f110d07f594c063321fddca927042d7980163d",
+      "tests_sha256": "ebd1ac3ecc64d8c4a88abea727c473e93312d8ba6a7fd17433c5c0eaaa77531c"
+    },
+    {
+      "problem_id": "81",
+      "score": 66,
+      "source_lines": 37,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ],
+      "control_flow": 25,
+      "collections": 4,
+      "semantic_risk": 0,
+      "dev_sha256": "a8de7b991a98a4a6200caffbc13f7982bf5f559238273e6dad7f352abe00c8e2",
+      "hidden_sha256": "865b9bc7e1adb4afa136593aec427df1177229315b321d55ff4d8402ddb2800e",
+      "source_sha256": "0b35f9f0c6b49896edf3f8d76c266c0c1e2e56a6050deee997ff12da9c717708",
+      "tests_sha256": "a711344e2e26509fdfc8d38a9cc2fdd157c4faeb49eff0d119662d7d8347fec9"
+    },
+    {
+      "problem_id": "75",
+      "score": 59,
+      "source_lines": 35,
+      "tags": [
+        "iteration",
+        "branch_or_comparison"
+      ],
+      "control_flow": 9,
+      "collections": 0,
+      "semantic_risk": 1,
+      "dev_sha256": "1b98ce1e600334face06207b6580d19f856088dda9ca3fee27d28cdd04e52799",
+      "hidden_sha256": "98b5251df3cad51b2f0fb5f9aad9983220ea1031a65502b2773356d5f31951cc",
+      "source_sha256": "009a367745265707cbcb766e86929282690742bb89c1988e2d17ffb8a19e1e7a",
+      "tests_sha256": "586ae4a12c6886da9144178ad288335e240cbff203370f920ade8c9f2b405349"
+    },
+    {
+      "problem_id": "99",
+      "score": 59,
+      "source_lines": 23,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing",
+        "imports"
+      ],
+      "control_flow": 7,
+      "collections": 0,
+      "semantic_risk": 8,
+      "dev_sha256": "f749eaa109414f5f4cff2e99533bc305f01d20db2401b1cfdb92a9ff80f72327",
+      "hidden_sha256": "614981add82559532cdc50ee3a472a8fca8b58f0b6ff1f85945e9ecc50bc72e6",
+      "source_sha256": "5be6c38836b20c5b2cca6cd511be66559af71964cb480190e2ac40bb06b1b095",
+      "tests_sha256": "942cc0183a4abfa7a2c20b8a771525c82bc09bca982ed36f20356a722792186a"
+    },
+    {
+      "problem_id": "10",
+      "score": 58,
+      "source_lines": 29,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ],
+      "control_flow": 5,
+      "collections": 0,
+      "semantic_risk": 6,
+      "dev_sha256": "5efc810d1ce5da177033f4b9d366bf5b6e3030a191c4dc13743bcfd88af49f28",
+      "hidden_sha256": "efab378110aaedd68d9e5037067be0edf6f570c42aac6c71bd776276c0191ac0",
+      "source_sha256": "fa45b976dcd54cd0f7835580bd775e873b4e91e109d6ab48e504a69436cc7270",
+      "tests_sha256": "f75a718e60d639d3065b33869b14abc182175388313f787fb6747f9f594edf46"
+    },
+    {
+      "problem_id": "145",
+      "score": 58,
+      "source_lines": 29,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ],
+      "control_flow": 6,
+      "collections": 4,
+      "semantic_risk": 2,
+      "dev_sha256": "98dae14f1446e3c3667917825e85e05829fd05f9138c0b1d7a994ede66429bc0",
+      "hidden_sha256": "161bb959f4d2a0fb1e4faadcef61a0f2046d876e45300c5570859c72f0de2c5c",
+      "source_sha256": "7362d8f621a8e194acf41666e4b35775274d4e40d5e28d25fa8e978e97aaf217",
+      "tests_sha256": "c1f2bde9817e458e60f58e83539b8c0557ac41ea55f983599627c618459cb994"
+    },
+    {
+      "problem_id": "140",
+      "score": 57,
+      "source_lines": 28,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ],
+      "control_flow": 9,
+      "collections": 0,
+      "semantic_risk": 2,
+      "dev_sha256": "40f8c7850993212cb1dc33691fec4265c0ded781d41198c69dc0f3d6ab4c83a1",
+      "hidden_sha256": "9b0f772df35d0cbd1c4e66638c73afe588ac7c7b1c3e1dd15b17c36d2c6f5abd",
+      "source_sha256": "b9149bec9dd0890b8072ef7d16b9fd362c41601ad10f9e8305b16c50d886f16f",
+      "tests_sha256": "784978f7035f0cfd77c8530c4edd861322e5d4a89dbbfd469588cb2ec04df352"
+    },
+    {
+      "problem_id": "39",
+      "score": 53,
+      "source_lines": 25,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing",
+        "imports"
+      ],
+      "control_flow": 5,
+      "collections": 0,
+      "semantic_risk": 3,
+      "dev_sha256": "40fb3094d0b970198c0a42cb2b7720d4e2283352d5a82c9c665f3640f958a71f",
+      "hidden_sha256": "a7c2a7fddb9ff836209ab3b5321f08a93fc85dca6c46d95d6341ab795e29ff71",
+      "source_sha256": "113a14d6875668a434887e017267f07857b463ca4aace75036d1ba352a6c4859",
+      "tests_sha256": "483c51191de410f448c39fbc19d2c833ef5674f743cc37bb660a422729e58f68"
+    },
+    {
+      "problem_id": "6",
+      "score": 52,
+      "source_lines": 24,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing",
+        "imports"
+      ],
+      "control_flow": 5,
+      "collections": 4,
+      "semantic_risk": 1,
+      "dev_sha256": "a3451b10dc9bf520b1bcd7e875641aa9671a3a6a9fc06b749032fd44387f3ea0",
+      "hidden_sha256": "617f19c55088e4181c6a58ed09ed6e0dffbe7672c476589da507cf8a76f5fa62",
+      "source_sha256": "83669c3c326a5bba34cd1cc20e4747dfc95220e53d479d7e6e5888a2a10d6793",
+      "tests_sha256": "ba0f4642b5dfcc5a36b5fefd2697505754fe3764d299aaf5221e3a066499a43e"
+    },
+    {
+      "problem_id": "94",
+      "score": 52,
+      "source_lines": 26,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ],
+      "control_flow": 6,
+      "collections": 1,
+      "semantic_risk": 2,
+      "dev_sha256": "0c96b233d80d9fe07a291fb553fe6ca85cfc8963816c7406d4e7b4c1c6b16da1",
+      "hidden_sha256": "c285535aa74b96893cf60a4adbcfc62e4ffa3f58dab0ef9bf1e6253b2cb15054",
+      "source_sha256": "2a7d64460b96dbdf5c7e13106a1d55a60550438239487589b9fa0b58ade81d53",
+      "tests_sha256": "098c2c14282126e64abd5240b8458618191009dc11e94f3fb32acd553fd44a7a"
+    },
+    {
+      "problem_id": "20",
+      "score": 51,
+      "source_lines": 22,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing",
+        "imports"
+      ],
+      "control_flow": 3,
+      "collections": 5,
+      "semantic_risk": 3,
+      "dev_sha256": "713d4451b2eb79be77640fc6fa991b81b726d697b1d705b69f8ce793e687fa63",
+      "hidden_sha256": "fe83a1158949a6cbeab82001dd7158c3407a871047bbe9a79727c7b088366c89",
+      "source_sha256": "4412decf2c82994c3ae272a6944c5a690da8d15c5524b4f76379a84bf42527cc",
+      "tests_sha256": "f1e708f91f4a705b12b553881436b679efe874141f332320b92be4a0af9aed59"
+    },
+    {
+      "problem_id": "127",
+      "score": 51,
+      "source_lines": 24,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ],
+      "control_flow": 5,
+      "collections": 2,
+      "semantic_risk": 3,
+      "dev_sha256": "27b99818790c08df7a889c4658cb76091363a10d2c57f539250035fb48a22dd9",
+      "hidden_sha256": "d3901f852411b3a6f3bd083590a05dd878f0fe83203c2f0419e9424bd5d9ec6d",
+      "source_sha256": "946c8be6e57195e3fecfba64001978c50ab2ce1dd7853b1df0698e454884e400",
+      "tests_sha256": "5b2b3992441066be63ad808094df9e8ae967fa20f2f61315d111bf1e7eb0c8b5"
+    },
+    {
+      "problem_id": "93",
+      "score": 49,
+      "source_lines": 24,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ],
+      "control_flow": 6,
+      "collections": 0,
+      "semantic_risk": 2,
+      "dev_sha256": "857244f5498a913d2e820cf7778f28f371bd31df2c97289acf3e08cec9ac0a18",
+      "hidden_sha256": "fd966c13d6d3e5aedabbfcc82678e8728575411b11ec26c7ef4bdd0bc2f09a21",
+      "source_sha256": "72fb84d66f54fa2df33e3086dcadabcec0a265276de47e02267fb08433b9c57b",
+      "tests_sha256": "3508d21cadac559087f9cad25eb5f3cb9ca84ae648dae5dcfc0ef9d785596eca"
+    },
+    {
+      "problem_id": "1",
+      "score": 48,
+      "source_lines": 23,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing",
+        "imports"
+      ],
+      "control_flow": 5,
+      "collections": 3,
+      "semantic_risk": 0,
+      "dev_sha256": "4c5ac047f5c3f14faedd289dc9e9120e55e3285df7f1793dd2b1f7749347ef9e",
+      "hidden_sha256": "b48d4dc85fc861b4b3b94984ae4d4443b7de50b7281cbf302a0e04e8a69409ce",
+      "source_sha256": "c13d44550b3951810c53004c3e863e876b1f4b3871b38bf1a09e5d4658e42cd7",
+      "tests_sha256": "3c35b1c742869dd991943d2533b349d11ba86b72a43ceeb3ffa75ccbca051e12"
+    },
+    {
+      "problem_id": "119",
+      "score": 48,
+      "source_lines": 24,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ],
+      "control_flow": 6,
+      "collections": 3,
+      "semantic_risk": 0,
+      "dev_sha256": "312bdd7828eb4f709efb73f0afcf3ce0603b3a699e50efd40e70b4fceee24fa8",
+      "hidden_sha256": "aa28ca2f51ce40a7029dbf96471b85d074e48ef07b8df35bf4818dc68231c042",
+      "source_sha256": "929ffb7c7ad39a74a4b6aad4c7001088b0b5a9490a36635ad4063a64827c4f78",
+      "tests_sha256": "0c8b923a3382e6eabbf97b203f53247c8ef0a231af285bbd48ff303a1874070f"
+    },
+    {
+      "problem_id": "68",
+      "score": 47,
+      "source_lines": 25,
+      "tags": [
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ],
+      "control_flow": 5,
+      "collections": 4,
+      "semantic_risk": 1,
+      "dev_sha256": "e7ffb138f8143a7a58882fa758d4f4d446607c9234255384925627e54d906c5f",
+      "hidden_sha256": "9695c6d116c243934bcff8a443bd65dcd24ff4e87a50c21ddae99778d2ed0c52",
+      "source_sha256": "8caa547fccb79ad9cca6a9a8bf702710a93531ce00313d728d1e66e4576c076c",
+      "tests_sha256": "512480f7b89e9323f14251aa6e9534fc049d1cd61119d078e59f19f3f9151bc1"
+    },
+    {
+      "problem_id": "106",
+      "score": 47,
+      "source_lines": 23,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ],
+      "control_flow": 5,
+      "collections": 3,
+      "semantic_risk": 1,
+      "dev_sha256": "ccc31264c76cd1097ae243a4659c6a7457861772d918e77e46962971c685fea1",
+      "hidden_sha256": "7499eff08e41d3cb920274d1a5b41b62a092e66dfc868c8ea80a844cc4367829",
+      "source_sha256": "faf1da6bbb2d65dae62cd34997ad08812af6dab25b83c3b86860db63b3671940",
+      "tests_sha256": "e10add025093a0029da833a0f6329e96c43b5e6fc9efcfc886fffe421ec7c1bf"
+    },
+    {
+      "problem_id": "111",
+      "score": 47,
+      "source_lines": 22,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ],
+      "control_flow": 5,
+      "collections": 8,
+      "semantic_risk": 0,
+      "dev_sha256": "76142535a734bffbf994580383ee61f1cebfcc978664187ac26779fdacaed3e5",
+      "hidden_sha256": "6ed09aeacae322faa9b112535879493c93baf391f069fb9d861dcb5b115fc1c2",
+      "source_sha256": "91c43abee60b11b418bf51c28ae945de07029f0ce381229e4ba512462713a4d6",
+      "tests_sha256": "82fb14c2ef69c4fc0a103ec528be1ca89b9ae30e29f49bd48de020ac1238a1cc"
+    },
+    {
+      "problem_id": "132",
+      "score": 47,
+      "source_lines": 22,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ],
+      "control_flow": 5,
+      "collections": 4,
+      "semantic_risk": 1,
+      "dev_sha256": "f2c8987d5aadfb452ce2c50b5fcd3697c81b5dcfa6dd7c570099404bded553c3",
+      "hidden_sha256": "34be8630cef229fcbd8cc83e2855bf68a4b366a71b1f67b2c4c8305f8ad9a43d",
+      "source_sha256": "d6021c37753a4409cf15eb6b2a899b69a380428cec3d7817009f6f517603b579",
+      "tests_sha256": "fcf94fb613915c8f0ccdc2c0580b0820f88576c76b11f10e4004622e23f388e3"
+    },
+    {
+      "problem_id": "137",
+      "score": 47,
+      "source_lines": 28,
+      "tags": [
+        "branch_or_comparison"
+      ],
+      "control_flow": 14,
+      "collections": 0,
+      "semantic_risk": 0,
+      "dev_sha256": "1d28a9b7097ecbe6ff9112116842b57d590e2742cc5f4c25ba8a7921bbdbc283",
+      "hidden_sha256": "f14cee2107dd7363287326a68ed37e494d30be1fc17fecd8b378f9ca8491fd82",
+      "source_sha256": "89143bfb601447ffeda097c94e4e126e7519b29eba670a69fa9c0cb1ac25bf2f",
+      "tests_sha256": "dde17b00c65677ddb9d83a23bd53a3cdaf9bb3adba72f7df9ce6b53ec7594df6"
+    },
+    {
+      "problem_id": "130",
+      "score": 46,
+      "source_lines": 18,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ],
+      "control_flow": 4,
+      "collections": 5,
+      "semantic_risk": 3,
+      "dev_sha256": "6409d1a77c058642a65b6abae5f6f1450f36b9cf0bfc8173d97df4c13f371049",
+      "hidden_sha256": "5dccff054e00b6d9c66cd99d45106688eb396f329a38ae71e5ac3c06d7953feb",
+      "source_sha256": "77eac7bbe297fabc8b236f7ca8f59366750392c86be8a7f8774ea69cdb9d6f2a",
+      "tests_sha256": "51de37d52d25ba6f420997433ac39ac0664e1c938d82d742cacbd6e77a1e52f0"
+    },
+    {
+      "problem_id": "143",
+      "score": 46,
+      "source_lines": 23,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ],
+      "control_flow": 5,
+      "collections": 2,
+      "semantic_risk": 1,
+      "dev_sha256": "17b3aad811e36f492496c42ed2d4192d42808a7b5b739c5d645473d0802b46a8",
+      "hidden_sha256": "be44080667b64de37d6d5aed853cbecf8fd0fc204e655ebd43ba9eba0f013ac0",
+      "source_sha256": "0e68e0e3cca08363bd28c6b61d259dd33aa19abd907d0b5616d497253866f5d7",
+      "tests_sha256": "4672e195b6627c1b7709e19b6ced64541550d7418e451ab1d8e2bb1eb4f35853"
+    },
+    {
+      "problem_id": "104",
+      "score": 45,
+      "source_lines": 21,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ],
+      "control_flow": 4,
+      "collections": 5,
+      "semantic_risk": 1,
+      "dev_sha256": "5d580d280092c8552906d9a5784305a7e1bbd4d12ee29233c3af51bf5294d961",
+      "hidden_sha256": "9ca9c955a7a2458e51ed39e71636774ad94b12fbb6f96b80ebe1fb7fda088ee4",
+      "source_sha256": "0abd02a9f99bbbf1a025b6d52e01df683e0867d110fde610ca6294260bfd07b6",
+      "tests_sha256": "3e9454d168bcf2393f5ae17ba1d541727ac5597a8bc032631a608da17fcb738c"
+    },
+    {
+      "problem_id": "59",
+      "score": 44,
+      "source_lines": 22,
+      "tags": [
+        "iteration",
+        "branch_or_comparison"
+      ],
+      "control_flow": 5,
+      "collections": 0,
+      "semantic_risk": 3,
+      "dev_sha256": "b081514cb28ff7a13ef4845ab72bd5c5024728016ed9f8dd6f35d0bce7a53790",
+      "hidden_sha256": "09f90526cc140118a7d1b158658e261edc100cb62d47d91fe6701227c3201e58",
+      "source_sha256": "ffdebe11600795b3c392b26ae6f081ba5eb860b770bae2c9c7630852c79bb073",
+      "tests_sha256": "37e66a178ab473c41f68d933670ecd63e779b7eff9453f0ff903937c304ceabf"
+    },
+    {
+      "problem_id": "147",
+      "score": 44,
+      "source_lines": 21,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ],
+      "control_flow": 5,
+      "collections": 2,
+      "semantic_risk": 1,
+      "dev_sha256": "205991bc8b2d203fbc52ccfa8b06c589baf93042624c8260fa2154c58809c7c9",
+      "hidden_sha256": "4a2b6f89b33f4b290e0eebc0c14e26fb068070375c105023acf23ea4128dd993",
+      "source_sha256": "9bf7c785b6af913ad88f566b10e0015081a58ae2150e1e75031ef72d669e8291",
+      "tests_sha256": "8f1424f825584165feab80ccd7d0cd271e8331024cf3c034f5fa37e35abdb2ae"
+    },
+    {
+      "problem_id": "161",
+      "score": 44,
+      "source_lines": 23,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ],
+      "control_flow": 6,
+      "collections": 0,
+      "semantic_risk": 0,
+      "dev_sha256": "b157b376ec80cb7c3fb36c80b3b212275f819a4f7176b16b15fb2d8202846496",
+      "hidden_sha256": "73bfb9c8a16b3bc5755cf0efa7e6e688e1ba484235a9a4ffaa07e3ccc7ab05e7",
+      "source_sha256": "7419b9c24e1f9277d8bd6991527fcf42c8458d4bcb5c19b8f2930823ab7385b6",
+      "tests_sha256": "9e6b3d5c1549543d96a7dea9ad101a84ebfbd657cb9c790358388e9eb7538aa4"
+    },
+    {
+      "problem_id": "108",
+      "score": 43,
+      "source_lines": 23,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ],
+      "control_flow": 4,
+      "collections": 3,
+      "semantic_risk": 0,
+      "dev_sha256": "b5048dcedea2f6c94226a14ed7657fd0184ca0ea3ff1c2097dc7ebdcfc8683c8",
+      "hidden_sha256": "7233f46283ac4e903f92c1616f2b15c2a443f47ec28de7b864f73c6c53f3b2ba",
+      "source_sha256": "582cb81d2ca89dd623d333f2970705093940a0e0b72a6d734c68ee5344dc5564",
+      "tests_sha256": "378741c062607dbcdef2ea2e12354917064baa9a01e3bb553bf0a7b4496fa1ff"
+    },
+    {
+      "problem_id": "110",
+      "score": 43,
+      "source_lines": 21,
+      "tags": [
+        "iteration",
+        "branch_or_comparison"
+      ],
+      "control_flow": 5,
+      "collections": 2,
+      "semantic_risk": 2,
+      "dev_sha256": "7f0aa78f980c974ba68d6b598c2cc650fe716567d9eb4541f3c286cab76bc4bd",
+      "hidden_sha256": "32270f860fec737c7818ab97cd9d0b63760606295a094a5e1ffa4773cf0916c5",
+      "source_sha256": "9e6cd1ef9faf92501bc5832e991bf17ed16755b932fad0de723a98dfbb6af355",
+      "tests_sha256": "3942a48bba3cb0a1138946039e1678ccf51d41d508da2ac18b09258d7eb1e874"
+    },
+    {
+      "problem_id": "116",
+      "score": 43,
+      "source_lines": 22,
+      "tags": [
+        "collection_or_indexing"
+      ],
+      "control_flow": 4,
+      "collections": 4,
+      "semantic_risk": 3,
+      "dev_sha256": "5431deb07758fb1c0ec513a4cf2a10fc754dfc0682854a5d1638d7d61319baa7",
+      "hidden_sha256": "04280ae9442b72b5e7160d48883f923c930de11783198594ee22187a2872ed33",
+      "source_sha256": "5991108acc18e8f86e3155f87f0fd82749db6ab381a5515b2892d563c3fc623c",
+      "tests_sha256": "055d6acde6de59908ff5a612d7d08f9249c93fb170a3c604d021ab63ddaf97fc"
+    },
+    {
+      "problem_id": "25",
+      "score": 42,
+      "source_lines": 17,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing",
+        "imports"
+      ],
+      "control_flow": 3,
+      "collections": 3,
+      "semantic_risk": 2,
+      "dev_sha256": "bf3e1df078f5ea1c861968485313fdf77988c9c261dd1155647385abf13ccec1",
+      "hidden_sha256": "3cb6deae66b8d7015ab19a7349380e32d6f80c5bfcdd5122aeac532eb1848043",
+      "source_sha256": "4ba5cc2acc876f78feb4808cc4ce4939c5fabbc1ee160bd63289d21d93b6ef38",
+      "tests_sha256": "73a407a1f783c2c76854805f1391fc45a7ca638dcdfd533bcabaaa079d1f7610"
+    },
+    {
+      "problem_id": "96",
+      "score": 42,
+      "source_lines": 20,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ],
+      "control_flow": 4,
+      "collections": 3,
+      "semantic_risk": 1,
+      "dev_sha256": "257e9d8f040c9226c3c093424a0199d6c09a88db745722d6bed7016115453d70",
+      "hidden_sha256": "ccacc0ad9e5b5ae3960cbf08cccf33512838c6e4cb9b7fa02a163e8752301197",
+      "source_sha256": "e9d18721e6966aed506c7e52dc31fdde07d7af766d9d52087e2723a35fd3ad20",
+      "tests_sha256": "20f59e31ea86d1215e8bef88c7e2b5be34e2a59a5e1a78f846bfb268de2d960d"
+    },
+    {
+      "problem_id": "109",
+      "score": 42,
+      "source_lines": 21,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ],
+      "control_flow": 3,
+      "collections": 7,
+      "semantic_risk": 0,
+      "dev_sha256": "d6885a10a862fe8ae6066f7f169cfc51aa8cd63d04e20729c279061dd95f4bc4",
+      "hidden_sha256": "8a04f5efa5f9ef24a12509c7d9088379f9db3d2970dc7d7a04d0644b006a5cc3",
+      "source_sha256": "0bbdbb685e08a44fd3f7c10c428696ce4d99ac89848e8ae32067867128a57528",
+      "tests_sha256": "a6d021944698d0f94fff6c0c0d96a1670fa5e6be27b7288017455e881f9d25e5"
+    },
+    {
+      "problem_id": "9",
+      "score": 41,
+      "source_lines": 19,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing",
+        "imports"
+      ],
+      "control_flow": 3,
+      "collections": 4,
+      "semantic_risk": 0,
+      "dev_sha256": "1afdfbdb71c8337e81e6e81acea14b1a1666ee64ca6ef268c682c405906e17d2",
+      "hidden_sha256": "7a84f255a4a2d6d9ef9c769809720662a4e17c79d23dc07c9cd97e69343040be",
+      "source_sha256": "1ae1b46d280523916075a346f52942a9b66b872b5793497f67e41f9983c6d646",
+      "tests_sha256": "b6880f0e2de3d446e1dc1a5bc308f6d70c10c2049f9cfadd9c84f463911c7f3e"
+    },
+    {
+      "problem_id": "70",
+      "score": 40,
+      "source_lines": 19,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ],
+      "control_flow": 3,
+      "collections": 8,
+      "semantic_risk": 0,
+      "dev_sha256": "67a983216e0c07637195d5ea110d47052fe0496cf6a649e22f7abd28a0ecf44b",
+      "hidden_sha256": "54db514583bce1f4ae6554a607c5cabafce2a8e02938f0a3f1feb587845cbb56",
+      "source_sha256": "3188558fa749b98fca395960952dfc92cbadac31bd5a96ffeb9b0ee53626ac35",
+      "tests_sha256": "1008658e176e5f2eabfbd28c94c1c26ba7793c6ffa2a2c6eb11642d723411071"
+    },
+    {
+      "problem_id": "80",
+      "score": 40,
+      "source_lines": 15,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ],
+      "control_flow": 3,
+      "collections": 0,
+      "semantic_risk": 6,
+      "dev_sha256": "a4a251484f748425480a263bd73722aab8693a6481453fd26f7f9ba78b4f8d69",
+      "hidden_sha256": "e854087e73e380a174a2ea701cd9ba9100706884a91a7387c4ac829c42f108c4",
+      "source_sha256": "dd882cec4519499a2fa7d6b2e05f43b74f519360953e49a3c583e9b5aeebfec8",
+      "tests_sha256": "70db994b9f41f130b4b81732e84553147e4fe94233ec7e01127bb820ed0621dc"
+    },
+    {
+      "problem_id": "107",
+      "score": 40,
+      "source_lines": 17,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ],
+      "control_flow": 4,
+      "collections": 2,
+      "semantic_risk": 2,
+      "dev_sha256": "ea5c19b7333be06439f81d1c73eb7c564bbd6c89bec16e73cd2e35b7da30c0b1",
+      "hidden_sha256": "1e7a19510ea9f4d121ece7e8ba7354f518ff6ad3f8b84724ac456338f0a7398c",
+      "source_sha256": "6aaf063640cc8c28b674d9afadcd90d42bcc65a9f6d9c4c42fb23f9bac71a18b",
+      "tests_sha256": "33dab7ebb3437bf5c8c5b0919606662cdd753a6695821a29f7282fbdb2c02d07"
+    },
+    {
+      "problem_id": "117",
+      "score": 40,
+      "source_lines": 20,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ],
+      "control_flow": 4,
+      "collections": 3,
+      "semantic_risk": 0,
+      "dev_sha256": "e7c3ca8883daa89ec093295d021edee2c49cb33bd6eb601c592cf108659f1581",
+      "hidden_sha256": "2c510caddc793704f225cdc692d394b56bc605429fad5240542b0d63cbf26306",
+      "source_sha256": "48003fb8849de6c83dfdf149f7fea31fdf65b54f8a38909eb6c6799303e53890",
+      "tests_sha256": "d659b002b415e9eede8a5c4b7903a45e75524018b47eb85b8cc1c07a215e9217"
+    },
+    {
+      "problem_id": "5",
+      "score": 38,
+      "source_lines": 16,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing",
+        "imports"
+      ],
+      "control_flow": 2,
+      "collections": 6,
+      "semantic_risk": 0,
+      "dev_sha256": "a7c7d9682b5bb642ec793e8b0c811178348974b55f0a050da1586065fed17ba1",
+      "hidden_sha256": "bc34f9f42b06c8204fefc60de43db3705762ea75c5cbde8baf39458a22829bb8",
+      "source_sha256": "41a2e7e8ee43c65d2be9e8d0921b14de48a7a8e0d402c5b888fa057cab3c7566",
+      "tests_sha256": "f384718ba7c5af6b4c90cd735ed6e459e1c6f8ea93d407cf18093f002bb891cb"
+    },
+    {
+      "problem_id": "17",
+      "score": 38,
+      "source_lines": 16,
+      "tags": [
+        "iteration",
+        "collection_or_indexing",
+        "imports"
+      ],
+      "control_flow": 5,
+      "collections": 3,
+      "semantic_risk": 0,
+      "dev_sha256": "b01fb5f49f3ceffaecf17b556ec844c05705acb1b12239c18d7656bb7c0c4154",
+      "hidden_sha256": "0e42a7e00897c1d9a3993654f90706a5385b400f85f255be43c5a132fff42e1e",
+      "source_sha256": "564071ceec73565c8fd3b818b0d2f53b2d79bf9e6ae3e7fb0a3d04afa5c16410",
+      "tests_sha256": "ef7ddd1d2f83477690e281c1ca361bd5befec61561eaa2ea94153d2d8ab3cd8e"
+    },
+    {
+      "problem_id": "87",
+      "score": 38,
+      "source_lines": 17,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ],
+      "control_flow": 3,
+      "collections": 11,
+      "semantic_risk": 0,
+      "dev_sha256": "3862eb7a1b308fb23de3f2b67aa74ab4e9317509af07e17b3e0d1edb52e3ed75",
+      "hidden_sha256": "2a451f8a67653da3c8d6c0223f7eabd5a52f3dc9dabf1e9522f6d15243caa256",
+      "source_sha256": "2a192578d084124ef234241c6900bc80980b9ae9bdb61184019be31fe16705b1",
+      "tests_sha256": "29001c21ecba7f7395ac0bc0d17c1ea78eaad1282bf966a6402195bb9f54f24e"
+    },
+    {
+      "problem_id": "113",
+      "score": 38,
+      "source_lines": 17,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ],
+      "control_flow": 3,
+      "collections": 4,
+      "semantic_risk": 1,
+      "dev_sha256": "cebabf1cc378e4dab9e38717d7f71373552169ca6589a5bbec45d1e8d30a558c",
+      "hidden_sha256": "61bb4fc961d5d0feeca15156f2062959dd96cdbff1f2f802ffd8242707f65caa",
+      "source_sha256": "4e8993fcb3673cf18731a465a653c6792dc4cbebb78b38498b41ed5815d84421",
+      "tests_sha256": "72d9950fc79f76e3007e3c197df983f5a96692d1c1e56d56e5a0ce0637e4f589"
+    },
+    {
+      "problem_id": "126",
+      "score": 38,
+      "source_lines": 17,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ],
+      "control_flow": 3,
+      "collections": 4,
+      "semantic_risk": 1,
+      "dev_sha256": "d6a88db79dbc198e669222e14921c82b826cf9d044efb0a7be85abd7c2c5319a",
+      "hidden_sha256": "100aeb12943de30d84fc81a73756c13f11ff9adc072fb47a4520d445a8441448",
+      "source_sha256": "d117a6081a757aa437895d06ec7df7e8261e50c72cd4c816422cc265fb8b1117",
+      "tests_sha256": "63571a5145d13be3d00cb5def3ca0e9ab7e222b823f1cad209e90969054a419c"
+    },
+    {
+      "problem_id": "156",
+      "score": 38,
+      "source_lines": 20,
+      "tags": [
+        "iteration",
+        "collection_or_indexing"
+      ],
+      "control_flow": 2,
+      "collections": 4,
+      "semantic_risk": 2,
+      "dev_sha256": "2afe13f5aec9adbc931aed01296bb3beeeab26ef1a2b2469d893d58612fb8106",
+      "hidden_sha256": "7bf36ee80fcf36332fdfce2d5114c3e11e6bdab26b0a9a4e570ab8e80ba9d8b2",
+      "source_sha256": "0f1a10dd3e9fd2d21e0293c7298139aea4e975f25e0b23d7d7b1e0a788581c20",
+      "tests_sha256": "6ba7812d016b34bd48f432678febd4a9b8096660fc0a274fcafdbb41b9cc6696"
+    },
+    {
+      "problem_id": "7",
+      "score": 37,
+      "source_lines": 13,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing",
+        "imports"
+      ],
+      "control_flow": 2,
+      "collections": 4,
+      "semantic_risk": 2,
+      "dev_sha256": "859a1ed5b715d10886e78d7c19b019404987352c35306a51de72de312ad759c0",
+      "hidden_sha256": "90345ddc4fe9161c9b8deb04003c050cb825bcccb88f60207f82036d3a7f936b",
+      "source_sha256": "13332b2bb4122d666645a030f6f5ee9aadcc4a1daac8e833120a87fc735be18d",
+      "tests_sha256": "a55975b53809568a610ee075372d4002adcdb353029be4713381f755fca66a45"
+    },
+    {
+      "problem_id": "37",
+      "score": 37,
+      "source_lines": 16,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ],
+      "control_flow": 2,
+      "collections": 6,
+      "semantic_risk": 1,
+      "dev_sha256": "e727980e851a48cb8404759c90673e271a1391b16503ad936e7ce7206e28118d",
+      "hidden_sha256": "deb480da31b35395d899853617851b47a8fe36c6b5a741a4fc2d6f8058aaf548",
+      "source_sha256": "42277fb9585f0e1cfd917533b879e0b865be5e9843510a86f30d616996caf32d",
+      "tests_sha256": "d228edfdb748fbc45af7b278bcd0bdeaefe6ca4754229ee7d989519653577e89"
+    },
+    {
+      "problem_id": "146",
+      "score": 37,
+      "source_lines": 17,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ],
+      "control_flow": 3,
+      "collections": 1,
+      "semantic_risk": 2,
+      "dev_sha256": "d576a0b60ea4bce8205c2ab323af34e9582fbbc41906c6cc03b7874ffaac97b4",
+      "hidden_sha256": "ed6a7adb46509be635f77f03c813e2aa5604eca728861be64c232b59e56c2899",
+      "source_sha256": "2651a80dddcd4b100ede22d54475c7fd5a1e5acbd1520f3e23023e4818a86bb7",
+      "tests_sha256": "498fc94810f93605b87acd569a0607e5f60024333ce28252aeb0c798efeaa7ea"
+    },
+    {
+      "problem_id": "149",
+      "score": 37,
+      "source_lines": 16,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ],
+      "control_flow": 2,
+      "collections": 7,
+      "semantic_risk": 1,
+      "dev_sha256": "aab92ab9b1ca463f47d80575738bef1362bb80585bd4840e4be8e38157be20da",
+      "hidden_sha256": "c3a4083eb6009bd66550c9c808cdb34fd793c3b55e5f9185672351091ff24050",
+      "source_sha256": "32c350ce57e03eafac82e889124a6d7d2dcc2d458fb78d308c713679dd731f55",
+      "tests_sha256": "afed717ad96f50daa3ad410673900b3c5c2b3a20bc815f8205a40a3a274ccb06"
+    },
+    {
+      "problem_id": "154",
+      "score": 37,
+      "source_lines": 16,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ],
+      "control_flow": 3,
+      "collections": 0,
+      "semantic_risk": 3,
+      "dev_sha256": "ad77351d3eb89030cb0804d53e56c78c4c95bbf9d0d2641bd0b439993ad43ca1",
+      "hidden_sha256": "d5bbf7cd1d981902213d0baf2271f2347b8cfe86ae591abfa5f048d30a4f7aa0",
+      "source_sha256": "558ff285b201c470e304e05312af16bcbb10e797dd7838d2acc0623562a826e2",
+      "tests_sha256": "f87ab40fe9763ac05dbcea38a53ba66edd2031043ae3b1000d45b4646f69a42d"
+    },
+    {
+      "problem_id": "18",
+      "score": 36,
+      "source_lines": 13,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ],
+      "control_flow": 2,
+      "collections": 0,
+      "semantic_risk": 6,
+      "dev_sha256": "0aa23537035fd007e5eaa187f85407f3c37083534206c955d9f4b43638cbe813",
+      "hidden_sha256": "2c264f377db824410c09aa25b72e0929076394a91403f9adae4ebcd6d6893b5c",
+      "source_sha256": "75d7216bf9048d8c2263ac4bb73c2fd6f729014be4881d3c0445907ef1d1025c",
+      "tests_sha256": "4b8d497b8ec40d4e502b1bfa5002f0747b388c4fc177fd93e940ed2649a51bb2"
+    },
+    {
+      "problem_id": "74",
+      "score": 36,
+      "source_lines": 19,
+      "tags": [
+        "iteration",
+        "branch_or_comparison"
+      ],
+      "control_flow": 4,
+      "collections": 3,
+      "semantic_risk": 0,
+      "dev_sha256": "bb98b742a4e871fbf3ee0bd8f99ab73cd6db56008c7fb0a8ab63d8dc4c82d027",
+      "hidden_sha256": "4cba34068763baaa27b277b91cc9309154e8adf0ec63cfcdbbc43e36259361de",
+      "source_sha256": "09cd5bbe22e39aa690f40aa6e69158317e1fbb1d9dbaad6d57179927e9415556",
+      "tests_sha256": "812859d4726fd793ea3ca0700b1890835d578afe9c54ba5b4997762317bbefa1"
+    },
+    {
+      "problem_id": "88",
+      "score": 36,
+      "source_lines": 16,
+      "tags": [
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ],
+      "control_flow": 3,
+      "collections": 6,
+      "semantic_risk": 1,
+      "dev_sha256": "ca86be279b944f6afed2ca09ed0983aa133138d01a86000ec97e494ca15d0bcb",
+      "hidden_sha256": "0e14c98f8f87c2d795e71494cffa0f0fd3501655a138901ee99af4b692d2026b",
+      "source_sha256": "7a3b85230488ec295f95f10f68a83816269bce84016bb399cede55148ce54667",
+      "tests_sha256": "94d6fa94f46c99d870fd0ac09ed7b75d5006b057f824f3617c6a606f751b20e3"
+    },
+    {
+      "problem_id": "12",
+      "score": 35,
+      "source_lines": 16,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing",
+        "imports"
+      ],
+      "control_flow": 3,
+      "collections": 1,
+      "semantic_risk": 0,
+      "dev_sha256": "928f317df066ef18b2198f10ace7e5cb90a6d48a3c457d649e9cb42a32d9a651",
+      "hidden_sha256": "7e1d63374404d7122e7d3969ecd0c6dc38aa0c9c4bc87c034710b7910fabd34c",
+      "source_sha256": "062c97afb963a3f3e87d08a24b0a92ccfa142e716d8e7f5fed6b11a26cce39dc",
+      "tests_sha256": "9e09d5037653bb68caca03f5fde24e2600dabd6348504fea60c9937419209750"
+    },
+    {
+      "problem_id": "40",
+      "score": 34,
+      "source_lines": 16,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ],
+      "control_flow": 4,
+      "collections": 1,
+      "semantic_risk": 0,
+      "dev_sha256": "38d9ae6e693afd942e8d2ecd2dd4bc86dba2f585b9c9a82d835e8cd892e305a6",
+      "hidden_sha256": "5b3a9e0acd2ef8f283e085a7e3bd258be36a5b7c48fc492305ebfea27f3c7781",
+      "source_sha256": "9b2b3cb4e2f478a9ccd62c9f666e161831630a37ca9627b057b836c14536ad4a",
+      "tests_sha256": "5935bd63b66b959ea3a296b749c28dfa2dc60ab04ea59d18abd6e0543cae74d7"
+    },
+    {
+      "problem_id": "69",
+      "score": 34,
+      "source_lines": 17,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ],
+      "control_flow": 3,
+      "collections": 2,
+      "semantic_risk": 0,
+      "dev_sha256": "c63da5be7560f8d988e4f2be341bd10dc492bbfcab271cd713ddc100e9f24563",
+      "hidden_sha256": "cbbd4a51d7973ed4e80c6277d881caffd3779f86dd2f0f1e4955322ea55640e0",
+      "source_sha256": "38b45a2b770e7ed26f3f27a81eaeb292b609397d81f7046cd420c9d41e0e1f97",
+      "tests_sha256": "7b510e423996b68b8216c413b65e278ae00a3872bfb40ca93a7eed277f7f7328"
+    },
+    {
+      "problem_id": "141",
+      "score": 33,
+      "source_lines": 16,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ],
+      "control_flow": 2,
+      "collections": 2,
+      "semantic_risk": 1,
+      "dev_sha256": "41596c1b233960203f5debdd5cdd6fb01e8f019cecca4a1584964dc975c79643",
+      "hidden_sha256": "644eb890d62418f42a1a21881b9ee8b18307d159b1b4775a44b51f4788ff9f9e",
+      "source_sha256": "c95974308f37f9cff0114c2c18a498848808ba30c7bfb8ddb4da14c418fd2d0d",
+      "tests_sha256": "c6a738f2020f1ff4d87eb36051ac787734992bcd8289b171ab65121e99c3e8dc"
+    },
+    {
+      "problem_id": "155",
+      "score": 33,
+      "source_lines": 15,
+      "tags": [
+        "iteration",
+        "branch_or_comparison"
+      ],
+      "control_flow": 3,
+      "collections": 2,
+      "semantic_risk": 2,
+      "dev_sha256": "d888a41c2ed204b7e56f26eaf87cfc94e62776dc2cb19e58688121d8e9290b4b",
+      "hidden_sha256": "f6aa7e23eb1a91c526ecb979752d3e915cf74f0533e53de1bbd823dc299cf9dc",
+      "source_sha256": "3030d717ce8ad6edeffa9e332dee3688cd113728d8ca041c395382d133fc10d3",
+      "tests_sha256": "3f743b0db6c4a9d64c8d6afc8dc7bd8ea06a6a5d7ac2801d78ba0cf3a057e99c"
+    },
+    {
+      "problem_id": "13",
+      "score": 32,
+      "source_lines": 17,
+      "tags": [
+        "iteration"
+      ],
+      "control_flow": 4,
+      "collections": 0,
+      "semantic_risk": 2,
+      "dev_sha256": "7364832eed8677a2ea68ba4ba86bdd18e4ffca7ae63b82bf47943c129fbea983",
+      "hidden_sha256": "9b802cbccf182fa1a818d37ef6661034837823f333f3ff714ce738850cfc536b",
+      "source_sha256": "1f828f06f1f781a5bb64144464d4233ec30436a0a636cd9dc9e23f52a7052acc",
+      "tests_sha256": "9b6d365e5af62c135994643a6abafad66b2aa1a487e05e2c409fe0fadf4ead40"
+    },
+    {
+      "problem_id": "21",
+      "score": 32,
+      "source_lines": 13,
+      "tags": [
+        "iteration",
+        "collection_or_indexing",
+        "imports"
+      ],
+      "control_flow": 1,
+      "collections": 6,
+      "semantic_risk": 1,
+      "dev_sha256": "61d2fad7b5d22a4e610a099c098ca6a24b9135c56dbe96a3ac3e3e5dd7e76e31",
+      "hidden_sha256": "28e9a4a75d6861d8952623a2224560b2006391c51abd6b38427e296b48846521",
+      "source_sha256": "563e8875cf332281e312f82dacf36d28a265ed6aabf642dfcabf43bd0a8b838f",
+      "tests_sha256": "2673b0588f33464d8101294dece1c602fe23e973ea46e82e9ac94ab817414c26"
+    },
+    {
+      "problem_id": "56",
+      "score": 32,
+      "source_lines": 18,
+      "tags": [
+        "iteration",
+        "branch_or_comparison"
+      ],
+      "control_flow": 4,
+      "collections": 0,
+      "semantic_risk": 0,
+      "dev_sha256": "24949288c5050c587f4658001c68f73ff323172e826e7900f64fcdd0d60c7a08",
+      "hidden_sha256": "d691eae120a728113316dfee32dfea1672153f824415f55afa8ca51551f61a73",
+      "source_sha256": "b5a05e96f5fc67bd71f61b47cb935fc6f6e84dfcc8b1877195f27f28f762d02e",
+      "tests_sha256": "5030c91d6563a718656c9573fd41a2c1be04664a1fc02fc75029c840edbdb12e"
+    },
+    {
+      "problem_id": "61",
+      "score": 32,
+      "source_lines": 18,
+      "tags": [
+        "iteration",
+        "branch_or_comparison"
+      ],
+      "control_flow": 4,
+      "collections": 0,
+      "semantic_risk": 0,
+      "dev_sha256": "7713fe16a5ccee255282cff99cfec68602836918c5a6f61054ddcd45cd849026",
+      "hidden_sha256": "cb1a96614f6d43864d9735459ecab57ba4a5863cf1a7f4ec9aad97751803b6f2",
+      "source_sha256": "4aff31605b75c09fc176381546398e083479e9ec418262efc9289cef1852907c",
+      "tests_sha256": "df1dca85dc43fd5c9e259cb8ccf27040a588ff53ab69727e6913c061560d4c2f"
+    },
+    {
+      "problem_id": "89",
+      "score": 32,
+      "source_lines": 15,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ],
+      "control_flow": 3,
+      "collections": 0,
+      "semantic_risk": 1,
+      "dev_sha256": "f56ed55e7a6fbe7d4585ebb1bef12cf64bf9f0182b3d16b8be10dce952bbfbfc",
+      "hidden_sha256": "55393c3c539aaa527f22e360509c4820835aafb5325234757044299652afdd00",
+      "source_sha256": "3cdf80179810179af2e25b9311569d8beb7692548197282e567d0f0c34f7e2e5",
+      "tests_sha256": "db10f3d1d216ae594164607d85bc649c20c9c9a34a1c540054f5c42321462c90"
+    },
+    {
+      "problem_id": "91",
+      "score": 32,
+      "source_lines": 14,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing",
+        "imports"
+      ],
+      "control_flow": 2,
+      "collections": 0,
+      "semantic_risk": 1,
+      "dev_sha256": "5b29246538f6895d4fd1a946e3964b9bd4e3330667e00d8c224915f3cac77cca",
+      "hidden_sha256": "ce24e94842de40dc303087b6798add622f5461cff8572e9a0d1526b763430520",
+      "source_sha256": "1f7e980b9bc3624710b7ae1fc95b0f5d835ad19c6b53aad577c6f9e352afac5c",
+      "tests_sha256": "05cda7f499bf41e01945f07fba49976dcffbddaa40b0bbd29e0515eca33da3d4"
+    },
+    {
+      "problem_id": "163",
+      "score": 32,
+      "source_lines": 13,
+      "tags": [
+        "iteration",
+        "branch_or_comparison"
+      ],
+      "control_flow": 1,
+      "collections": 3,
+      "semantic_risk": 4,
+      "dev_sha256": "81916eef8cb2b3c12415d86a6d78debffc8d2a38d60669c45be0c9479adae23b",
+      "hidden_sha256": "617e044b00bafecac75cf270c02b55391c5d427a1422cba5f1d4a54cbe775659",
+      "source_sha256": "ed32ccf38f581971a7fc9087c1a3193ba52ee0a175d19b2938277049f4b637a3",
+      "tests_sha256": "c19c438a66560e55eda1dc905b214685ecda1e0533225bc72377c2fd735d1b7d"
+    },
+    {
+      "problem_id": "33",
+      "score": 31,
+      "source_lines": 16,
+      "tags": [
+        "collection_or_indexing"
+      ],
+      "control_flow": 2,
+      "collections": 6,
+      "semantic_risk": 1,
+      "dev_sha256": "002b0ad0cba505035c6b9961bf8b0e953d43d6c63015cba4a2dcab7954b26136",
+      "hidden_sha256": "f3911d5ae69453b1445e156ca479386a2ceba4c3c6d347d9c9d89325ccb582a3",
+      "source_sha256": "b6199a8f5c31bc5c89d8b1451b82e7455aee0a5ac7758681dfbbffee7c613da9",
+      "tests_sha256": "6e7ce0a370b2fe98ff039207fb0d337c66826ec0f50ed4bd805e373e38799edd"
+    },
+    {
+      "problem_id": "73",
+      "score": 31,
+      "source_lines": 13,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ],
+      "control_flow": 2,
+      "collections": 1,
+      "semantic_risk": 2,
+      "dev_sha256": "70b3d3ae58f8f781472110b0b0b5d5ad23a0120951f2350975312b01d1fb71d6",
+      "hidden_sha256": "ec270407d9b09648e83f5535bcdabc0bc39ba0454d19d22102c9ae830331bc2c",
+      "source_sha256": "80e9d9909c4c3b62bf2d5755793a9ced5e872b3f7b122756168c0ca6e081ee54",
+      "tests_sha256": "9639844655ed3711bdb063e83f6a77a884fddc9db69a158d956978ee465fc51b"
+    },
+    {
+      "problem_id": "114",
+      "score": 31,
+      "source_lines": 18,
+      "tags": [
+        "iteration",
+        "branch_or_comparison"
+      ],
+      "control_flow": 3,
+      "collections": 1,
+      "semantic_risk": 0,
+      "dev_sha256": "022de1a1f53e91c528ac6cb86308b3a4cf9209787517376acae4bedf10b0baa4",
+      "hidden_sha256": "e41d332a92406a6b0bb4001ef8b3ecbf03c52bebc82ce0ded0ad35906dd4113b",
+      "source_sha256": "6e1baabc28b07013507fc9260083e516241984c8cc93ef6fbbe9e4ca9559d329",
+      "tests_sha256": "e3dba9e407149796c8de722bc47ff5c4714daf0cb58ec5737d1e773b3d464751"
+    },
+    {
+      "problem_id": "22",
+      "score": 30,
+      "source_lines": 13,
+      "tags": [
+        "iteration",
+        "collection_or_indexing",
+        "imports"
+      ],
+      "control_flow": 2,
+      "collections": 4,
+      "semantic_risk": 0,
+      "dev_sha256": "2ecd3c1234bbf6fd53c04856dc691bbfe53d61d4fdcd17d753951c31d0d9ea1b",
+      "hidden_sha256": "0a844b3f84bebee235fe8cb075f6e0b1fbbac2f53d0711192c146f18c1d92379",
+      "source_sha256": "0d8ef00b84b69e9165f1653784bc761873caa8b885557033eed9821fc6589151",
+      "tests_sha256": "f318242299e2e191aaf7c31a7cb3f2c3f70ef42c52836ee4b8ea0990f644ce6e"
+    },
+    {
+      "problem_id": "27",
+      "score": 30,
+      "source_lines": 15,
+      "tags": [
+        "other"
+      ],
+      "control_flow": 3,
+      "collections": 0,
+      "semantic_risk": 3,
+      "dev_sha256": "64b9a910a4aa8cc1d04c8699cbece5ba93c8261e673614cc88da5f87535a5b11",
+      "hidden_sha256": "552816b12bf1827e5921ec58cba0445047d6c3b77508b8f462cc4e733ee73529",
+      "source_sha256": "a3348a5d7796eda3110c85bf2429ca906a1a73b849f2c79575db0e01f38d83dc",
+      "tests_sha256": "2d8519e5718be2b4352731feb06cd75e73bef272e42aa8103e65c03f2cd5549a"
+    },
+    {
+      "problem_id": "82",
+      "score": 30,
+      "source_lines": 16,
+      "tags": [
+        "iteration",
+        "branch_or_comparison"
+      ],
+      "control_flow": 3,
+      "collections": 0,
+      "semantic_risk": 1,
+      "dev_sha256": "1fccd3ab6af32c1ad86cdd72f76fcde3e1c3d8f864391070e385c8ec166ec5f2",
+      "hidden_sha256": "f4f7ede69a8d08779e9317010b01bf8d9a5a3412e25c0cb8119ef568e655c14b",
+      "source_sha256": "26e805305f258ce19b02b3090c3875767c95f2d261d3528aed1a64ccdf104da6",
+      "tests_sha256": "478d21770550623d8619e178365cf1e9a54a27df46e056a862bda17e1d39f81d"
+    },
+    {
+      "problem_id": "112",
+      "score": 30,
+      "source_lines": 13,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ],
+      "control_flow": 2,
+      "collections": 2,
+      "semantic_risk": 1,
+      "dev_sha256": "a4a058252dda7637bffa046580cb8a550238a800186c3da1ec63dcc302b1aa41",
+      "hidden_sha256": "d254050d81418e84fda0449882d4b0879310e1d4e651a021e5af51d03c2dfbd5",
+      "source_sha256": "7e4760476364b8328405587a7e2e3f58253910ad47f0ac41c5429ada98847190",
+      "tests_sha256": "6e5635cab8aadac0bb8528baefb98cd665a75fa813c561723480acf440b4a501"
+    },
+    {
+      "problem_id": "136",
+      "score": 30,
+      "source_lines": 17,
+      "tags": [
+        "branch_or_comparison"
+      ],
+      "control_flow": 2,
+      "collections": 7,
+      "semantic_risk": 0,
+      "dev_sha256": "51d0001c5e30068be5a017dec2becaf27a3761239b19e00962b740e6fc2fd1cf",
+      "hidden_sha256": "e8dc453667abbc08e0ab917b8c0ef32b0dfe6f537954865fe0facc1d88fa9bce",
+      "source_sha256": "0cd2f165a6117cdf1f2c2425189b98e5d4226f1a70ecc75f5ce4504840448ee3",
+      "tests_sha256": "bfff284051d3d9e8153fc85929da8e1629298ac28d1e639fbba2ffe545d1442f"
+    },
+    {
+      "problem_id": "153",
+      "score": 30,
+      "source_lines": 16,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ],
+      "control_flow": 2,
+      "collections": 1,
+      "semantic_risk": 0,
+      "dev_sha256": "b390ae1aca22180180854e3e645354201e5b49f3c2c1bd1ff3bfdbd09048827c",
+      "hidden_sha256": "78ada08dbf62425791fa8866b12be64f1f00c8058c12829c248b8581cf2802b8",
+      "source_sha256": "75f7ee7ed60c8350348d1aba4b63714e6340541769a82bbdbef6ddf1b2b2e1ee",
+      "tests_sha256": "fb80275430c36e6fc490bc437d3a27c8760d2664249a8e7772a59662e1b4f663"
+    },
+    {
+      "problem_id": "48",
+      "score": 29,
+      "source_lines": 12,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ],
+      "control_flow": 2,
+      "collections": 0,
+      "semantic_risk": 2,
+      "dev_sha256": "e3c080e4e0c28220ba85074c309a1c9438cf46b1a890f0cae89ac0af64cefe55",
+      "hidden_sha256": "2572432ac8474ca8045fee4af417cbeafe8cc465db41f6e576097f7f2e13383a",
+      "source_sha256": "a391e6482e43c164e24c9cf50d78dff48fec54adccb2557a43ae5a329ab1ff3d",
+      "tests_sha256": "a879f74cd9da01d52bc74a2acbebe0ab399e241b72f955c12fc69256fac393c3"
+    },
+    {
+      "problem_id": "85",
+      "score": 29,
+      "source_lines": 13,
+      "tags": [
+        "iteration",
+        "branch_or_comparison",
+        "collection_or_indexing"
+      ],
+      "control_flow": 2,
+      "collections": 1,
+      "semantic_risk": 1,
+      "dev_sha256": "7820807052454c78f83d8ba4cd0fe03728b0128216ea5ebefc67c8dfb5429e66",
+      "hidden_sha256": "417ca41dd42b7922c3883a15024014d8ceebd6d157306e0ea1c8c9abe915ad78",
+      "source_sha256": "c5ab645c950fa6492b748d5dbae6694fe3ba880718c708992cadc111f27c079d",
+      "tests_sha256": "e7ccdc7da34961daec298ca977ad9733ba79925869fad7c987b9177f0e592df9"
+    },
+    {
+      "problem_id": "128",
+      "score": 29,
+      "source_lines": 14,
+      "tags": [
+        "iteration",
+        "branch_or_comparison"
+      ],
+      "control_flow": 2,
+      "collections": 1,
+      "semantic_risk": 2,
+      "dev_sha256": "5c386b85e608d9e9d096981841114c23dd393ce6b8698e1ec1e8e04eb0f39136",
+      "hidden_sha256": "6592b11d665efadaf5c8e84d8f0dc978d908e34c98cdee782807d90a56ac1d23",
+      "source_sha256": "1f2a0aa47629b428783dd6e53b0777a96e978e7fe17707b2af161af60640b92a",
+      "tests_sha256": "fd776ed2e043c168e048552b3b2ab1f5cf8cbd42c7dc2ec36b8e83e4bc23e2f3"
+    },
+    {
+      "problem_id": "150",
+      "score": 29,
+      "source_lines": 15,
+      "tags": [
+        "iteration",
+        "branch_or_comparison"
+      ],
+      "control_flow": 3,
+      "collections": 0,
+      "semantic_risk": 1,
+      "dev_sha256": "92779273d8b43632968b01766eead472c113254bbedc447e8b14ab322303bd92",
+      "hidden_sha256": "d6fbffffd31c28e0db1ce3f58a2f01421a54f26ecf500256cf40b75cbccaf4ee",
+      "source_sha256": "d1d2a4e9af36faac59764b6432f4b04891ccb1ba3c4a8fdc01d2f8e44a6672b0",
+      "tests_sha256": "677f7279453035ea60df2a57c2a8f9f2ec9f03a9a002ca125b0535bd0218c099"
+    },
+    {
+      "problem_id": "54",
+      "score": 28,
+      "source_lines": 15,
+      "tags": [
+        "branch_or_comparison"
+      ],
+      "control_flow": 2,
+      "collections": 4,
+      "semantic_risk": 1,
+      "dev_sha256": "45a4d259cc7c441fc6375dcd3151534dbfd627bea17224186e0e742d6fb6d29b",
+      "hidden_sha256": "b6e5d10077057eebf0be13d68bf8d1978df3a311231832f71d1517b6447151e7",
+      "source_sha256": "bb63c82366086f8502cf049521473a9e7dea771b595a57a4e3d05655f1f55a95",
+      "tests_sha256": "5a979cb85d81921df380e61680f9b3bd1a39a64da7f657af58cf6dd300f75006"
+    }
+  ],
+  "test_split": "direct-assert-prefix-v1",
+  "rejected_ids": [
+    "38",
+    "142"
+  ],
+  "fingerprint": "73d7d06b5b03a972264ca8160f4f3a422b17842c442a26777e28f12ea8b1d8c8"
+}
