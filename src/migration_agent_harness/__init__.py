@@ -1,2 +1,4 @@
-def main() -> None:
-    print("Hello from migration-agent-harness!")
+"""Migration benchmarking foundation; imports never start agents."""
+def main():
+    from .cli import main as cli_main
+    return cli_main()
