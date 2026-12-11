@@ -5,11 +5,36 @@ def sha(text):
 
 def canonical_json(value):
     return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+
+# def atomic_json(path, value):
+#     path.parent.mkdir(parents=True, exist_ok=True)
+#     tmp = path.with_name(path.name + '.' + uuid.uuid4().hex + '.tmp')
+#     tmp.write_text(json.dumps(value, indent=2, ensure_ascii=False, allow_nan=False) + '\n', encoding='utf-8')
+#     os.replace(tmp, path)
+
 def atomic_json(path, value):
+    path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_name(path.name + '.' + uuid.uuid4().hex + '.tmp')
-    tmp.write_text(json.dumps(value, indent=2, ensure_ascii=False, allow_nan=False) + '\n', encoding='utf-8')
-    os.replace(tmp, path)
+
+    # Short temporary filename to avoid Windows path limits.
+    tmp = path.parent / f".{uuid.uuid4().hex[:8]}.tmp"
+
+    try:
+        tmp.write_text(
+            json.dumps(
+                value,
+                indent=2,
+                ensure_ascii=False,
+                allow_nan=False
+            ) + "\n",
+            encoding="utf-8"
+        )
+
+        os.replace(tmp, path)
+
+    finally:
+        if tmp.exists():
+            tmp.unlink()
 
 
 def read_json(path):
