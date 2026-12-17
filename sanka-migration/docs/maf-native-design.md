@@ -81,6 +81,31 @@ tokens per call. It was cancelled after 729.4 seconds (702.9 inside model calls,
 54,174 reported output tokens) with no target files. This is evidence against
 relying on a prompt change alone.
 
+The latest saved 22A notebook output points to that 729.4-second cancellation
+(`maf-native-agent-20261217t190725z-806db07c`), not a revised 900-second attempt.
+Its recorded Git HEAD is `5104c24`. It had 15 completed calls and one cancelled
+call; completed-call inputs grew from 844 to 30,392 tokens. It recorded 16
+terminal operations (one failure), no dedicated write, no nonempty target and no
+development verification. Its older journal does not record finish reasons or
+reasoning-token splits. The HEAD identifies the repository commit, not uncommitted
+notebook or module edits loaded by the kernel.
+
+The revised settings are visible in saved **22B** attempt
+`maf-native-workflow-20261217t193141z-c7b4a012` (recorded HEAD `2810b13`):
+8,192 output tokens and a 120-second per-call deadline. It did not report a
+generation timeout. Across 24 completed calls, inference took 853.7 of 884.45
+seconds and reported 86,587 output tokens. Inputs grew from 1,098 to 35,488.
+The agent used the dedicated list once, never used the dedicated read, and did
+most pre-write work through the terminal (two terminal errors). The first
+dedicated write was at 539.266 seconds. Mandatory verification reached
+`target_boot`, repair ended with two consecutive `length` responses at 8,192
+output tokens, and the turn reported `RuntimeError`. The journal records the
+exception class, not its cause or stack; the adapter's empty-completion check
+is consistent with these events but cannot be confirmed from that record.
+Export and cleanup succeeded, preserving two target files as `PARTIAL`.
+No recorded call timed out. The evidence confirms late editing, failed boot
+and response truncation, not a Docker failure or a provider retry count.
+
 Notebook 17 used the same deployment alias with no explicit effort or output
 ceiling. It passed in 328.602 seconds with 34,794 reported output tokens and
 18 controlled tool attempts: one list, 13 reads and four writes. An offline
@@ -119,3 +144,41 @@ attempts. For developer experience, compare the code and tests needed to
 build MAF's coding tools against Copilot's native features, then compare the
 workflow's explicit transitions and recoverability against its extra code,
 snapshot coordination and debugging overhead.
+
+## Qualify Notebook 22A before another benchmark
+
+1. Start Docker, select the repository `.venv` kernel, restart it, and run
+   setup and offline qualification in [Notebook 22A](../notebooks/22a_maf_native_coding_agent.ipynb).
+2. Keep `RUN_LIVE=False` and `EXPORT_CLOUD_TRACES=False`. Set `LIVE_PROBE='D1'`
+   in the diagnostic configuration cell. Run D1 only. Each selected probe
+   invokes the existing paid deployment; an unselected cell does not.
+3. Run D2 (list and read), D3 (write), D4 (execute and observe output) and D5
+   (one public read-route slice plus development checks) in order. Advance
+   only after `probe_passed` and a successful audit. Do not rerun the benchmark
+   or proceed to 22B based on a mock pass.
+
+Probe limits are 45, 90, 120, 150 and 300 seconds respectively, from sandbox
+setup. Applicable milestones require exploration by 60 seconds, a nonempty
+target by 180 seconds and verification by 300 seconds; shorter probes can end
+earlier. The diagnostic path has a 24-function bound, stops on three
+consecutive failed tools, three identical consecutive operations without
+progress, or two consecutive truncated responses, and cancels pending
+inference. Bounded in-flight tools drain before the sandbox stops writers and
+audits output. Export and cleanup may finish after the inference deadline.
+
+The diagnostic profile omits reasoning effort by default; set `max_tokens=None`
+to omit the limit as Notebook 17 did. Change one factor per attempt. D2–D4
+isolate dedicated reads, writes and terminal execution. D5 defaults to
+dedicated tools and can optionally expose the terminal. The optional explicit
+session tests SDK session construction, not cross-run history replay; every
+probe starts fresh. The benchmark retains its existing configuration.
+
+Live output is flushed metadata only. Probe code does not log raw prompts,
+tool inputs, tool output, exception messages, or credentials. The journal
+reports inference wall time and exceptions observable at SDK boundaries, not
+the number or cost of hidden client/provider retries. The pinned SDK's HTTP
+mock test distinguishes two real Responses requests around a tool call and
+verifies cancellation inside the second request. It does not test provider
+reasoning semantics or live quality. Diagnostic evidence and audited outputs
+stay in the separate `maf-diagnostics` lane; no evaluator or cloud exporter
+runs, and comparisons do not include these outputs.

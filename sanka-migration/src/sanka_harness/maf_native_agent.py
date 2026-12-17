@@ -52,15 +52,17 @@ def verify_sdk():
 
 
 class Measurements:
-    def __init__(self, ctx, obs):
-        self.ctx, self.obs = ctx, obs
+    def __init__(self, ctx, obs, observer=None):
+        self.ctx, self.obs, self.observer = ctx, obs, observer
         self.started = time.perf_counter()
         self.intervals = []
 
     @contextmanager
-    def __call__(self, phase, span_name, *, stage_name=None, operation_name=None):
+    def __call__(self, phase, span_name, *, stage_name=None, operation_name=None, **initial):
         start = time.perf_counter()
-        data = {"status": "OK"}
+        data = {"status": "OK", **initial}
+        if self.observer:
+            self.observer(phase, "start", operation=operation_name, **initial)
         step = (self.obs.step(span_name, stage_name=stage_name, operation_name=operation_name)
                 if self.obs else nullcontext())
         with step as span:
@@ -76,6 +78,8 @@ class Measurements:
                 self.intervals.append((start, end, phase))
                 self.ctx.recorder.event(f"maf_native.{phase}", seconds=round(end - start, 6),
                                         stage=stage_name, operation=operation_name, **data)
+                if self.observer:
+                    self.observer(phase, "end", operation=operation_name, seconds=round(end - start, 3), **data)
                 if span:
                     for key, value in data.items():
                         span.set_attribute(f"migration.{key}", value)
@@ -96,20 +100,22 @@ class Measurements:
 
 
 class InferenceMeasurements(ChatMiddleware):
-    def __init__(self, ctx, measure):
+    def __init__(self, ctx, measure, diagnostic=None):
         self.ctx, self.measure = ctx, measure
+        self.diagnostic = diagnostic
         self.calls = 0
 
     async def process(self, context: ChatContext, call_next):
         timeout = min(MAF_CALL_SECONDS, self.ctx.remaining_seconds)
+        if self.diagnostic:
+            timeout = min(timeout, self.diagnostic.inference_remaining())
         if timeout <= 0:
             raise TimeoutError("Generation deadline reached")
         if self.calls >= REQUESTS:
             raise RuntimeError("MAF inference call limit reached")
         self.calls += 1
-        with self.measure("inference", "migration.model", stage_name="execute") as fields:
-            fields["call_number"] = self.calls
-            fields["timeout_seconds"] = timeout
+        with self.measure("inference", "migration.model", stage_name="execute",
+                          call_number=self.calls, timeout_seconds=timeout) as fields:
             async with asyncio.timeout(timeout):
                 await call_next()
             if isinstance(context.result, ChatResponse):
@@ -177,13 +183,13 @@ async def single_agent(agent, check, measure):
     raise AssertionError("Repair loop must terminate")
 
 
-async def migrate_maf(ctx, *, image, client_factory, obs=None, execution=single_agent):
+async def migrate_maf(ctx, *, image, client_factory, obs=None, execution=single_agent, diagnostic=None):
     if (ctx.task.task_id, ctx.task.role) != ("drf-fastapi-001", "development"):
         raise ValueError("MAF native experiments are development-task only")
     source = ctx.tools.source
     if digest_files(source) != ctx.task.source_digest:
         raise ValueError("MAF sandbox source digest mismatch")
-    measure = Measurements(ctx, obs)
+    measure = Measurements(ctx, obs, diagnostic.observe if diagnostic else None)
     started = admitted = False
     instrumentation = OBSERVABILITY_SETTINGS.enable_instrumentation
     OBSERVABILITY_SETTINGS.enable_instrumentation = False  # Only the explicit metadata spans may export.
@@ -194,9 +200,12 @@ async def migrate_maf(ctx, *, image, client_factory, obs=None, execution=single_
             started = True
         try:
             tools = CodingTools(workspace, ctx, measure)
-            client = client_factory(InferenceMeasurements(ctx, measure))
+            client = client_factory(InferenceMeasurements(ctx, measure, diagnostic))
             try:
-                result = await execution(CodingAgent(client, tools, ctx, measure), tools.check, measure)
+                if diagnostic:
+                    result = await diagnostic.run(ctx, client, tools)
+                else:
+                    result = await execution(CodingAgent(client, tools, ctx, measure), tools.check, measure)
             finally:
                 if isinstance(client, FoundryChatClient):
                     await client.close()

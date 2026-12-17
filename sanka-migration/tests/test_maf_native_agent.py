@@ -7,7 +7,7 @@ from types import SimpleNamespace
 
 import httpx
 import pytest
-from agent_framework import Agent, BaseChatClient, ChatMiddlewareLayer, ChatResponse, Content, FunctionInvocationLayer, Message
+from agent_framework import Agent, BaseChatClient, ChatMiddlewareLayer, ChatResponse, Content, FunctionInvocationLayer, Message, tool
 from agent_framework.exceptions import ChatClientException
 from agent_framework.foundry import FoundryChatClient
 from openai import AsyncOpenAI
@@ -87,6 +87,58 @@ def test_inference_timeout_uses_remaining_budget_and_records_call(monkeypatch):
         assert event == "maf_native.inference"
         assert row["timeout_seconds"] == 0.01 and row["status"] == "TIMEOUT"
         assert row["call_number"] == 1
+
+    asyncio.run(exercise())
+
+
+def test_pinned_foundry_timeout_wraps_each_responses_request(monkeypatch):
+    async def exercise():
+        requests, events, invoked, cancelled = [], [], [], []
+
+        @tool
+        def list_files() -> str:
+            """List one fixture file."""
+            invoked.append(True)
+            return "fixture.py"
+
+        async def respond(request):
+            requests.append(json.loads(request.content))
+            if len(requests) == 2:
+                try:
+                    await asyncio.Future()
+                finally:
+                    cancelled.append(True)
+            return httpx.Response(200, json={
+                "id": "resp_1", "object": "response", "created_at": 0,
+                "model": "mock", "status": "completed", "output": [{
+                    "type": "function_call", "id": "fc_1", "call_id": "call_1",
+                    "name": "list_files", "arguments": "{}", "status": "completed",
+                }],
+                "usage": {"input_tokens": 20, "output_tokens": 5, "total_tokens": 25,
+                          "input_tokens_details": {"cached_tokens": 0},
+                          "output_tokens_details": {"reasoning_tokens": 0}},
+            })
+
+        ctx = SimpleNamespace(remaining_seconds=60, policy=RunPolicy(), recorder=SimpleNamespace(
+            event=lambda event, **fields: events.append((event, fields)), usage=lambda _: None))
+        raw = AsyncOpenAI(base_url="https://mock.invalid/openai/v1", api_key="offline", max_retries=0,
+                          http_client=httpx.AsyncClient(transport=httpx.MockTransport(respond)))
+        client = FoundryChatClient(project_client=SimpleNamespace(get_openai_client=lambda **_: raw),
+                                   model="claude-opus-5-5",
+                                   middleware=[InferenceMeasurements(ctx, Measurements(ctx, None))])
+        monkeypatch.setattr("sanka_harness.maf_native_agent.MAF_CALL_SECONDS", 0.5)
+        try:
+            with pytest.raises(TimeoutError):
+                await Agent(client=client, tools=[list_files]).run(
+                    "offline", options={"max_tokens": MAF_MAX_OUTPUT_TOKENS})
+        finally:
+            await client.close()
+        assert invoked == cancelled == [True]
+        assert len(requests) == 2
+        assert all(req["max_output_tokens"] == 8192 and "reasoning" not in req for req in requests)
+        assert any(item.get("output") == "fixture.py" for item in requests[1]["input"])
+        assert [(r["call_number"], r["status"]) for _, r in events] == [(1, "OK"), (2, "TIMEOUT")]
+        assert events[0][1]["output_tokens"] == 5
 
     asyncio.run(exercise())
 
