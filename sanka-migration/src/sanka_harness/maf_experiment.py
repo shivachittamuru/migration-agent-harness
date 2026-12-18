@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import os
 import subprocess
+from collections import Counter
 from functools import partial
 
 from azure.identity import AzureCliCredential
@@ -13,7 +14,7 @@ from .contracts import GATES, read_json, sha, write_once
 from .inference_broker import REQUESTS
 from .maf_coding_tools import COMMAND_BYTES, OUTPUT_BYTES
 from .maf_native_agent import (
-    EFFORT, MAF_CALL_SECONDS, MAF_MAX_OUTPUT_TOKENS, MAX_REPAIRS, PROMPT,
+    D6_PROMPT, EFFORT, MAF_CALL_SECONDS, MAF_MAX_OUTPUT_TOKENS, MAX_REPAIRS, PROMPT,
     TOOL_LIMIT, foundry_factory, migrate_maf, verify_sdk,
 )
 from .observability import Observability
@@ -23,12 +24,22 @@ from .sandbox import POLICY_FLAGS, VOLUME_OPTIONS, image_id
 LANES = ("maf", "copilot-native", "maf-native-agent", "maf-native-workflow")
 
 
-async def live_attempt(root, *, env, task, source, image, identity, patch, architecture, execution, cloud):
+async def live_attempt(root, *, env, task, source, image, identity, patch, architecture, execution, cloud,
+                       benchmark_profile="historical", d6_run_id=None, print_events=False):
     load_dotenv(root / ".env", override=False)
     endpoint = os.environ["FOUNDRY_PROJECT_ENDPOINT"]
     model = os.environ["FOUNDRY_MODEL"]
     if model != env.policy.model or env.policy.requested_reasoning_effort != EFFORT or image != image_id():
         raise ValueError("Live configuration differs from the qualified image, deployment or reasoning effort")
+    profile = None
+    if benchmark_profile == "d6":
+        from .maf_diagnostics import qualified_d6_profile
+
+        if architecture != "maf-native-agent" or env.policy.generation_seconds != 900:
+            raise ValueError("The D6 benchmark profile is restricted to Notebook 22A with the 900-second budget")
+        profile = qualified_d6_profile(root, d6_run_id, task=task, model=model, image=image)
+    elif benchmark_profile != "historical" or d6_run_id:
+        raise ValueError("Use an explicit historical profile or select a matching D6 run")
     connection = os.environ["APPLICATIONINSIGHTS_CONNECTION_STRING"] if cloud else None
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
     with AzureCliCredential(process_timeout=10) as credential:
@@ -42,17 +53,25 @@ async def live_attempt(root, *, env, task, source, image, identity, patch, archi
                 evaluator_identity=identity, environment_patch=patch, runtime_config={
                     "sdk": verify_sdk(), "image": image, "docker_flags": list(POLICY_FLAGS),
                     "workspace_limits": VOLUME_OPTIONS, "inference_route": "maf-foundry-responses",
-                    "reasoning_effort_requested": EFFORT, "model_call_limit": REQUESTS,
-                    "max_output_tokens": MAF_MAX_OUTPUT_TOKENS, "inference_timeout_seconds": MAF_CALL_SECONDS,
+                    "benchmark_profile": benchmark_profile, "qualifying_d6_run_id": d6_run_id,
+                    "reasoning_effort_requested": profile.reasoning if profile else EFFORT,
+                    "explicit_session": profile.use_session if profile else True,
+                    "terminal_enabled": profile.terminal_for_slice if profile else True,
+                    "print_events": print_events, "model_call_limit": REQUESTS,
+                    "max_output_tokens": profile.max_tokens if profile else MAF_MAX_OUTPUT_TOKENS,
+                    "inference_timeout_seconds": MAF_CALL_SECONDS,
                     "function_calls_per_turn": TOOL_LIMIT,
                     "terminal_command_bytes": COMMAND_BYTES, "terminal_output_bytes": OUTPUT_BYTES,
                     "development_repair_limit": MAX_REPAIRS, "cloud_traces": cloud,
-                    "live_checkpointing": False, "coding_prompt_digest": sha(PROMPT.encode("utf-8")),
+                    "live_checkpointing": False,
+                    "coding_prompt_digest": sha((D6_PROMPT if profile else PROMPT).encode("utf-8")),
                 })
             print("Generation evidence:", run.root)
             result = await obs.generate(run, partial(migrate_maf, image=image, client_factory=factory,
-                                                     obs=obs, execution=execution), expected_stages=("execute",))
-            print({k: result.record[k] for k in ("execution_status", "artifact_status", "termination_reason", "agent_seconds")})
+                                                     obs=obs, execution=execution, profile=profile,
+                                                     print_events=print_events), expected_stages=("execute",))
+            print({k: result.record[k] for k in ("execution_status", "artifact_status", "termination_reason", "agent_seconds")},
+                  flush=True)
             grade = None
             if result.candidate and result.candidate.artifact_status == "PRESENT":
                 grade = obs.evaluate(env, task, result.candidate, run.root, generation_id=run.run_id,
@@ -170,10 +189,13 @@ def generation_diagnostics(evidence):
         "observed_model_calls": len(model),
         "longest_model_call_seconds": round(max((row["seconds"] for row in model), default=0), 3) if model else None,
         "observed_tool_calls": len(tools),
+        "tool_counts": dict(Counter(row.get("operation") or "unknown" for row in tools)),
         "first_target_observed_seconds": next((row["elapsed_seconds"] for row in events
                                               if row["event"] == "maf_native.first_target"), None),
         "model_calls": calls,
         "tool_failures": [{key: row[key] for key in ("sequence", "status", "exit_code", "error_type") if key in row}
                           for row in tools if row["status"] != "OK"],
         "verification_runs": sum(row["event"] == "maf_native.verification" for row in events),
+        "verification_outcomes": [row.get("check_code") or row["status"] for row in events
+                                  if row["event"] == "maf_native.verification"],
     }

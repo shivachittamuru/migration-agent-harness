@@ -154,10 +154,11 @@ snapshot coordination and debugging overhead.
    invokes the existing paid deployment; an unselected cell does not.
 3. Run D2 (list and read), D3 (write), D4 (execute and observe output) and D5
    (one public read-route slice plus development checks) in order. Advance
-   only after `probe_passed` and a successful audit. Do not rerun the benchmark
-   or proceed to 22B based on a mock pass.
+   only after `probe_passed` and a successful audit. You can use matching
+   saved evidence instead of repeating probes. Do not proceed to 22B based
+   on a mock pass.
 
-Probe limits are 45, 90, 120, 150 and 300 seconds respectively, from sandbox
+Probe limits for D1–D6 are 45, 90, 120, 150, 300 and 300 seconds, from sandbox
 setup. Applicable milestones require exploration by 60 seconds, a nonempty
 target by 180 seconds and verification by 300 seconds; shorter probes can end
 earlier. The diagnostic path has a 24-function bound, stops on three
@@ -166,12 +167,41 @@ progress, or two consecutive truncated responses, and cancels pending
 inference. Bounded in-flight tools drain before the sandbox stops writers and
 audits output. Export and cleanup may finish after the inference deadline.
 
-The diagnostic profile omits reasoning effort by default; set `max_tokens=None`
-to omit the limit as Notebook 17 did. Change one factor per attempt. D2–D4
-isolate dedicated reads, writes and terminal execution. D5 defaults to
-dedicated tools and can optionally expose the terminal. The optional explicit
-session tests SDK session construction, not cross-run history replay; every
-probe starts fresh. The benchmark retains its existing configuration.
+The diagnostic profile omits reasoning effort by default; for D1–D4, set
+`max_tokens=None` to omit the limit as Notebook 17 did. D2–D4 isolate dedicated
+reads, writes and terminal execution.
+
+The saved D5 pass used no explicit reasoning, an 8,192-token output cap,
+no explicit session and no terminal. The notebook observer reported 37.235
+seconds including finalization; the generation record reports 37.151 seconds.
+Four model calls took 22.18 seconds and reported 7,949 input, 1,657 output and
+116 reasoning tokens. The first target was observed at 24.047 seconds.
+There was one list, eight reads, one write and a passing development check;
+finish reasons were three `tool_calls` and one `stop`. Omitting the effort
+option does not mean the provider reports zero reasoning tokens.
+
+Select `D5-A`, `D5-B` or `D5-C` and run the D5 cell to change only reasoning
+(`medium`), terminal access, or explicit session creation, respectively.
+The read-only comparison includes failed attempts and reports observed usage,
+tool counts, first target, finish reasons and checks. A single observation per
+variant does not establish causality.
+
+Select `D6` and run the D6 cell to attempt the complete source-derived
+migration with the D5 baseline. D6 requires a nonempty target, a passing
+development check on the latest observed target contents, a normal model
+completion and a successful audit. The check is still a smoke test, not
+proof that every source behavior was migrated. Use `D6-T` only as a separate
+terminal-enabled comparison. Both runs save diagnostic artifacts without
+grading or reusing them as benchmark inputs.
+
+For the next benchmark, set `LIVE_PROBE=None`, `BENCHMARK_PROFILE='d6'`,
+and `D6_RUN_ID` to the exact matching audited D6 pass. Then enable
+`RUN_LIVE` and run only the benchmark cell. The benchmark starts fresh,
+uses the D6 model and tool settings under the same 900-second budget, and
+runs the unchanged independent evaluator. With no explicit session, each
+repair turn repeats the complete task and the current verification failure
+and continues from the existing sandbox files, not from an assumed chat
+history. The historical profile remains available for deliberate reuse.
 
 Live output is flushed metadata only. Probe code does not log raw prompts,
 tool inputs, tool output, exception messages, or credentials. The journal

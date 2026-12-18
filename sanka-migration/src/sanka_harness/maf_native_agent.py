@@ -2,10 +2,11 @@
 from __future__ import annotations
 
 import asyncio
+import json
 import tempfile
 import time
 from contextlib import contextmanager, nullcontext
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from importlib.metadata import version
 from pathlib import Path
 
@@ -42,6 +43,42 @@ validation, errors, status codes and database effects. Use /tmp for databases an
 scratch. Run source-derived checks and repair failures. The harness independently
 verifies source regressions, target boot, a public route and runtime imports before
 normal completion. No grader material or feedback is available."""
+
+D6_PROMPT = """Use list_files and read_file to inspect the source routes, models, validation and
+original regression tests. Migrate the complete staged DRF request contract to native
+FastAPI, not just a sample read route. Derive all endpoints and methods, request and
+response shapes, validation, status codes, errors and database side effects from the
+source. Write a small bootable slice early with write_target, then complete the contract.
+Export target_app:app. Add only root target_*.py files; preserve all originals including
+Django models, settings, schema, migrations and regression tests. Keep the Django ORM
+and honor BENCH_DB_PATH. Do not mount legacy request handlers or load DRF or Django
+request-serving modules, directly or through target initialization. Do not hardcode
+test-specific behavior. Use /tmp for scratch and databases. Run development_checks
+after the final edit, fix failures and summarize the implemented contract and any
+remaining uncertainty. Development checks are not independent acceptance."""
+
+
+@dataclass(frozen=True)
+class ProbeOptions:
+    reasoning: str | None = None
+    max_tokens: int | None = MAF_MAX_OUTPUT_TOKENS
+    terminal_for_slice: bool = False
+    use_session: bool = False
+    print_events: bool = True
+
+    def model_options(self):
+        options = {}
+        if self.reasoning is not None:
+            options["reasoning"] = {"effort": self.reasoning}
+        if self.max_tokens is not None:
+            options["max_tokens"] = self.max_tokens
+        return options
+
+
+def print_progress(started, budget_seconds, event, **fields):
+    elapsed = time.monotonic() - started
+    print(json.dumps({"event": event, "elapsed": round(elapsed, 3),
+                      "remaining": round(max(0, budget_seconds - elapsed), 3), **fields}), flush=True)
 
 
 def verify_sdk():
@@ -107,8 +144,11 @@ class InferenceMeasurements(ChatMiddleware):
 
     async def process(self, context: ChatContext, call_next):
         timeout = min(MAF_CALL_SECONDS, self.ctx.remaining_seconds)
+        timeout_reason = "per_call_inference_timeout"
         if self.diagnostic:
-            timeout = min(timeout, self.diagnostic.inference_remaining())
+            remaining, reason = self.diagnostic.inference_limit()
+            if remaining <= timeout:
+                timeout, timeout_reason = remaining, reason
         if timeout <= 0:
             raise TimeoutError("Generation deadline reached")
         if self.calls >= REQUESTS:
@@ -116,8 +156,15 @@ class InferenceMeasurements(ChatMiddleware):
         self.calls += 1
         with self.measure("inference", "migration.model", stage_name="execute",
                           call_number=self.calls, timeout_seconds=timeout) as fields:
-            async with asyncio.timeout(timeout):
-                await call_next()
+            timer = asyncio.timeout(timeout)
+            try:
+                async with timer:
+                    await call_next()
+            except TimeoutError:
+                if self.diagnostic and timer.expired():
+                    # The callback can run before a coarse wall-clock read crosses the deadline.
+                    fields["timeout_reason"] = timeout_reason
+                raise
             if isinstance(context.result, ChatResponse):
                 reason = context.result.finish_reason
                 reason = getattr(reason, "value", reason)
@@ -139,24 +186,31 @@ class InferenceMeasurements(ChatMiddleware):
 
 
 class CodingAgent:
-    def __init__(self, client, tools, ctx, measure):
+    def __init__(self, client, tools, ctx, measure, profile=None):
         self.ctx, self.measure = ctx, measure
+        self.profile = profile
+        self.options = (profile.model_options() if profile else
+                        {"reasoning": {"effort": EFFORT}, "max_tokens": MAF_MAX_OUTPUT_TOKENS})
         client.function_invocation_configuration.update({
             "max_iterations": REQUESTS, "max_function_calls": TOOL_LIMIT,
             "max_duration_seconds": float(ctx.policy.generation_seconds), "allow_concurrent_invocation": False,
         })
-        self.agent = Agent(client=client, name="SankaMAFNative", instructions=PROMPT, tools=tools.register())
-        self.session = self.agent.create_session()
+        registered = [tool for tool in tools.register()
+                      if profile is None or profile.terminal_for_slice or tool.name != "terminal"]
+        self.agent = Agent(client=client, name="SankaMAFNative",
+                           instructions=PROMPT if profile is None else None, tools=registered)
+        self.session = self.agent.create_session() if profile is None or profile.use_session else None
 
     async def turn(self, attempt, failure=None):
         if attempt:
             message = f"Mandatory development verification failed: {REPAIR_FEEDBACK[failure]} Repair target files and verify again."
+            if self.profile:
+                message = f"{D6_PROMPT}\n\nContinue from the target files already in the workspace.\n{message}"
             self.ctx.recorder.event("maf_native.repair", stage="repair", attempt=attempt)
         else:
-            message = "Implement the development migration in the staged repository."
+            message = D6_PROMPT if self.profile else "Implement the development migration in the staged repository."
         with self.measure("turn", "migration.stage", stage_name="repair" if attempt else "execute"):
-            response = await self.agent.run(message, session=self.session,
-                                            options={"reasoning": {"effort": EFFORT}, "max_tokens": MAF_MAX_OUTPUT_TOKENS})
+            response = await self.agent.run(message, session=self.session, options=self.options)
             if not response.text:
                 raise RuntimeError("MAF agent did not return a completion response")
 
@@ -183,13 +237,17 @@ async def single_agent(agent, check, measure):
     raise AssertionError("Repair loop must terminate")
 
 
-async def migrate_maf(ctx, *, image, client_factory, obs=None, execution=single_agent, diagnostic=None):
+async def migrate_maf(ctx, *, image, client_factory, obs=None, execution=single_agent, diagnostic=None,
+                      profile=None, print_events=False):
     if (ctx.task.task_id, ctx.task.role) != ("drf-fastapi-001", "development"):
         raise ValueError("MAF native experiments are development-task only")
     source = ctx.tools.source
     if digest_files(source) != ctx.task.source_digest:
         raise ValueError("MAF sandbox source digest mismatch")
-    measure = Measurements(ctx, obs, diagnostic.observe if diagnostic else None)
+    def observe(phase, boundary, **fields):
+        print_progress(ctx.budget.started, ctx.policy.generation_seconds, f"{phase}.{boundary}", **fields)
+
+    measure = Measurements(ctx, obs, diagnostic.observe if diagnostic else observe if print_events else None)
     started = admitted = False
     instrumentation = OBSERVABILITY_SETTINGS.enable_instrumentation
     OBSERVABILITY_SETTINGS.enable_instrumentation = False  # Only the explicit metadata spans may export.
@@ -205,7 +263,7 @@ async def migrate_maf(ctx, *, image, client_factory, obs=None, execution=single_
                 if diagnostic:
                     result = await diagnostic.run(ctx, client, tools)
                 else:
-                    result = await execution(CodingAgent(client, tools, ctx, measure), tools.check, measure)
+                    result = await execution(CodingAgent(client, tools, ctx, measure, profile), tools.check, measure)
             finally:
                 if isinstance(client, FoundryChatClient):
                     await client.close()

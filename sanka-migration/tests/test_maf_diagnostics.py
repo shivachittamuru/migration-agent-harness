@@ -4,11 +4,13 @@ import os
 import threading
 import time
 from dataclasses import replace
+from types import SimpleNamespace
 
 import pytest
 from agent_framework import Content
 from sanka_harness.contracts import RunPolicy, digest_files
-from sanka_harness.maf_diagnostics import Progress, ProbeOptions, qualify_probe
+from sanka_harness.maf_diagnostics import Diagnostic, Progress, ProbeOptions, probe_comparison, qualified_d6_profile, qualify_probe
+from sanka_harness.maf_native_agent import InferenceMeasurements, Measurements
 from sanka_harness.sandbox import DockerWorkspace, image_id
 from test_foundation import IDENTITY, PILOT, SOURCE, TASK
 from test_maf_native_agent import ScriptedClient
@@ -27,6 +29,33 @@ def test_milestone_watch_cancels_while_no_response_arrives(probe, age, explored,
         p.files = {"target_app.py": "digest"} if wrote else {}
         await asyncio.wait_for(p.watch(), timeout=0.1)
         assert p.stop.is_set() and p.reason == reason
+
+    asyncio.run(exercise())
+
+
+@pytest.mark.parametrize(("call_limit", "reason"), [
+    (120, "no_nonempty_target"),
+    (0.005, "per_call_inference_timeout"),
+])
+def test_inference_timeout_reports_the_limit_that_armed_it(monkeypatch, call_limit, reason):
+    async def exercise():
+        ctx = SimpleNamespace(remaining_seconds=300, budget=SimpleNamespace(started=0),
+                              recorder=SimpleNamespace(event=lambda *_args, **_fields: None))
+        diagnostic = Diagnostic("D6", ProbeOptions(print_events=False))
+        diagnostic.bind(ctx)
+        diagnostic.progress.listed = True
+        # Model a coarse Windows clock that has not ticked past the milestone
+        # when asyncio dispatches the timer callback.
+        monkeypatch.setattr("sanka_harness.maf_diagnostics.time", SimpleNamespace(monotonic=lambda: 179.99))
+        monkeypatch.setattr("sanka_harness.maf_native_agent.MAF_CALL_SECONDS", call_limit)
+        middleware = InferenceMeasurements(ctx, Measurements(ctx, None, diagnostic.observe), diagnostic)
+
+        async def stall():
+            await asyncio.Future()
+
+        with pytest.raises(TimeoutError):
+            await middleware.process(SimpleNamespace(result=None), stall)
+        assert diagnostic.progress.reason == reason
 
     asyncio.run(exercise())
 
@@ -62,15 +91,52 @@ SLICE = (
     "from fastapi import FastAPI\napp = FastAPI()\n"
     "@app.get('/api/widgets/')\ndef widgets(): return []\n"
 )
+QUALIFICATION_SOURCE = {**SOURCE, "manage.py": b"import sys\nassert sys.argv[1] in ('test', 'migrate')\n"}
+QUALIFICATION_TASK = replace(TASK, source_digest=digest_files(QUALIFICATION_SOURCE))
 
 
 async def qualify(tmp_path, monkeypatch, probe, factory):
-    source = {**SOURCE, "manage.py": b"import sys\nassert sys.argv[1] in ('test', 'migrate')\n"}
-    task = replace(TASK, source_digest=digest_files(source))
     monkeypatch.setattr("sanka_harness.maf_diagnostics.subprocess.check_output", lambda *a, **kw: "b" * 40)
-    return await qualify_probe(tmp_path, probe=probe, options=ProbeOptions(), pilot=replace(PILOT, tasks=(task,)),
-                               task=task, policy=RunPolicy(), source=source, image=image_id(),
+    return await qualify_probe(tmp_path, probe=probe, options=ProbeOptions(),
+                               pilot=replace(PILOT, tasks=(QUALIFICATION_TASK,)),
+                               task=QUALIFICATION_TASK, policy=RunPolicy(), source=QUALIFICATION_SOURCE, image=image_id(),
                                identity=IDENTITY, client_factory=factory)
+
+
+@pytest.mark.parametrize(("selection", "change"), [
+    ("D5-A", {"reasoning": "medium"}),
+    ("D5-B", {"terminal_for_slice": True}),
+    ("D5-C", {"use_session": True}),
+])
+def test_ablation_changes_one_option_and_preserves_the_task(selection, change):
+    baseline = Diagnostic("D5", ProbeOptions())
+    variant = Diagnostic(selection, ProbeOptions(max_tokens=100))
+    assert variant.options == replace(baseline.options, **change)
+    assert (baseline.prompt, baseline.seconds) == (variant.prompt, variant.seconds)
+    assert set(variant.tools) - set(baseline.tools) == ({"terminal"} if selection == "D5-B" else set())
+
+
+@pytest.mark.skipif(os.environ.get("SANKA_NB21_DOCKER_TESTS") != "1", reason="requires coding image")
+@pytest.mark.parametrize("late_edit", [False, True])
+def test_d6_profile_requires_current_verification_and_matching_audited_artifact(tmp_path, monkeypatch, late_edit):
+    blocks = [tool("list_files"), write("target_app.py", SLICE), tool("development_checks")]
+    if late_edit:
+        blocks.append(write("target_app.py", SLICE + "# changed after verification\n"))
+    blocks.append(Content.from_text("Implemented staged routes."))
+    directory, record = asyncio.run(qualify(tmp_path, monkeypatch, "D6", lambda mw: ScriptedClient(blocks, mw)))
+    settings = {"task": QUALIFICATION_TASK, "model": RunPolicy().model, "image": image_id()}
+    assert record["artifact_status"] == "PRESENT" and not (directory / "evaluations").exists()
+    [row] = probe_comparison(tmp_path, **settings)
+    assert row["probe"] == "D6" and row["input_tokens"] == 5 * len(blocks)
+    assert row["tool_counts"]["edit"] == 1 + late_edit and row["verification"] == ["passed"]
+    assert row["finish_reasons"][-1] == "stop" and row["first_target_s"] > 0
+    if late_edit:
+        with pytest.raises(ValueError, match="audited D6 pass"):
+            qualified_d6_profile(tmp_path, directory.name, **settings)
+    else:
+        assert qualified_d6_profile(tmp_path, directory.name, **settings) == ProbeOptions()
+        with pytest.raises(ValueError, match="audited D6 pass"):
+            qualified_d6_profile(tmp_path, directory.name, **{**settings, "image": "different"})
 
 
 @pytest.mark.skipif(os.environ.get("SANKA_NB21_DOCKER_TESTS") != "1", reason="requires coding image")
@@ -132,10 +198,10 @@ def test_missing_target_deadline_cancels_pending_inference(tmp_path, monkeypatch
             finally:
                 cancelled.append(True)
 
-    # A stable short deadline after the workspace starts, not a Docker speed assertion.
+    # Allow SDK startup after Docker setup, but keep the test well below the real budget.
     def factory(middleware):
         age = time.monotonic() - middleware.ctx.budget.started
-        monkeypatch.setattr(Progress, "deadlines", lambda progress: iter([(age + 0.04, "no_nonempty_target")]))
+        monkeypatch.setattr(Progress, "deadlines", lambda progress: iter([(age + 0.25, "no_nonempty_target")]))
         return Stall([], middleware)
 
     _, record = asyncio.run(qualify(tmp_path, monkeypatch, "D3", factory))

@@ -13,7 +13,10 @@ from agent_framework.foundry import FoundryChatClient
 from openai import AsyncOpenAI
 from sanka_harness.contracts import RunPolicy, digest_files
 from sanka_harness.maf_experiment import generation_diagnostics
-from sanka_harness.maf_native_agent import MAF_MAX_OUTPUT_TOKENS, InferenceMeasurements, Measurements, migrate_maf, verify_sdk
+from sanka_harness.maf_native_agent import (
+    D6_PROMPT, MAF_MAX_OUTPUT_TOKENS, CodingAgent, InferenceMeasurements, Measurements,
+    ProbeOptions, migrate_maf, single_agent, verify_sdk,
+)
 from sanka_harness.observability import Observability
 from sanka_harness.runner import prepare_run, run_generation
 from sanka_harness.sandbox import DockerWorkspace, _run, image_id
@@ -38,6 +41,41 @@ class ScriptedClient(FunctionInvocationLayer, ChatMiddlewareLayer, BaseChatClien
 
 def test_pinned_maf_packages():
     verify_sdk()
+
+
+@pytest.mark.parametrize("explicit_session", [False, True])
+def test_d6_benchmark_repairs_with_self_contained_context_and_a_hard_bound(explicit_session):
+    async def exercise():
+        ctx = SimpleNamespace(remaining_seconds=900, policy=RunPolicy(), recorder=SimpleNamespace(
+            event=lambda *_args, **_fields: None, usage=lambda _: None))
+        measure = Measurements(ctx, None)
+        client = ScriptedClient([Content.from_text("attempt") for _ in range(3)], InferenceMeasurements(ctx, measure))
+
+        @tool
+        def terminal(command: str) -> str:
+            """Run a sandbox command."""
+            raise AssertionError(command)
+
+        @tool
+        def list_files() -> str:
+            """List one fixture file."""
+            return "fixture.py"
+
+        agent = CodingAgent(client, SimpleNamespace(register=lambda: [terminal, list_files]), ctx, measure,
+                            ProbeOptions(use_session=explicit_session))
+        outcome = await single_agent(agent, lambda: "target_boot", measure)
+        assert outcome.execution_status == "LIMIT_REACHED"
+        assert len(client.calls) == 3
+        for messages, options in client.calls:
+            assert "reasoning" not in options and options["max_tokens"] == 8192
+            assert [tool.name for tool in options["tools"]] == ["list_files"]
+            assert D6_PROMPT in messages[-1].text
+        for messages, _ in client.calls[1:]:
+            assert "Mandatory development verification failed" in messages[-1].text
+            assert "target files already in the workspace" in messages[-1].text
+        assert any(message.role == "assistant" for message in client.calls[1][0]) is explicit_session
+
+    asyncio.run(exercise())
 
 
 def test_pinned_foundry_sdk_serializes_responses_request_options():

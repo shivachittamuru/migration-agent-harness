@@ -6,20 +6,22 @@ import json
 import os
 import subprocess
 import time
-from dataclasses import dataclass, replace
-from functools import partial
+from dataclasses import replace
 
 from agent_framework import Agent, FunctionMiddleware
 from azure.identity import AzureCliCredential
 from dotenv import load_dotenv
 
-from .contracts import TARGET_NAME, sha
-from .maf_native_agent import MAF_CALL_SECONDS, MAF_MAX_OUTPUT_TOKENS, foundry_factory, migrate_maf, verify_sdk
+from .contracts import TARGET_NAME, read_json, sha
+from .maf_native_agent import (
+    D6_PROMPT, MAF_CALL_SECONDS, ProbeOptions, foundry_factory, migrate_maf, print_progress, verify_sdk,
+)
 from .runner import AdapterOutcome, prepare_run, run_generation
 from .sandbox import image_id
 
 _MARKER = "SANKA_D4_OK"
 _MODULE = f'print("{_MARKER}")\n'
+_DEDICATED = ("list_files", "read_file", "write_target", "development_checks")
 _SNAPSHOT = """
 import errno, hashlib, json, os, re, stat, sys
 from itertools import islice
@@ -51,30 +53,34 @@ _PROBES = {
     "D4": (150, ("write_target", "terminal"),
            f"Use write_target to create target_probe.py containing {_MODULE!r}. "
            "Run `python -B target_probe.py` in the sandbox terminal and reply with exactly its output line."),
-    "D5": (300, ("list_files", "read_file", "write_target", "development_checks"),
+    "D5": (300, _DEDICATED,
            "Use list_files and read_file to inspect relevant staged source. Implement only the public "
            "GET /api/widgets/ read path in target_app:app using the existing Django ORM. "
            "Write a small bootable slice early. Reuse models but do not import DRF or legacy serving "
            "modules, including indirectly through settings. Preserve original files. Run development_checks "
            "and repair any failure. Do not implement other routes."),
+    "D6": (300, _DEDICATED, D6_PROMPT),
 }
+_BASELINE = ProbeOptions()
+_PRESETS = {
+    "D5": _BASELINE,
+    "D5-A": replace(_BASELINE, reasoning="medium"),
+    "D5-B": replace(_BASELINE, terminal_for_slice=True),
+    "D5-C": replace(_BASELINE, use_session=True),
+    "D6": _BASELINE,
+    "D6-T": replace(_BASELINE, terminal_for_slice=True),
+}
+_SLICE_PROBES = ("D5", "D6")
 
 
-@dataclass(frozen=True)
-class ProbeOptions:
-    reasoning: str | None = None
-    max_tokens: int | None = MAF_MAX_OUTPUT_TOKENS
-    terminal_for_slice: bool = False
-    use_session: bool = False
-    print_events: bool = True
+def _base_probe(selection):
+    return selection.split("-")[0]
 
-    def model_options(self):
-        options = {}
-        if self.reasoning is not None:
-            options["reasoning"] = {"effort": self.reasoning}
-        if self.max_tokens is not None:
-            options["max_tokens"] = self.max_tokens
-        return options
+
+def _matches_options(config, options):
+    return (config.get("model_options"), config.get("session"), config.get("terminal_for_slice")) == (
+        options.model_options(), options.use_session, options.terminal_for_slice,
+    )
 
 
 class Progress:
@@ -85,13 +91,12 @@ class Progress:
         self.writes = 0
         self.failures = self.truncations = self.repeats = 0
         self.last_operation = self.reason = self.tool_status = None
+        self.finish_reason = None
         self.stop = asyncio.Event()
 
     def emit(self, event, **fields):
         if self.options.print_events:
-            elapsed = time.monotonic() - self.started
-            print(json.dumps({"event": event, "elapsed": round(elapsed, 3),
-                              "remaining": round(max(0, self.seconds - elapsed), 3), **fields}), flush=True)
+            print_progress(self.started, self.seconds, event, **fields)
 
     def terminate(self, reason):
         if self.reason is None:
@@ -100,20 +105,23 @@ class Progress:
             self.stop.set()
 
     def deadlines(self):
-        if self.probe in ("D2", "D5") and not (self.listed or self.read):
+        if self.probe in ("D2", *_SLICE_PROBES) and not (self.listed or self.read):
             yield 60, "no_repository_exploration"
-        if self.probe in ("D3", "D4", "D5") and not self.files:
+        if self.probe in ("D3", "D4", *_SLICE_PROBES) and not self.files:
             yield 180, "no_nonempty_target"
-        if self.probe == "D5" and not self.checked:
+        if self.probe in _SLICE_PROBES and not self.checked:
             yield 300, "verification_not_reached"
         yield self.seconds, "diagnostic_budget_exhausted"
 
-    def check_deadlines(self):
+    def deadline_limit(self):
         seconds, reason = min(self.deadlines(), key=lambda deadline: deadline[0])
         remaining = self.started + seconds - time.monotonic()
         if remaining <= 0:
             self.terminate(reason)
-        return remaining
+        return remaining, reason
+
+    def check_deadlines(self):
+        return self.deadline_limit()[0]
 
     async def watch(self):
         while not self.stop.is_set():
@@ -129,9 +137,12 @@ class Progress:
         if boundary != "end":
             return
         if phase == "inference":
+            self.finish_reason = fields.get("finish_reason")
             if fields["status"] == "TIMEOUT":
-                self.check_deadlines()
-                self.terminate("per_call_inference_timeout")
+                reason = fields.get("timeout_reason")
+                if reason is None:
+                    self.check_deadlines()
+                self.terminate(reason or "per_call_inference_timeout")
             self.truncations = self.truncations + 1 if fields.get("finish_reason") == "length" else 0
             if self.truncations >= 2:
                 self.terminate("repeated_response_truncation")
@@ -235,8 +246,12 @@ class ProbeTools(FunctionMiddleware):
 
 class Diagnostic:
     def __init__(self, probe, options):
-        self.probe, self.options = probe, options
-        self.seconds, self.tools, self.prompt = _PROBES[probe]
+        self.selection, self.probe = probe, _base_probe(probe)
+        if probe != self.probe and probe not in _PRESETS:
+            raise ValueError(f"Unknown diagnostic selection: {probe}")
+        self.options = replace(_PRESETS[probe], print_events=options.print_events) if probe in _PRESETS else options
+        self.seconds, tools, self.prompt = _PROBES[self.probe]
+        self.tools = (*tools, "terminal") if self.probe in _SLICE_PROBES and self.options.terminal_for_slice else tools
         self.progress = None
 
     def bind(self, ctx):
@@ -246,20 +261,19 @@ class Diagnostic:
         if self.progress:
             self.progress.observe(*args, **kwargs)
 
-    def inference_remaining(self):
-        remaining = self.progress.check_deadlines()
-        return 0 if self.progress.stop.is_set() else remaining
+    def inference_limit(self):
+        remaining, reason = self.progress.deadline_limit()
+        return (0, self.progress.reason) if self.progress.stop.is_set() else (remaining, reason)
 
     async def run(self, ctx, client, tools):
         p = self.progress
         middleware = ProbeTools(p, tools)
-        allowed = (*self.tools, "terminal") if self.probe == "D5" and self.options.terminal_for_slice else self.tools
-        registered = [tool for tool in tools.register() if tool.name in allowed]
+        registered = [tool for tool in tools.register() if tool.name in self.tools]
         client.function_invocation_configuration.update({
             "allow_concurrent_invocation": False, "terminate_on_unknown_calls": True, "max_function_calls": 24,
         })
         agent = Agent(client=client, tools=registered, middleware=[middleware])
-        p.emit("configuration", probe=self.probe, tools=list(allowed), session=self.options.use_session,
+        p.emit("configuration", probe=self.selection, tools=list(self.tools), session=self.options.use_session,
                model_options=self.options.model_options())
         run = asyncio.create_task(agent.run(self.prompt, options=self.options.model_options(),
                                             session=agent.create_session() if self.options.use_session else None))
@@ -279,12 +293,14 @@ class Diagnostic:
                 p.emit("agent.exception", error_type=type(exc).__name__)
                 raise
             module_written = p.writes and p.files.get("target_probe.py") == sha(_MODULE.encode())
+            verified_target = p.checked and p.passed and "target_app.py" in p.files
             passed = {
                 "D1": (response.text or "").strip() == "SANKA_D1_OK",
                 "D2": p.listed and p.read,
                 "D3": module_written,
                 "D4": module_written and p.executed and (response.text or "").strip() == _MARKER,
-                "D5": p.checked and p.passed and "target_app.py" in p.files,
+                "D5": verified_target,
+                "D6": verified_target and bool((response.text or "").strip()) and p.finish_reason == "stop",
             }[self.probe]
             return AdapterOutcome("COMPLETED" if passed else "ERROR",
                                   "probe_passed" if passed else "probe_success_criterion_not_met")
@@ -312,6 +328,7 @@ async def run_probe(root, *, probe, options, pilot, task, policy, source, image,
 
 async def qualify_probe(root, *, probe, options, pilot, task, policy, source, image, identity, client_factory):
     diagnostic = Diagnostic(probe, options)
+    options = diagnostic.options
     if (task.task_id, task.role) != ("drf-fastapi-001", "development"):
         raise ValueError("Probes are restricted to the public development fixture")
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
@@ -323,6 +340,7 @@ async def qualify_probe(root, *, probe, options, pilot, task, policy, source, im
         runtime_config={"sdk": verify_sdk(), "image": image, "cloud_traces": False, "probe": probe,
                         "model_options": options.model_options(), "session": options.use_session,
                         "terminal_for_slice": options.terminal_for_slice, "budget_seconds": diagnostic.seconds,
+                        "tools": list(diagnostic.tools),
                         "prompt_digest": sha(diagnostic.prompt.encode()),
                         "inference_timeout_seconds": MAF_CALL_SECONDS, "cleanup_reserve_seconds": cleanup_reserve},
     )
@@ -340,3 +358,60 @@ async def qualify_probe(root, *, probe, options, pilot, task, policy, source, im
     diagnostic.progress.emit("terminated", reason=record["termination_reason"],
                              status=record["execution_status"], artifact=record["artifact_status"])
     return run.root, record
+
+
+def probe_comparison(root, task, model, image):
+    """Read matched D5 ablations and D6 attempts; never invoke a model or evaluator."""
+    from .maf_experiment import generation_diagnostics
+
+    rows = []
+    for directory in sorted((root / "artifacts" / "sanka-migration" / "maf-diagnostics").glob("maf-probe-d[56]-*")):
+        if not (directory / "generation.json").is_file():
+            continue
+        meta = read_json(directory / "run.json")
+        config = meta["runtime_config"]
+        selection = config.get("probe")
+        if (selection not in _PRESETS or not _matches_options(config, _PRESETS[selection])
+                or meta["task"]["task_digest"] != task.task_digest
+                or meta["task"]["source_digest"] != task.source_digest or meta["policy"]["model"] != model
+                or config["image"] != image
+                or config.get("prompt_digest") != sha(_PROBES[_base_probe(selection)][2].encode())):
+            continue
+        record = read_json(directory / "generation.json")
+        details = generation_diagnostics(directory)
+        totals = (record.get("usage") or {}).get("reported_totals") or {}
+        rows.append({
+            "probe": selection, "run_id": record["run_id"], "outcome": details["termination"],
+            "artifact": details["artifact"], "generation_s": record["agent_seconds"],
+            "inference_s": round(sum(call["seconds"] for call in details["model_calls"]), 3),
+            "calls": details["observed_model_calls"],
+            **{key: totals.get(key) for key in ("input_tokens", "output_tokens", "reasoning_tokens")},
+            "first_target_s": details["first_target_observed_seconds"],
+            "tool_counts": details["tool_counts"], "finish_reasons": [c["finish_reason"] for c in details["model_calls"]],
+            "verification": details["verification_outcomes"],
+        })
+    return rows
+
+
+def qualified_d6_profile(root, run_id, *, task, model, image):
+    """Only use an audited, matching D6 development run as configuration evidence."""
+    if not run_id or not run_id.startswith("maf-probe-d6-") or "/" in run_id or "\\" in run_id:
+        raise ValueError("Select a saved D6 run ID from the diagnostic comparison")
+    directory = root / "artifacts" / "sanka-migration" / "maf-diagnostics" / run_id
+    meta = read_json(directory / "run.json")
+    record = read_json(directory / "generation.json")
+    config = meta["runtime_config"]
+    selection = config.get("probe")
+    if (selection not in ("D6", "D6-T") or not _matches_options(config, _PRESETS[selection])
+            or meta["run_id"] != run_id or record["run_id"] != run_id
+            or meta["task"]["task_digest"] != task.task_digest
+            or meta["task"]["source_digest"] != task.source_digest or meta["policy"]["model"] != model
+            or config["image"] != image or config["sdk"] != verify_sdk()
+            or config.get("tools") != list(Diagnostic(selection, _BASELINE).tools)
+            or config["budget_seconds"] != 300 or config["inference_timeout_seconds"] != MAF_CALL_SECONDS
+            or config["prompt_digest"] != sha(D6_PROMPT.encode())
+            or (record["execution_status"], record["termination_reason"], record["artifact_status"])
+            != ("COMPLETED", "probe_passed", "PRESENT")
+            or record["artifact_origin"] != "audited_native_workspace_export"):
+        raise ValueError("Benchmark requires a matching, audited D6 pass; diagnostic artifacts are not reused")
+    return _PRESETS[selection]
