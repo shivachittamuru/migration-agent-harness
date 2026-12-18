@@ -130,15 +130,39 @@ def sse(model, block, index):
     return "".join(f"event: {event['type']}\ndata: {json.dumps(event)}\n\n" for event in events)
 
 
+def openai_response(model, block, index):
+    if block["type"] == "tool_use" and block["name"] == "apply_patch":
+        item = {"type": "custom_tool_call", "id": f"ctc_{index}", "call_id": block["id"],
+                "name": block["name"], "input": block["input"]["input"], "status": "completed"}
+    elif block["type"] == "tool_use":
+        item = {"type": "function_call", "id": f"fc_{index}", "call_id": block["id"],
+                "name": block["name"], "arguments": json.dumps(block["input"]), "status": "completed"}
+    else:
+        item = {"type": "message", "id": f"msg_{index}", "role": "assistant", "status": "completed",
+                "content": [{"type": "output_text", "text": block["text"], "annotations": []}]}
+    return {"id": f"resp_{index}", "object": "response", "model": model,
+            "status": "completed", "output": [item], "created_at": 1,
+            "usage": {"input_tokens": 10, "output_tokens": 4, "total_tokens": 14,
+                      "input_tokens_details": {"cached_tokens": 0}, "output_tokens_details": {"reasoning_tokens": 0}}}
+
+
 @pytest.mark.skipif(os.environ.get("SANKA_NB21_DOCKER_TESTS") != "1", reason="requires coding image")
-def test_real_runtime_mock_trajectory():
+@pytest.mark.parametrize("provider", ["anthropic", "openai"])
+def test_real_runtime_mock_trajectory(provider):
     async def run():
         rows, calls = [], []
-        commands = [
-            ("grep", {"pattern": "fixture", "paths": "/workspace"}),
-            ("view", {"path": "/workspace/fixture.txt"}),
+        model = MODEL if provider == "anthropic" else "gpt-5.4"
+        edits = [
             ("create", {"path": "/workspace/target_app.py", "file_text": "app = None\n"}),
             ("edit", {"path": "/workspace/target_app.py", "old_str": "app = None", "new_str": "app = 1"}),
+        ] if provider == "anthropic" else [
+            ("apply_patch", {"input": "*** Begin Patch\n*** Add File: /workspace/target_app.py\n+app = None\n*** End Patch"}),
+            ("apply_patch", {"input": "*** Begin Patch\n*** Update File: /workspace/target_app.py\n@@\n-app = None\n+app = 1\n*** End Patch"}),
+        ]
+        commands = [
+            ("grep" if provider == "anthropic" else "rg", {"pattern": "fixture", "paths": "/workspace"}),
+            ("view", {"path": "/workspace/fixture.txt"}),
+            *edits,
             ("bash", {"command": "python -m ast target_app.py && printf checked >/tmp/nb21-shell-ok",
                       "description": "Check syntax"}),
             ("view", {"path": "/tmp/outside-fixture.txt"}),
@@ -146,7 +170,10 @@ def test_real_runtime_mock_trajectory():
 
         def respond(request):
             body = json.loads(request.content)
-            assert body["output_config"]["effort"] == "medium"
+            if provider == "anthropic":
+                assert body["output_config"]["effort"] == "medium"
+            else:
+                assert body["reasoning"]["effort"] == "medium"
             calls.append(body)
             index = len(calls) - 1
             if index < len(commands):
@@ -156,8 +183,10 @@ def test_real_runtime_mock_trajectory():
                 block = {"type": "tool_use", "id": f"toolu_{index}", "name": tool, "input": arguments}
             else:
                 block = {"type": "text", "text": "Mock complete"}
+            if provider == "openai":
+                return httpx.Response(200, json=openai_response(model, block, index))
             return httpx.Response(200, headers={"content-type": "text/event-stream"},
-                                  stream=Chunks(sse(MODEL, block, index).encode()))
+                                  stream=Chunks(sse(model, block, index).encode()))
 
         def emit(event, **fields):
             rows.append((event, fields))
@@ -165,19 +194,21 @@ def test_real_runtime_mock_trajectory():
         source = {"fixture.txt": b"private-fixture\n"}
         obs = Observability()
         try:
-            events = NativeEvents(emit, lambda _: None, MODEL, obs)
+            events = NativeEvents(emit, lambda _: None, model, obs)
             async with httpx.AsyncClient(transport=httpx.MockTransport(respond), trust_env=False) as http:
-                broker = InferenceBroker(http, project_endpoint=ENDPOINT, model=MODEL, get_token=mock_token,
-                                         deadline=time.monotonic() + 40, emit=emit)
-                with obs.root(run_id="mock", task_id="drf-fastapi-001", architecture="copilot-native"):
-                    with DockerWorkspace(image_id(), source) as workspace:
-                        workspace.exec("python", "-c", "from pathlib import Path; Path('/tmp/outside-fixture.txt').write_text('must-not-read')")
-                        checks = iter(["legacy_modules", "passed"])
-                        outcome = await run_session(workspace, broker, events, "Run the fixture qualification.",
-                                                    timeout=30, check=lambda: next(checks))
-                        assert outcome.execution_status == "COMPLETED"
-                        assert workspace.exec("cat", "/tmp/nb21-shell-ok") == b"checked"
-                        exported = workspace.stop_and_export(RunPolicy())
+                broker = InferenceBroker(http, project_endpoint=ENDPOINT, model=model, get_token=mock_token,
+                                         deadline=time.monotonic() + 40, emit=emit, provider=provider)
+                with (
+                    obs.root(run_id="mock", task_id="drf-fastapi-001", architecture="copilot-native"),
+                    DockerWorkspace(image_id(), source) as workspace,
+                ):
+                    workspace.exec("python", "-c", "from pathlib import Path; Path('/tmp/outside-fixture.txt').write_text('must-not-read')")
+                    checks = iter(["legacy_modules", "passed"])
+                    outcome = await run_session(workspace, broker, events, "Run the fixture qualification.",
+                                                timeout=30, check=lambda: next(checks))
+                    assert outcome.execution_status == "COMPLETED"
+                    assert workspace.exec("cat", "/tmp/nb21-shell-ok") == b"checked"
+                    exported = workspace.stop_and_export(RunPolicy())
             traces = obs.rows()
             tools = [row for row in traces if row["name"] == "migration.tool"]
             assert len(tools) == len(commands)
@@ -189,7 +220,7 @@ def test_real_runtime_mock_trajectory():
         assert exported["target_app.py"] == b"app = 1\n"
         assert events.counts == {"search": 1, "read": 2, "edit": 2, "terminal": 1}
         assert len(calls) == 8
-        assert "indirectly via Django settings" in repr(calls[-1]["messages"])
+        assert "indirectly via Django settings" in repr(calls[-1]["messages" if provider == "anthropic" else "input"])
         assert "private-fixture" in repr(calls)
         assert "private-fixture" not in repr(rows) and "Check syntax" not in repr(rows)
         assert "must-not-read" not in repr(calls)

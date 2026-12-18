@@ -35,7 +35,7 @@ from opentelemetry.trace import Span, Status, StatusCode
 
 from .contracts import TARGET_NAME, digest_files
 from .development import REPAIR_FEEDBACK, SOURCE_TEST, verify_development
-from .inference_broker import BASE_URL, InferenceBroker
+from .inference_broker import MAX_TOKENS, InferenceBroker, Provider
 from .observability import Observability
 from .runner import AdapterOutcome, RunContext
 from .sandbox import WORKSPACE, DockerWorkspace
@@ -45,8 +45,8 @@ from .workspace import create_workspace
 SDK_VERSION = "2.0.5"
 RUNTIME_VERSION = "1.0.118"
 PROTOCOL_VERSION = 4
-TOOLS = {"view": "read", "grep": "search", "glob": "search",
-         "create": "edit", "edit": "edit", "bash": "terminal"}
+TOOLS = {"view": "read", "grep": "search", "rg": "search", "glob": "search",
+         "create": "edit", "edit": "edit", "apply_patch": "edit", "bash": "terminal"}
 MAX_DEVELOPMENT_REPAIRS = 2
 PROMPT = f"""Migrate this development fixture from DRF to native FastAPI. Explore the
 source and original regression tests with native tools. Preserve all original
@@ -203,17 +203,17 @@ async def _verified_turns(send: Callable[[str], Awaitable[None]], prompt: str,
 
 async def run_session(workspace: DockerWorkspace, broker: InferenceBroker, events: NativeEvents,
                       prompt: str, *, timeout: float,
-                      check: Callable[[], str]) -> AdapterOutcome:
+                      check: Callable[[], str], reasoning_effort: str = "medium") -> AdapterOutcome:
     async with asyncio.timeout(timeout), _client(workspace, broker) as client:
         await verify_runtime(client, workspace)
         session = await client.create_session(
             model=f"foundry/{broker.model}", working_directory=WORKSPACE,
             github={"capi": {"enabled": False}, "telemetry_enabled": False, "fetch_managed_settings": False},
             enable_config_discovery=False, skills={"enabled": False},
-            inference={"default_provider": "foundry", "reasoning_effort": "medium",
-                       "providers": [{"name": "foundry", "type": "anthropic",
-                                      "base_url": BASE_URL, "api_key": "nb21-no-credential"}],
-                       "models": [{"id": broker.model, "provider": "foundry"}]},
+            inference={"default_provider": "foundry", "reasoning_effort": reasoning_effort,
+                       "providers": [broker.provider_config()],
+                       "models": [{"id": broker.model, "provider": "foundry",
+                                   "max_output_tokens": MAX_TOKENS}]},
             tools={"available_tools": list(TOOLS)},
             # Nested Bubblewrap cannot create a namespace under Docker's default
             # restrictions. Docker remains the execution boundary.
@@ -242,7 +242,8 @@ async def run_session(workspace: DockerWorkspace, broker: InferenceBroker, event
 
 async def migrate_native(ctx: RunContext, *, image: str, project_endpoint: str,
                          get_token: Callable[[], Awaitable[str]], obs: Observability | None = None,
-                         transport: httpx.AsyncBaseTransport | None = None, prompt: str = PROMPT) -> AdapterOutcome:
+                         transport: httpx.AsyncBaseTransport | None = None, prompt: str = PROMPT,
+                         provider: Provider = "anthropic") -> AdapterOutcome:
     if (ctx.task.task_id, ctx.task.role) != ("drf-fastapi-001", "development"):
         raise ValueError("Notebook 21 is development-task only")
     source = ctx.tools.source
@@ -258,7 +259,8 @@ async def migrate_native(ctx: RunContext, *, image: str, project_endpoint: str,
                 tls = truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
                 async with httpx.AsyncClient(transport=transport, verify=tls, trust_env=False, timeout=45) as client:
                     broker = InferenceBroker(client, project_endpoint=project_endpoint, model=ctx.policy.model,
-                                             get_token=get_token, deadline=ctx.budget.deadline, emit=events.emit)
+                                             get_token=get_token, deadline=ctx.budget.deadline, emit=events.emit,
+                                             provider=provider)
 
                     def check() -> str:
                         step = obs.step("migration.test", stage_name="validate", operation_name="test") if obs else nullcontext()
@@ -280,7 +282,8 @@ async def migrate_native(ctx: RunContext, *, image: str, project_endpoint: str,
                                         test_span.set_status(Status(StatusCode.ERROR))
 
                     outcome = await run_session(workspace, broker, events, prompt,
-                                                timeout=ctx.remaining_seconds, check=check)
+                                                timeout=ctx.remaining_seconds, check=check,
+                                                reasoning_effort=ctx.policy.requested_reasoning_effort)
             finally:
                 events.close()
                 freeze = obs.step("migration.freeze", stage_name="freeze") if obs else nullcontext()
