@@ -348,7 +348,7 @@ def test_cloud_filter_and_link(monkeypatch):
         sent = sink.get_finished_spans()
         assert [s.name for s in sent] == [
             "migration.test",
-            "invoke_agent sanka-maf-workflow-v2",
+            "invoke_agent sanka-maf-native",
             "migration.evaluate",
         ]
         assert sent[-1].links[0].context == sent[-2].context

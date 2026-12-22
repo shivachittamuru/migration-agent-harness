@@ -13,7 +13,7 @@ from contextvars import ContextVar
 from opentelemetry import trace
 from .contracts import GATES, new_id
 
-AGENTS = {'maf-native-v2':'sanka-maf-native-v2', 'maf-workflow-v2':'sanka-maf-workflow-v2',
+AGENTS = {'maf-native-v2':'sanka-maf-native', 'maf-workflow-v2':'sanka-maf-native',
           'maf':'sanka-maf', 'copilot':'sanka-copilot', 'hybrid':'sanka-hybrid',
           'copilot-native':'sanka-copilot-native', 'maf-native':'sanka-maf-native',
           'hybrid-native':'sanka-hybrid-native', 'smoke':'sanka-observability-smoke'}
