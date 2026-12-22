@@ -9,9 +9,11 @@ from unittest.mock import MagicMock
 import httpx2
 import pytest
 from azure.core.credentials import AccessToken
-from sanka_harness import Pilot, RunPolicy, Task, prepare_run, run_generation
+from sanka_harness import Pilot, RunPolicy, Task, prepare_run
 from sanka_harness import maf_native_agent as maf
+from sanka_harness import maf_native_workflow as workflow
 from sanka_harness.contracts import digest_files
+from sanka_harness.observability import Observability
 
 
 class OfflineCredential:
@@ -23,8 +25,10 @@ def write(text="app = 1", path="target_app.py"):
     return ("write_file", {"path": path, "content": text})
 
 
-@pytest.fixture
-def simulate(tmp_path, monkeypatch):
+@pytest.fixture(params=[maf, workflow], ids=["22a", "22b"])
+def simulate(tmp_path, monkeypatch, request):
+    module = request.param
+    monkeypatch.setenv("OTEL_TRACES_SAMPLER", "always_on")
     for name in list(os.environ):
         if name.lower().endswith("_proxy"):
             monkeypatch.delenv(name)
@@ -89,17 +93,24 @@ def simulate(tmp_path, monkeypatch):
             task=task,
             source=source,
             policy=RunPolicy(requested_reasoning_effort="provider-default", **limits),
-            architecture=maf.ARCHITECTURE,
+            architecture=module.ARCHITECTURE,
             revision="b" * 40,
             evaluator_identity={"upstream_commit": pilot.upstream_commit},
         )
+        obs = Observability()
         adapter = partial(
-            maf.migrate_maf,
+            maf.migrate_maf if module is maf else workflow.migrate_workflow,
+            obs=obs,
             image="offline",
             endpoint="https://offline.services.ai.azure.com/api/projects/offline",
             credential=OfflineCredential(),
         )
-        result = asyncio.run(run_generation(prepared, adapter, expected_stages=("execute",)))
+        try:
+            result = asyncio.run(obs.generate(prepared, adapter, expected_stages=("execute",)))
+            run.spans = obs.rows()
+            assert not obs.errors
+        finally:
+            obs.close()
         return result, requests, checker, prepared.root
 
     return run
@@ -111,6 +122,9 @@ def test_real_maf_loop_and_wire_defaults(simulate):
         ["passed"],
     )
     assert maf.ready_for_evaluation(result), result.record
+    assert {"migration.stage", "migration.test", "migration.tool"} <= {s["name"] for s in simulate.spans}
+    assert "target_app.py" not in str(simulate.spans)
+    assert "offline-only" not in str(simulate.spans)
     assert len(calls) == 5 and result.record["tool_attempts"] == 4
     assert all("reasoning" not in body and "max_output_tokens" not in body for body in calls)
     assert {t["name"] for t in calls[0]["tools"]} == {
@@ -209,3 +223,135 @@ def test_redacted_startup_failure(simulate, monkeypatch):
     assert result.record["termination_reason"] == "startup_TypeError"
     events = (root / "events.jsonl").read_text()
     assert "sensitive-payload" not in events and "broken" in events
+
+
+def test_saved_comparison(simulate, tmp_path):
+    from sanka_harness.contracts import GATES, read_json, write_once
+    from sanka_harness.maf_comparison import comparison
+
+    result, _, _, root = simulate([write(), None], ["passed"])
+    lane = result.record["architecture"]
+    meta = read_json(root / "run.json")
+    task = Task(**meta["task"])
+    model = meta["policy"]["model"]
+    report = {
+        "schema_version": "sanka-bench/result/v0.2",
+        "status": "passed",
+        "fully_migrated": True,
+        "hard_gates": dict.fromkeys(GATES, True),
+        "task_id": task.task_id,
+        "candidate_id": result.candidate.candidate_id,
+        "provenance": {
+            "task_digest": task.task_digest,
+            "source_digest": task.source_digest,
+            "candidate_digest": result.candidate.digest,
+        },
+    }
+    folder = root / "evaluations" / "eval-1"
+    folder.mkdir(parents=True)
+    write_once(
+        folder / "evaluation.json",
+        {
+            "generation_id": root.name,
+            "candidate_digest": result.candidate.digest,
+            "acceptance": "PASS",
+            "evaluation_seconds": 10,
+        },
+    )
+    write_once(folder / "result.json", report)
+    (tmp_path / lane).mkdir()
+    run = root.rename(tmp_path / lane / root.name)
+    rows = comparison(tmp_path, task, model)
+    row = next(r for r in rows if r.get("Run") == run.name)
+    assert row["Gates"] == "8/8" and row["Sum s"] == result.record["agent_seconds"] + 10
+    assert row["First write s"] is not None and row["Repairs"] == 0
+    assert all(r["Grade"] == "No matching run" for r in comparison(tmp_path, task, "different"))
+    (run / "evaluations/eval-1/result.json").write_text(json.dumps({**report, "candidate_id": "wrong"}))
+    assert any(r["Grade"] == "Unverified report" for r in comparison(tmp_path, task, model))
+
+
+def test_legacy_and_latest_attempt(tmp_path):
+    from sanka_harness.contracts import GATES, write_once
+    from sanka_harness.maf_comparison import comparison, table
+
+    digest = digest_files({"source": b"data"})
+    task = Task("drf-fastapi-001", "development", "CRUD", digest, digest)
+    for name in ("20260101", "20260102"):
+        p = tmp_path / "maf" / name
+        p.mkdir(parents=True)
+        write_once(
+            p / "provenance.json", {"model_requested": "fixed", "task": {"task_id": task.task_id}}
+        )
+    p = tmp_path / "maf" / "20260101"
+    write_once(
+        p / "summary.json",
+        {
+            "acceptance": "PASS",
+            "task_id": task.task_id,
+            "candidate_digest": digest,
+            "candidate_id": "first",
+            "input_tokens": 20,
+            "output_tokens": 10,
+            "evaluation_seconds": 2,
+            "agent_seconds": 1,
+        },
+    )
+    write_once(
+        p / "result.json",
+        {
+            "schema_version": "sanka-bench/result/v0.2",
+            "status": "passed",
+            "fully_migrated": True,
+            "hard_gates": dict.fromkeys(GATES, True),
+            "task_id": task.task_id,
+            "candidate_id": "first",
+            "provenance": {"candidate_digest": digest, "task_digest": digest, "source_digest": digest},
+        },
+    )
+    write_once(tmp_path / "maf" / "20260102" / "generation.json", {"agent_error": "TimeoutError"})
+    assert comparison(tmp_path, task, "fixed")[0]["Execution"] == "TIMEOUT"
+    rows = comparison(tmp_path, task, "fixed", all_runs=True)
+    assert rows[1]["Sum s"] == 3 and rows[1]["Input"] == 20
+    assert "8/8" in table(rows)
+    assert "20260102" in table(rows, details=True)
+
+
+def test_cloud_filter_and_link(monkeypatch):
+    from opentelemetry import trace
+    from opentelemetry.sdk.trace.export.in_memory_span_exporter import (
+        InMemorySpanExporter,
+    )
+    from sanka_harness import evaluator
+
+    exporter_module = pytest.importorskip("azure.monitor.opentelemetry.exporter")
+    sink = InMemorySpanExporter()
+    monkeypatch.setenv("OTEL_TRACES_SAMPLER", "always_on")
+    monkeypatch.setattr(trace, "set_tracer_provider", lambda provider: None)
+    monkeypatch.setattr(
+        exporter_module.AzureMonitorTraceExporter, "from_connection_string", lambda *args, **kwargs: sink
+    )
+    monkeypatch.setattr(evaluator, "evaluate_candidate", lambda *a, **k: {"acceptance": "PASS"})
+    obs = Observability(connection_string="fake", harness_only=True)
+    try:
+        assert obs.cloud_enabled
+        with obs.root(
+            run_id="abc", task_id="drf-fastapi-001", architecture=workflow.ARCHITECTURE
+        ) as root:
+            obs._generation_contexts["abc"] = root.get_span_context()
+            with obs.provider.get_tracer("external").start_as_current_span("sensitive") as other:
+                other.set_attribute("raw", "secret")
+            with obs.step("migration.test", stage_name="validate"):
+                pass
+        task = MagicMock(task_id="drf-fastapi-001")
+        obs.evaluate(None, task, None, None, generation_id="abc", architecture=workflow.ARCHITECTURE)
+        assert obs.flush()
+        sent = sink.get_finished_spans()
+        assert [s.name for s in sent] == [
+            "migration.test",
+            "invoke_agent sanka-maf-workflow-v2",
+            "migration.evaluate",
+        ]
+        assert sent[-1].links[0].context == sent[-2].context
+        assert all("secret" not in s.to_json() for s in sent)
+    finally:
+        obs.close()

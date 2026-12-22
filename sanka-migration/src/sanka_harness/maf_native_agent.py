@@ -3,6 +3,7 @@
 import asyncio
 import time
 import traceback
+from contextlib import nullcontext
 from pathlib import Path
 
 from agent_framework import Agent, tool
@@ -50,9 +51,12 @@ def check_snapshot(image, files, policy, timeout):
     return code
 
 
-def _agent(ctx, client, deadline, report):
+def _agent(ctx, client, deadline, report, obs):
     def invoke(operation, path=None, content=None):
-        result = ctx.tools.call(operation, path, content)
+        with obs.step("migration.tool", operation_name=operation) if obs else nullcontext() as span:
+            result = ctx.tools.call(operation, path, content)
+            if span:
+                span.set_attribute("migration.status", ctx.tools.log[-1]["status"])
         entry = ctx.tools.log[-1]
         report(
             "tool",
@@ -104,7 +108,18 @@ def _agent(ctx, client, deadline, report):
     )
 
 
-async def migrate_maf(ctx, *, image, endpoint, credential):
+async def agent_loop(code, verify):
+    for turn in range(MAX_REPAIRS + 1):
+        stop = await code(turn)
+        if stop is not None:
+            return stop
+        stop = verify(turn)
+        if stop is not None:
+            return stop
+    raise RuntimeError("Missing terminal decision")
+
+
+async def migrate_maf(ctx, *, image, endpoint, credential, obs=None, orchestrate=agent_loop):
     """One generation attempt, with at most two fresh, targeted repair turns."""
     if (ctx.task.task_id, ctx.task.role) != ("drf-fastapi-001", "development"):
         raise ValueError("22A requires development task 001")
@@ -124,7 +139,11 @@ async def migrate_maf(ctx, *, image, endpoint, credential):
         )
         prompt = PROMPT
         previous = None
-        for turn in range(MAX_REPAIRS + 1):
+
+        async def code(turn):
+            nonlocal stage, deadline, previous
+            if not 0 <= turn <= MAX_REPAIRS:
+                raise ValueError("Unexpected turn")
             stage = "execute" if not turn else f"repair-{turn}"
             if len(ctx.tools.log) >= ctx.policy.tool_attempts:
                 return AdapterOutcome("LIMIT_REACHED", "tool_budget")
@@ -132,9 +151,14 @@ async def migrate_maf(ctx, *, image, endpoint, credential):
             # Remove just the first-write deadline after a successful nonblank write.
             # run_generation still enforces the shared wall clock across all turns.
             async with asyncio.timeout(None if turn else FIRST_WRITE_SECONDS) as deadline:
-                agent = _agent(ctx, client, deadline, report)
+                agent = _agent(ctx, client, deadline, report, obs)
                 try:
-                    response = await agent.run(prompt)
+                    with (
+                        obs.step("migration.stage", stage_name="repair" if turn else "execute")
+                        if obs
+                        else nullcontext()
+                    ):
+                        response = await agent.run(prompt)
                 except asyncio.CancelledError:
                     if deadline.expired():
                         report("first_write_timeout")
@@ -150,17 +174,25 @@ async def migrate_maf(ctx, *, image, endpoint, credential):
             if overlay == previous:
                 return AdapterOutcome("LIMIT_REACHED", "repair_made_no_change")
             previous = overlay
+            return None
+
+        def verify(turn):
+            nonlocal stage, prompt
             stage = f"verify-{turn}"
             report("start")
             if ctx.remaining_seconds <= 1:
                 return AdapterOutcome("TIMEOUT", "no_verification_time")
             # Synchronous like NB21, so cleanup finishes before the runner freezes files.
-            code = check_snapshot(
-                image,
-                ctx.tools.source | overlay,
-                ctx.policy,
-                min(ctx.remaining_seconds, ctx.policy.command_seconds),
-            )
+            with obs.step("migration.test", stage_name="validate") if obs else nullcontext() as span:
+                code = check_snapshot(
+                    image,
+                    ctx.tools.source | previous,
+                    ctx.policy,
+                    min(ctx.remaining_seconds, ctx.policy.command_seconds),
+                )
+                if span:
+                    span.set_attribute("migration.check_code", code)
+                    span.set_attribute("migration.turn", turn)
             report("check", result=code)
             if code == "passed":
                 return AdapterOutcome("COMPLETED", "development_passed")
@@ -168,13 +200,16 @@ async def migrate_maf(ctx, *, image, endpoint, credential):
                 return AdapterOutcome("TIMEOUT", code)
             if code not in REPAIR_FEEDBACK:
                 return AdapterOutcome("ERROR", code)
+            if turn >= MAX_REPAIRS:
+                return AdapterOutcome("LIMIT_REACHED", "development_" + code)
             prompt = (
                 PROMPT + " Your previous target files are in the workspace. "
                 "Development check failed. "
                 + REPAIR_FEEDBACK[code]
                 + " Read the existing targets, repair only affected modules and check Python."
             )
-        return AdapterOutcome("LIMIT_REACHED", "development_" + code)
+
+        return await orchestrate(code, verify)
     except TimeoutError:
         if deadline is not None and deadline.expired():
             return AdapterOutcome("TIMEOUT", "first_write_timeout")

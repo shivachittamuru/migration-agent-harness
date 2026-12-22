@@ -13,7 +13,8 @@ from contextvars import ContextVar
 from opentelemetry import trace
 from .contracts import GATES, new_id
 
-AGENTS = {'maf':'sanka-maf', 'copilot':'sanka-copilot', 'hybrid':'sanka-hybrid',
+AGENTS = {'maf-native-v2':'sanka-maf-native-v2', 'maf-workflow-v2':'sanka-maf-workflow-v2',
+          'maf':'sanka-maf', 'copilot':'sanka-copilot', 'hybrid':'sanka-hybrid',
           'copilot-native':'sanka-copilot-native', 'maf-native':'sanka-maf-native',
           'hybrid-native':'sanka-hybrid-native', 'smoke':'sanka-observability-smoke'}
 KINDS = {'live','synthetic','historical','regrade'}
@@ -52,7 +53,7 @@ class Observability:
     Local in-memory spans are for a small development run, not production storage.
     Only caller-authorized metadata is sent to the cloud. No global provider changes.
     """
-    def __init__(self, *, connection_string=None, credential=None):
+    def __init__(self, *, connection_string=None, credential=None, harness_only=False):
         from opentelemetry.sdk.resources import Resource
         from opentelemetry.sdk.trace import TracerProvider
         from opentelemetry.sdk.trace.export import SimpleSpanProcessor, BatchSpanProcessor
@@ -71,7 +72,15 @@ class Observability:
                 kw={'disable_offline_storage':True}
                 if credential is not None: kw['credential']=credential
                 exporter=AzureMonitorTraceExporter.from_connection_string(connection_string,**kw)
-                self.provider.add_span_processor(BatchSpanProcessor(exporter))
+                # Workflow runtimes can emit additional spans through the global provider.
+                # Only our explicit, metadata-only instrumentation is approved for 22A/B.
+                class HarnessProcessor(BatchSpanProcessor):
+                    def on_end(self, span):
+                        if getattr(span.instrumentation_scope, "name", None) == "sanka_harness.observability":
+                            super().on_end(span)
+
+                processor = HarnessProcessor if harness_only else BatchSpanProcessor
+                self.provider.add_span_processor(processor(exporter))
                 self.cloud_enabled=True
             except Exception as exc:
                 self.cloud_setup_error=type(exc).__name__
