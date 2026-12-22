@@ -1,0 +1,59 @@
+#cloud-config
+package_update: true
+packages:
+  - ca-certificates
+  - curl
+  - docker.io
+  - git
+  - gnupg
+  - jq
+  - python3.12-venv
+  - ripgrep
+write_files:
+  - path: /usr/local/sbin/bootstrap-migration-harness
+    permissions: '0755'
+    owner: root:root
+    content: |
+      #!/usr/bin/env bash
+      set -euo pipefail
+      exec > >(tee -a /var/log/migration-harness-bootstrap.log) 2>&1
+      export DEBIAN_FRONTEND=noninteractive
+      systemctl enable --now docker
+      usermod -aG docker __ADMIN_USER__
+      install -d -m 0755 /etc/apt/keyrings
+      curl --fail --silent --show-error https://packages.microsoft.com/keys/microsoft.asc \
+        | gpg --dearmor --output /etc/apt/keyrings/microsoft-azure-cli.gpg
+      echo 'deb [arch=amd64 signed-by=/etc/apt/keyrings/microsoft-azure-cli.gpg] https://packages.microsoft.com/repos/azure-cli/ noble main' \
+        > /etc/apt/sources.list.d/azure-cli.list
+      apt-get update
+      apt-get install -y azure-cli
+      python3.12 -m venv /opt/migration-tools
+      /opt/migration-tools/bin/pip install \
+        --index-url https://packagefeedproxy.microsoft.io/pypi/simple uv==0.8.15
+      ln -s /opt/migration-tools/bin/uv /usr/local/bin/uv
+      runuser -u __ADMIN_USER__ -- bash <<'USER_SETUP'
+      set -euo pipefail
+      cd /home/__ADMIN_USER__
+      git clone https://github.com/shivachittamuru/migration-agent-harness.git
+      cd migration-agent-harness
+      git checkout --detach 5104c24fa13e1a72bb108cedda6374a77ef43215
+      printf '%s' '__HARNESS_OVERLAY__' | base64 --decode | tar -xzf -
+      uv add --no-sync opentelemetry-sdk==1.45.2
+      uv sync --frozen --python 3.12
+      cat > .env <<'CONFIG'
+      FOUNDRY_PROJECT_ENDPOINT=https://__FOUNDRY_ACCOUNT__.services.ai.azure.com/api/projects/migration-experiments
+      FOUNDRY_PROVIDER=openai
+      FOUNDRY_MODEL=__MODEL_NAME__
+      SANKA_BENCH_ROOT=/home/__ADMIN_USER__/sanka-bench
+      CONFIG
+      docker build --platform linux/amd64 --tag sanka-nb21:runtime-1.0.118 sanka-migration/sandbox
+      PYTHONPATH="$PWD/src:$PWD/sanka-migration/src" \
+        SANKA_NB21_DOCKER_TESTS=1 uv run --frozen python -m pytest sanka-migration/tests -q
+      bash sanka-migration/scripts/bootstrap.sh \
+        80c119fea59bc3993881e52c83ecdd9773095663 /home/__ADMIN_USER__/sanka-bench --microsoft-feed
+      uv run --frozen python sanka-migration/scripts/run_native.py
+      USER_SETUP
+      install -d /var/lib/migration-harness
+      touch /var/lib/migration-harness/ready
+runcmd:
+  - [bash, /usr/local/sbin/bootstrap-migration-harness]
