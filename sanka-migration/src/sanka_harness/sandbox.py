@@ -151,7 +151,22 @@ class DockerWorkspace:
         # to the keeper's bounded tmpfs first; stdout is emitted only on success.
         data = _run(self.docker, "exec", self.keeper, "sh", "-ec",
                     'ulimit -f 49152; tar --sparse -cf /tmp/export.tar -C /workspace .; cat /tmp/export.tar')
-        return inspect_export(data, self.source, policy)
+        try:
+            return inspect_export(data, self.source, policy)
+
+        except ValueError as exc:
+            print(f"Export audit failed: {exc}", flush=True)
+
+            with tarfile.open(fileobj=io.BytesIO(data), mode="r:") as archive:
+                print("Exported workspace entries:")
+
+                for i, member in enumerate(archive):
+                    if i >= 100:
+                        break
+
+                    print(repr(member.name), member.size)
+
+            raise
 
     def _stop_worker(self) -> None:
         if self.worker in self.created:

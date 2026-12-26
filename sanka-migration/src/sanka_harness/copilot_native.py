@@ -183,11 +183,18 @@ class NativeEvents:
 
 
 async def _verified_turns(send: Callable[[str], Awaitable[None]], prompt: str,
-                          check: Callable[[], str], emit: Callable) -> AdapterOutcome:
-    for attempt in range(MAX_DEVELOPMENT_REPAIRS + 1):
+                          check: Callable[[], str], emit: Callable,
+                          orchestrate: Callable | None = None) -> AdapterOutcome:
+    """Share the same Copilot session and development policy across 21 and 23."""
+    async def implement(attempt: int) -> None:
+        if not 0 <= attempt <= MAX_DEVELOPMENT_REPAIRS:
+            raise ValueError("Unexpected native repair turn")
         if attempt:
             emit("copilot.development_repair", stage="repair", attempt=attempt)
         await send(prompt)
+
+    def verify(attempt: int) -> AdapterOutcome | None:
+        nonlocal prompt
         code = check()
         if code == "passed":
             return AdapterOutcome()
@@ -198,12 +205,23 @@ async def _verified_turns(send: Callable[[str], Awaitable[None]], prompt: str,
         if attempt < MAX_DEVELOPMENT_REPAIRS:
             prompt = ("Mandatory development check failed: " + REPAIR_FEEDBACK[code]
                       + " Repair only target files, then finish for verification again.")
-    return AdapterOutcome("LIMIT_REACHED", "Mandatory development checks did not pass within repair limit")
+            return None
+        return AdapterOutcome("LIMIT_REACHED", "Mandatory development checks did not pass within repair limit")
+
+    if orchestrate is not None:
+        return await orchestrate(implement, verify)
+    for attempt in range(MAX_DEVELOPMENT_REPAIRS + 1):
+        await implement(attempt)
+        outcome = verify(attempt)
+        if outcome is not None:
+            return outcome
+    raise RuntimeError("Missing terminal development decision")
 
 
 async def run_session(workspace: DockerWorkspace, broker: InferenceBroker, events: NativeEvents,
                       prompt: str, *, timeout: float,
-                      check: Callable[[], str], reasoning_effort: str = "medium") -> AdapterOutcome:
+                      check: Callable[[], str], reasoning_effort: str = "medium",
+                      orchestrate: Callable | None = None) -> AdapterOutcome:
     async with asyncio.timeout(timeout), _client(workspace, broker) as client:
         await verify_runtime(client, workspace)
         session = await client.create_session(
@@ -234,7 +252,7 @@ async def run_session(workspace: DockerWorkspace, broker: InferenceBroker, event
                 if answer is None or events.errors or broker.completed_streams <= before:
                     raise RuntimeError("Native session did not complete successfully through the broker")
 
-            return await _verified_turns(send, prompt, check, events.emit)
+            return await _verified_turns(send, prompt, check, events.emit, orchestrate)
         finally:
             async with asyncio.timeout(5):
                 await session.disconnect()
@@ -243,7 +261,7 @@ async def run_session(workspace: DockerWorkspace, broker: InferenceBroker, event
 async def migrate_native(ctx: RunContext, *, image: str, project_endpoint: str,
                          get_token: Callable[[], Awaitable[str]], obs: Observability | None = None,
                          transport: httpx.AsyncBaseTransport | None = None, prompt: str = PROMPT,
-                         provider: Provider = "anthropic") -> AdapterOutcome:
+                         provider: Provider = "anthropic", orchestrate: Callable | None = None) -> AdapterOutcome:
     if (ctx.task.task_id, ctx.task.role) != ("drf-fastapi-001", "development"):
         raise ValueError("Notebook 21 is development-task only")
     source = ctx.tools.source
@@ -283,7 +301,8 @@ async def migrate_native(ctx: RunContext, *, image: str, project_endpoint: str,
 
                     outcome = await run_session(workspace, broker, events, prompt,
                                                 timeout=ctx.remaining_seconds, check=check,
-                                                reasoning_effort=ctx.policy.requested_reasoning_effort)
+                                                reasoning_effort=ctx.policy.requested_reasoning_effort,
+                                                orchestrate=orchestrate)
             finally:
                 events.close()
                 freeze = obs.step("migration.freeze", stage_name="freeze") if obs else nullcontext()

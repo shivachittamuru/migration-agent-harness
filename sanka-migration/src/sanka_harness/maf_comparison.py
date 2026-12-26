@@ -15,6 +15,7 @@ LANES = {
     "copilot-native": "21 · Copilot native",
     "maf-native-v2": "22A · MAF agent",
     "maf-workflow-v2": "22B · MAF workflow",
+    "hybrid-native": "23 · Hybrid native",
 }
 
 
@@ -99,7 +100,7 @@ def comparison(base, task, model, *, all_runs=False):
                         "Sum s": agent + evaluation
                         if evaluation is not None and agent is not None
                         else None,
-                        "Tools": native if lane == "copilot-native" else row["tool_attempts"],
+                        "Tools": native if lane in ("copilot-native", "hybrid-native") else row["tool_attempts"],
                         "Input": row["input_tokens"],
                         "Output": row["output_tokens"],
                         "First write s": first,
