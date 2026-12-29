@@ -84,13 +84,29 @@ with tempfile.TemporaryDirectory(prefix='sanka-development-', dir='/tmp') as scr
 """
 
 
-def verify_development(exec_in_sandbox: Callable[..., bytes], *, timeout: float) -> str:
+# A fresh database can legitimately return 401/403. Check startup and native
+# route registration without assuming any URL, fixture, or response contract.
+_GENERIC = _TARGET[:_TARGET.index("if code == 0 and not loaded_legacy():")] + """
+if code == 0 and not loaded_legacy():
+    try:
+        from fastapi.routing import APIRoute
+        with TestClient(app):
+            code = 13 if any(isinstance(r, APIRoute) and r.methods for r in app.routes) else 10
+    except Exception:
+        code = 10
+if loaded_legacy():
+    code = 12
+sys.exit(code)
+"""
+
+
+def verify_development(exec_in_sandbox: Callable[..., bytes], *, timeout: float, generic=False) -> str:
     """Run the original regressions and a fresh-process target check in the sandbox."""
     if timeout <= 1:
         return "check_timeout"
     try:
         result = exec_in_sandbox("python", "-I", "-B", "-c", _CHECK, str(timeout - 1),
-                                 _TARGET, *FORBIDDEN_IMPORTS, timeout=timeout)
+                                 _GENERIC if generic else _TARGET, *FORBIDDEN_IMPORTS, timeout=timeout)
     except subprocess.TimeoutExpired:
         return "check_timeout"
     code = result.decode("ascii").strip()

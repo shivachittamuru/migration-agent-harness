@@ -261,8 +261,13 @@ async def run_session(workspace: DockerWorkspace, broker: InferenceBroker, event
 async def migrate_native(ctx: RunContext, *, image: str, project_endpoint: str,
                          get_token: Callable[[], Awaitable[str]], obs: Observability | None = None,
                          transport: httpx.AsyncBaseTransport | None = None, prompt: str = PROMPT,
-                         provider: Provider = "anthropic", orchestrate: Callable | None = None) -> AdapterOutcome:
-    if (ctx.task.task_id, ctx.task.role) != ("drf-fastapi-001", "development"):
+                         provider: Provider = "anthropic", orchestrate: Callable | None = None, frozen_task=None) -> AdapterOutcome:
+    if frozen_task is not None:
+        from .heldout import check_task
+        check_task(ctx, frozen_task)
+        prompt = PROMPT.replace("development fixture", "application").replace(
+            "exercise a\nsource-derived route", "verify native route registration")
+    elif (ctx.task.task_id, ctx.task.role) != ("drf-fastapi-001", "development"):
         raise ValueError("Notebook 21 is development-task only")
     source = ctx.tools.source
     if digest_files(source) != ctx.task.source_digest:
@@ -288,7 +293,7 @@ async def migrate_native(ctx: RunContext, *, image: str, project_endpoint: str,
                             code = "infrastructure"
                             try:
                                 timeout = min(ctx.policy.command_seconds, ctx.remaining_seconds)
-                                code = verify_development(workspace.exec, timeout=timeout)
+                                code = verify_development(workspace.exec, timeout=timeout, **({"generic": True} if frozen_task else {}))
                                 return code
                             finally:
                                 status = "OK" if code == "passed" else "ERROR"

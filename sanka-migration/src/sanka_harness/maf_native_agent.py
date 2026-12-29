@@ -42,16 +42,16 @@ PROMPT = (
 )
 
 
-def check_snapshot(image, files, policy, timeout):
+def check_snapshot(image, files, policy, timeout, *, generic=False):
     """Run NB21's checker on a disposable copy. Reject any persistent edits."""
     with DockerWorkspace(image, files) as sandbox:
-        code = verify_development(sandbox.exec, timeout=timeout)
+        code = verify_development(sandbox.exec, timeout=timeout, **({"generic": True} if generic else {}))
         if sandbox.stop_and_export(policy) != files:
             raise ValueError("Development workspace changed")
     return code
 
 
-def _agent(ctx, client, deadline, report, obs):
+def _agent(ctx, client, deadline, report, obs, instructions=INSTRUCTIONS):
     def invoke(operation, path=None, content=None):
         with obs.step("migration.tool", operation_name=operation) if obs else nullcontext() as span:
             result = ctx.tools.call(operation, path, content)
@@ -103,7 +103,7 @@ def _agent(ctx, client, deadline, report, obs):
     return Agent(
         client=client,
         name="SankaMAFRepositoryMigration",
-        instructions=INSTRUCTIONS,
+        instructions=instructions,
         tools=[list_files, read_file, write_file, check_python],
     )
 
@@ -119,9 +119,12 @@ async def agent_loop(code, verify):
     raise RuntimeError("Missing terminal decision")
 
 
-async def migrate_maf(ctx, *, image, endpoint, credential, obs=None, orchestrate=agent_loop):
+async def migrate_maf(ctx, *, image, endpoint, credential, obs=None, orchestrate=agent_loop, frozen_task=None):
     """One generation attempt, with at most two fresh, targeted repair turns."""
-    if (ctx.task.task_id, ctx.task.role) != ("drf-fastapi-001", "development"):
+    if frozen_task is not None:
+        from .heldout import check_task
+        check_task(ctx, frozen_task)
+    elif (ctx.task.task_id, ctx.task.role) != ("drf-fastapi-001", "development"):
         raise ValueError("22A requires development task 001")
     started = time.monotonic()
     stage = "startup"
@@ -137,7 +140,8 @@ async def migrate_maf(ctx, *, image, endpoint, credential, obs=None, orchestrate
         client = FoundryChatClient(
             project_endpoint=endpoint, model=ctx.policy.model, credential=credential
         )
-        prompt = PROMPT
+        base_prompt = PROMPT.replace("drf-fastapi-001", ctx.task.task_id)
+        prompt = base_prompt
         previous = None
 
         async def code(turn):
@@ -151,7 +155,7 @@ async def migrate_maf(ctx, *, image, endpoint, credential, obs=None, orchestrate
             # Remove just the first-write deadline after a successful nonblank write.
             # run_generation still enforces the shared wall clock across all turns.
             async with asyncio.timeout(None if turn else FIRST_WRITE_SECONDS) as deadline:
-                agent = _agent(ctx, client, deadline, report, obs)
+                agent = _agent(ctx, client, deadline, report, obs, **({"instructions": INSTRUCTIONS.replace("DRF CRUD", "DRF")} if frozen_task else {}))
                 try:
                     with (
                         obs.step("migration.stage", stage_name="repair" if turn else "execute")
@@ -189,6 +193,7 @@ async def migrate_maf(ctx, *, image, endpoint, credential, obs=None, orchestrate
                     ctx.tools.source | previous,
                     ctx.policy,
                     min(ctx.remaining_seconds, ctx.policy.command_seconds),
+                    **({"generic": True} if frozen_task else {}),
                 )
                 if span:
                     span.set_attribute("migration.check_code", code)
@@ -203,7 +208,7 @@ async def migrate_maf(ctx, *, image, endpoint, credential, obs=None, orchestrate
             if turn >= MAX_REPAIRS:
                 return AdapterOutcome("LIMIT_REACHED", "development_" + code)
             prompt = (
-                PROMPT + " Your previous target files are in the workspace. "
+                base_prompt + " Your previous target files are in the workspace. "
                 "Development check failed. "
                 + REPAIR_FEEDBACK[code]
                 + " Read the existing targets, repair only affected modules and check Python."
